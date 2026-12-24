@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you · Rookie Rip</title>
+<meta name="description" content="Your Rookie Rip order.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='26' rx='3' fill='%23e2b444' transform='rotate(8 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{--paper:#f5f6f8;--ink:#0f1724;--muted:#556070;--line:#dfe3ea;--accent:#b86e00;--band:#0b1019;--band-ink:#ece8df}
+@media (prefers-color-scheme:dark){:root{--paper:#0e131d;--ink:#ece8df;--muted:#9aa5b6;--line:#263247;--accent:#ffc14d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Barlow","Segoe UI",system-ui,sans-serif}
+header{background:var(--band);color:var(--band-ink)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:16px}
+header a{color:var(--band-ink);text-decoration:none;font:900 22px "Big Shoulders Display","Arial Narrow",sans-serif;letter-spacing:.08em}
+main{padding-block:48px 72px}
+h1,h2{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;text-transform:uppercase;line-height:1;margin:0}
+h1{font-size:48px;margin-bottom:8px}
+h2{font-size:26px;margin-top:36px;margin-bottom:8px}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+ul,ol{padding-left:22px}
+li{margin-bottom:4px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}
+.btn{display:inline-block;background:#e2b444;color:#1a1206;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
+footer{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">ROOKIE RIP</a></div></header>
+<main class="wrap"><h1 id="tTitle">Thank you!</h1>
+<p class="muted" id="tSub">Your order number will appear here.</p>
+<div class="box" id="tBox">
+<p id="tMain">We got your order and emailed you a confirmation. If you don't see it in a few minutes, check your spam folder.</p>
+</div>
+<h2>What happens next</h2>
+<ol id="tSteps">
+<li>We check every photo and card by hand, usually within 1 business day. If a photo won't print well, we'll email you.</li>
+<li>Your cards are printed, sealed into foil packs and boxed in about 7 to 10 business days.</li>
+<li>The team box ships free, and we email you the tracking number.</li>
+</ol>
+<h2>Plan the rip</h2>
+<p>Keep the box closed until the last game or the team party. Hand one sealed pack to each player, count down, and let everyone rip at the same time. Every pack has a Gold 1/1 of a different teammate. Find your own Gold 1/1 and trade for it!</p>
+<p>Film it! Tag <b>@rookierip</b> or reply to our email with your rip video.</p>
+<p style="margin-top:28px"><a class="btn" href="index.html">Back to Rookie Rip</a></p>
+</main>
+<footer><div class="wrap"><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@rookierip.com">hello@rookierip.com</a></div></footer>
+<script>
+(function(){
+ const q=new URLSearchParams(location.search),id=q.get('order')||'',paid=q.get('paid')==='1';
+ const $=x=>document.getElementById(x);
+ if(!/^RR-[A-Z0-9]{6}$/.test(id))return;
+ $('tSub').textContent='Order '+id;
+ if(!paid){$('tTitle').textContent='Your launch price is reserved!';$('tMain').textContent='We saved your team\'s cards and photos and emailed you a confirmation. Ordering opens soon: we\'ll email you a secure payment link, and your packs go to print as soon as it\'s paid. Nothing is charged until then.';
+  $('tSteps').innerHTML='<li>Watch your inbox for the payment link when ordering opens.</li><li>After you pay, we check every card and send your order to print.</li><li>The team box ships free with tracking, about 2 to 3 weeks after you pay.</li>';}
+ let tries=0;
+ async function check(){try{const r=await fetch('/api/status?order='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)return;const j=await r.json();const o=j.order;if(!o)return;
+   if(o.status==='paid'||o.status==='checked'||o.status==='sent_to_printer'){$('tTitle').textContent='Payment received!';$('tMain').textContent=`The ${o.team} packs (${o.players} players) are going to print. We emailed you a receipt and the next steps.`;return;}
+   if(paid&&o.status==='awaiting_payment'&&tries++<6){$('tMain').textContent='Confirming your payment with Stripe…';setTimeout(check,2500);}
+   else if(paid&&o.status==='awaiting_payment'){$('tMain').textContent='Your payment is still being confirmed. You\'ll get an email as soon as it goes through. If you don\'t hear from us within an hour, email hello@rookierip.com.';}
+  }catch(e){}}
+ check();
+})();
+</script></body>
+</html>

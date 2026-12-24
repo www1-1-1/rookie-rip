@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rookie Rip · Print studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Yellowtail&display=swap">
+<style>
+:root{--bg:#0b1019;--panel:#121a27;--line:#24324a;--ink:#e9edf3;--muted:#93a0b4;--gold:#e2b444;--ok:#4fd18b;--bad:#ff6b6b;--display:"Big Shoulders Display",Impact,sans-serif;--body:Barlow,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,16,25,.95);z-index:5}
+header b{font:900 22px var(--display);letter-spacing:.12em}
+header span{color:var(--muted)}
+header .sp{flex:1}
+main{max-width:1200px;margin:0 auto;padding:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+h2{font:900 26px var(--display);letter-spacing:.04em;margin:0 0 10px}
+h3{font:800 18px var(--display);letter-spacing:.06em;margin:0 0 10px;text-transform:uppercase;color:var(--muted)}
+button,.btn{font:700 14px var(--body);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;background:var(--gold);color:#1a1206;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button.danger{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 1px #5a2a2a}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:500 15px var(--body);background:#0d1420;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#172235}
+.st{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#24324a;white-space:nowrap}
+.st.paid,.st.checked{background:#0f3d26;color:#7ff0b0}.st.reserved{background:#3a3010;color:#ffd770}.st.sent_to_printer,.st.printing{background:#16305a;color:#9cc4ff}.st.shipped,.st.delivered{background:#2d2350;color:#cdb8ff}.st.cancelled,.st.refunded,.st.payment_expired{background:#3d1818;color:#ff9c9c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #1d2a3e}.kv span{color:var(--muted)}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.cards canvas{width:150px;height:auto;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.cards canvas.land{width:210px}
+.bar{height:10px;background:#0d1420;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e2b444,#fff0b3)}
+.msg{margin-top:10px;color:var(--muted)}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.small{font-size:13px;color:var(--muted)}
+.edit td input{width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>ROOKIE RIP</b><span>Print studio</span><div class="sp"></div><button class="ghost" id="outBtn" hidden>Sign out</button></header>
+<main>
+  <section class="panel" id="login">
+    <h2>Sign in</h2>
+    <p class="hint">Paste the admin key you saved in Netlify as <b>ADMIN_TOKEN</b>. It stays in this browser tab only.</p>
+    <div class="row"><label style="flex:1;min-width:260px">Admin key<input id="keyIn" type="password" autocomplete="current-password"></label><button id="inBtn">Open orders</button><button class="ghost" id="demoBtn">Try a demo order</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <section id="listView" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Orders</h2>
+        <div class="row"><label>Show<select id="filter"><option value="todo">To do (paid, checked, at printer)</option><option value="all">All orders</option><option value="reserved">Reservations</option><option value="shipped">Shipped</option></select></label><button class="ghost" id="refreshBtn">Refresh</button></div></div>
+      <div class="msg" id="listMsg"></div>
+      <table><thead><tr><th>Date</th><th>Order</th><th>Team</th><th>Players</th><th>Amount</th><th>Party</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="detail" hidden>
+    <div class="row" style="margin-bottom:14px"><button class="ghost" id="backBtn">← All orders</button></div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 id="dTitle" style="margin:0"></h2><span class="st" id="dStatus"></span></div>
+      <p class="small" id="dSub"></p>
+      <div class="grid">
+        <div class="kv" id="dCustomer"></div>
+        <div class="kv" id="dShip"></div>
+        <div class="kv" id="dOrder"></div>
+      </div>
+      <p class="small" id="dNotes"></p>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>1 · Print files</h3>
+        <p class="hint">Makes a ZIP with every card front and back (300 dpi with bleed), the pack wrapper, the box panels, the pack list, print quantities, a packing slip and a README for the printer.</p>
+        <div class="row"><label>Pack layout<select id="layout"><option value="list">Card files + pack list (printer collates)</option><option value="folders">One folder per pack (fixed-set packs, e.g. QPMN)</option><option value="pdf">One PDF per pack</option></select></label><label>Image format<select id="fmt"><option value="png">PNG (best quality)</option><option value="jpg">JPEG 95% (smaller files)</option></select></label></div>
+        <div class="row" style="margin-top:10px"><button id="zipBtn">Download print files</button></div>
+        <div class="bar" hidden id="zipBar"><i id="zipFill"></i></div><div class="msg" id="zipMsg"></div>
+      </div>
+      <div class="panel">
+        <h3>2 · Status</h3>
+        <div class="row"><label>Status<select id="stSel"><option value="paid">Paid</option><option value="checked">Checked, ready to print</option><option value="sent_to_printer">Sent to printer</option><option value="printing">Printing</option><option value="delivered">Delivered</option><option value="reserved">Reserved</option><option value="cancelled">Cancelled</option><option value="refunded">Refunded</option></select></label><button class="ghost" id="stBtn">Save status</button></div>
+        <h3 style="margin-top:18px">Shipped</h3>
+        <div class="row"><label>Carrier<input id="carrier" placeholder="USPS" style="width:110px"></label><label style="flex:1">Tracking number<input id="trackNo"></label></div>
+        <div class="row" style="margin-top:8px"><label style="flex:1">Tracking link (optional)<input id="trackUrl" placeholder="https://"></label><button id="shipBtn">Mark shipped and email customer</button></div>
+        <div class="msg" id="stMsg"></div>
+      </div>
+      <div class="panel">
+        <h3>3 · More</h3>
+        <div class="row"><button class="ghost" id="slipBtn">Print packing slip</button><button class="ghost" id="linkBtn">Send payment link</button><button class="danger" id="delBtn">Delete order and photos</button></div>
+        <label style="margin-top:14px">Private note<textarea id="note" rows="3"></textarea></label>
+        <div class="row" style="margin-top:8px"><button class="ghost" id="noteBtn">Save note</button></div>
+        <div class="msg" id="moreMsg"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Card check</h3>
+      <p class="hint">Rendered exactly like the print files. Look for typos, bad crops and blurry photos before sending to print.</p>
+      <div class="row" style="margin-bottom:12px"><button class="ghost" id="prevBtn">Show all player cards</button></div>
+      <div class="cards" id="prev"></div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>Players</h3>
+        <p class="hint">Fix a typo the parent emailed you about. Changes go into the print files.</p>
+        <table class="edit"><thead><tr><th>#</th><th>First</th><th>Last</th><th>No.</th><th>Pos</th><th></th></tr></thead><tbody id="pRows"></tbody></table>
+      </div>
+      <div class="panel">
+        <h3>Pack plan</h3>
+        <p class="hint">Every player has exactly one Rainbow, one Green and one Gold, and no pack repeats a player among its three foils.</p>
+        <table><thead><tr><th>Pack</th><th>Rainbow</th><th>Green</th><th>Gold 1/1</th></tr></thead><tbody id="planRows"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/print-render.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=c=>c==null?'':'$'+(c/100).toFixed(c%100?2:0);
+const STATUS={reserved:'Reserved',awaiting_payment:'Awaiting payment',payment_expired:'Payment link expired',paid:'Paid',checked:'Checked',sent_to_printer:'At printer',printing:'Printing',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded'};
+let KEY=sessionStorage.getItem('rrAdmin')||'',DEMO=false,ORDER=null,LIST=[];
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY,...(opts.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Error '+r.status));return j;}
+function show(v){$('login').hidden=v!=='login';$('listView').hidden=v!=='list';$('detail').hidden=v!=='detail';$('outBtn').hidden=v==='login';}
+
+/* ---------- demo order (works without the server) ---------- */
+function demoPlan(n){const idx=[...Array(n).keys()],sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};const per=Math.min(n,12),rot=sh(idx);
+ for(;;){const g=sh(idx),gr=sh(idx),rb=sh(idx);if(idx.every(k=>new Set([g[k],gr[k],rb[k]]).size===3))return idx.map(k=>({pack:k+1,base:sh(n<=12?idx:[...Array(per).keys()].map(j=>rot[(k+j)%n])),rainbow:rb[k],green:gr[k],gold:g[k]}));}}
+function demoOrder(){const N=[['Jake','Morrison','7','SS'],['Marcus','Reed','3','CF'],['Noah','Patel','14','1B'],['Grayson','Hill','8','OF'],['Ava','Chen','12','P'],['Liam',"O'Connor",'21','C'],['Sofia','Ramirez','9','2B'],['Ethan','Brooks','5','3B'],['Mia','Johnson','18','LF'],['Caleb','Wright','2','RF'],['Owen','Davis','11','P'],['Lucas','Kim','24','C']];
+ const ph=[['photos/p2-redjersey.jpg',57,26,1.75],['photos/p1-running.jpg',45,25,1.08],['photos/p3-batting.jpg',70,42,1.3],['photos/p4-firstbase.jpg',52,62,1.2]];
+ return {id:'RR-DEMO12',createdAt:new Date().toISOString(),status:'paid',team:{sport:'baseball',team:'Tigers',town:'Riverside',age:'10U',season:'Spring 2027',c1:'#f26a1b',c2:'#16120f'},
+  players:N.map((n,i)=>{const p=ph[i%4];return {f:n[0],l:n[1],n:n[2],pos:n[3],photo:{src:p[0],x:p[1],y:p[2],z:p[3]}};}),
+  coach:{f:'Mike',l:'Torres',photo:{src:'photos/coach.jpg',x:50,y:44,z:1.9}},teamPhoto:{src:'photos/team.jpg',x:50,y:58,z:1},
+  contact:{name:'Jamie Parent',email:'jamie@example.com',phone:'',partyDate:'2027-06-12',notes:'Demo order, made up.'},
+  shipping:{name:'Jamie Parent',line1:'123 Example St',city:'Riverside',state:'TX',zip:'00000'},amount:12*2100,amountPaid:12*2100,plan:demoPlan(12),history:[]};}
+
+/* ---------- images ---------- */
+const imgCache=new Map();
+function getImage(ph){if(!ph)return Promise.resolve(null);const k=ph.key||ph.src;if(imgCache.has(k))return imgCache.get(k);
+ const p=ph.src?new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Photo did not load: '+ph.src));im.src=ph.src;})
+  :fetch('/api/admin-photo?key='+encodeURIComponent(ph.key),{headers:{Authorization:'Bearer '+KEY}}).then(r=>{if(!r.ok)throw new Error('Photo missing on server');return r.blob();}).then(b=>createImageBitmap(b));
+ imgCache.set(k,p);return p;}
+
+/* ---------- list ---------- */
+async function loadList(){$('listMsg').textContent='Loading…';$('listMsg').className='msg';
+ try{LIST=DEMO?[summary(demoOrder())]:await api('/api/admin');$('listMsg').textContent=LIST.length?'':'No orders yet.';renderList();}catch(e){$('listMsg').textContent=e.message;$('listMsg').className='msg err';if(/admin key/i.test(e.message)){sessionStorage.removeItem('rrAdmin');show('login');}}}
+const summary=o=>({id:o.id,createdAt:o.createdAt,status:o.status,players:o.players.length,team:`${o.team.town} ${o.team.team} ${o.team.age}`,amount:o.amountPaid??o.amount,partyDate:o.contact.partyDate});
+function renderList(){const f=$('filter').value;const keep=o=>f==='all'||(f==='todo'?['paid','checked','sent_to_printer','printing'].includes(o.status):f==='shipped'?['shipped','delivered'].includes(o.status):o.status===f);
+ $('rows').innerHTML=LIST.filter(keep).map(o=>`<tr class="click" data-id="${esc(o.id)}"><td>${new Date(o.createdAt).toLocaleDateString('en-US')}</td><td><b>${esc(o.id)}</b></td><td>${esc(o.team)}</td><td>${o.players}</td><td>${money(o.amount)}</td><td>${esc(o.partyDate||'')}</td><td><span class="st ${esc(o.status)}">${STATUS[o.status]||esc(o.status)}</span></td></tr>`).join('')||'<tr><td colspan="7" class="small">Nothing here.</td></tr>';}
+$('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openOrder(tr.dataset.id);});
+$('filter').addEventListener('change',renderList);$('refreshBtn').addEventListener('click',loadList);
+
+/* ---------- detail ---------- */
+async function openOrder(id){show('detail');location.hash=id;$('dTitle').textContent='Loading…';
+ try{ORDER=DEMO?(ORDER&&ORDER.id===id?ORDER:demoOrder()):await api('/api/admin?id='+encodeURIComponent(id));renderDetail();}catch(e){$('dTitle').textContent=e.message;}}
+const kv=(rows)=>rows.filter(r=>r[1]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+function renderDetail(){const o=ORDER,s=o.shipping||{},c=o.contact||{};
+ $('dTitle').textContent=`${o.team.town} ${o.team.team} ${o.team.age}`;$('dStatus').className='st '+o.status;$('dStatus').textContent=STATUS[o.status]||o.status;
+ $('dSub').textContent=`${o.id} · created ${new Date(o.createdAt).toLocaleString('en-US')}${DEMO?' · DEMO (nothing is saved)':''}`;
+ $('dCustomer').innerHTML='<h3>Customer</h3>'+kv([['Name',esc(c.name)],['Email',`<a href="mailto:${esc(c.email)}" style="color:inherit">${esc(c.email)}</a>`],['Phone',esc(c.phone)],['Party date',esc(c.partyDate)]]);
+ $('dShip').innerHTML='<h3>Ship to</h3>'+(s.line1?kv([['Name',esc(s.name)],['Address',esc(s.line1)+(s.line2?'<br>'+esc(s.line2):'')],['City',`${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}`]]):'<p class="small">No address yet. Stripe adds it when the order is paid.</p>');
+ $('dOrder').innerHTML='<h3>Order</h3>'+kv([['Sport',esc(o.team.sport)],['Season',esc(o.team.season)],['Players',o.players.length],['Packs / boxes',`${o.players.length} / ${Math.ceil(o.players.length/20)}`],['Price',money(o.amount)],['Paid',o.amountPaid!=null?money(o.amountPaid):''],['Tracking',o.tracking?esc((o.tracking.carrier||'')+' '+(o.tracking.number||'')):'']]);
+ $('dNotes').textContent=c.notes?'Customer note: '+c.notes:'';$('note').value=o.adminNote||'';
+ if([...$('stSel').options].some(op=>op.value===o.status))$('stSel').value=o.status;
+ $('fmt').value=o.players.length>16?'jpg':'png';
+ $('pRows').innerHTML=o.players.map((p,i)=>`<tr data-i="${i}"><td>${i+1}</td><td><input value="${esc(p.f)}" data-k="f" maxlength="12"></td><td><input value="${esc(p.l)}" data-k="l" maxlength="14"></td><td><input value="${esc(p.n)}" data-k="n" maxlength="2" style="width:52px"></td><td><input value="${esc(p.pos)}" data-k="pos" maxlength="5" style="width:64px"></td><td><button class="ghost" data-save="${i}">Save</button></td></tr>`).join('');
+ const nm=i=>{const p=o.players[i];return p?esc(p.f+' '+p.l):'?';};
+ $('planRows').innerHTML=(o.plan||[]).map(pk=>`<tr><td>${pk.pack}</td><td>${nm(pk.rainbow)}</td><td>${nm(pk.green)}</td><td><b>${nm(pk.gold)}</b></td></tr>`).join('');
+ ['zipMsg','stMsg','moreMsg'].forEach(id=>{$(id).textContent='';$(id).className='msg';});
+ renderPreview(false);}
+async function renderPreview(all){const o=ORDER,box=$('prev');box.innerHTML='<span class="small">Drawing cards…</span>';
+ try{await RRPrint.fontsReady();const out=[];const imgs=await Promise.all(o.players.map(p=>getImage(p.photo)));
+  const list=all?o.players.map((p,i)=>[p,'base',i]):[[o.players[0],'base',0],[o.players[o.plan[0].gold],'gold',o.plan[0].gold],[o.players[o.plan[0].green],'green',o.plan[0].green],[o.players[o.plan[0].rainbow],'rainbow',o.plan[0].rainbow]];
+  for(const [p,k,i] of list)out.push(await RRPrint.playerFront(o,p,k,imgs[i]));
+  if(!all){out.push(await RRPrint.playerFront(o,{f:o.coach.f,l:o.coach.l,photo:o.coach.photo||{x:50,y:40,z:1}},'coach',o.coach.photo?await getImage(o.coach.photo):null));
+   const t=await RRPrint.teamFront(o,o.teamPhoto?await getImage(o.teamPhoto):null,o.players.map((p,i)=>[imgs[i],p.photo]));t.classList.add('land');out.push(t);
+   out.push(RRPrint.playerBack(o,o.players[0],'base',1));}
+  box.innerHTML='';out.forEach(cv=>box.appendChild(cv));
+ }catch(e){box.innerHTML=`<span class="msg err">${esc(e.message)}</span>`;}}
+$('prevBtn').addEventListener('click',()=>renderPreview(true));
+$('backBtn').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);show('list');loadList();});
+
+/* ---------- actions ---------- */
+async function act(body,msgId,okText){const m=$(msgId);m.className='msg';m.textContent='Working…';
+ if(DEMO){Object.assign(ORDER,body.status?{status:body.status}:{});m.textContent='Demo: nothing was saved or emailed.';m.className='msg ok';renderStatus();return;}
+ try{const r=await api('/api/admin',{method:'POST',body:JSON.stringify({id:ORDER.id,...body})});if(r.id===ORDER.id)ORDER=r;m.textContent=okText;m.className='msg ok';renderStatus();return r;}catch(e){m.textContent=e.message;m.className='msg err';}}
+function renderStatus(){$('dStatus').className='st '+ORDER.status;$('dStatus').textContent=STATUS[ORDER.status]||ORDER.status;}
+$('stBtn').addEventListener('click',()=>act({action:'status',status:$('stSel').value},'stMsg','Status saved.'));
+$('shipBtn').addEventListener('click',()=>{if(!$('trackNo').value.trim()){$('stMsg').textContent='Add the tracking number first.';$('stMsg').className='msg err';return;}
+ act({action:'status',status:'shipped',carrier:$('carrier').value,number:$('trackNo').value.trim(),url:$('trackUrl').value.trim()},'stMsg','Marked shipped. The customer got the tracking email.');});
+$('noteBtn').addEventListener('click',()=>act({action:'note',note:$('note').value},'moreMsg','Note saved.'));
+$('linkBtn').addEventListener('click',async()=>{const r=await act({action:'payment-link'},'moreMsg','Payment link emailed to the customer.');if(r&&r.paymentUrl)$('moreMsg').innerHTML+=` <a href="${esc(r.paymentUrl)}" target="_blank" rel="noopener" style="color:inherit">Open link</a>`;});
+$('delBtn').addEventListener('click',async()=>{if(!confirm(`Delete order ${ORDER.id} and all its photos for good? This can't be undone.`))return;const r=await act({action:'delete'},'moreMsg','Deleted.');if(r&&r.deleted){show('list');loadList();}});
+$('pRows').addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const i=+b.dataset.save,tr=b.closest('tr'),vals={};tr.querySelectorAll('input').forEach(inp=>vals[inp.dataset.k]=inp.value);
+ if(DEMO){Object.assign(ORDER.players[i],vals);renderPreview(false);return;}
+ const r=await act({action:'edit-player',index:i,...vals},'moreMsg','Player saved.');if(r)renderDetail();});
+const syncFmt=()=>{const pdf=$('layout').value==='pdf';$('fmt').disabled=pdf;$('fmt').value=$('layout').value==='list'&&ORDER&&ORDER.players.length<=16?'png':'jpg';};
+$('layout').addEventListener('change',syncFmt);
+$('slipBtn').addEventListener('click',()=>{const n=ORDER.players.length;const w=window.open('','_blank');if(!w)return;w.document.write(RRPrint.packingSlip(ORDER,n,Math.ceil(n/20)));w.document.close();w.focus();setTimeout(()=>w.print(),300);});
+$('zipBtn').addEventListener('click',async()=>{const btn=$('zipBtn'),m=$('zipMsg'),bar=$('zipBar'),fill=$('zipFill');btn.disabled=true;bar.hidden=false;m.className='msg';
+ try{const t0=Date.now();const pkg=await RRPrint.buildPackage(ORDER,{getImage,format:$('fmt').value,layout:$('layout').value,qrUrl:location.origin.startsWith('http')&&!/localhost|127\.0\.0\.1/.test(location.hostname)?location.origin+'/rip':'https://rookierip.com/rip',onProgress:(d,t,w)=>{fill.style.width=Math.round(d/t*90)+'%';m.textContent=`Drawing ${d} of ${t}: ${w}`;}});
+  m.textContent='Packing the ZIP…';const zip=new JSZip();const root=`${ORDER.id}-${ORDER.team.team.replace(/[^a-z0-9]+/gi,'-')}`;pkg.files.forEach(f=>zip.file(root+'/'+f.path,f.blob));
+  const blob=await zip.generateAsync({type:'blob',compression:'STORE'},md=>{fill.style.width=(90+md.percent/10)+'%';});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=root+'-print-files.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  fill.style.width='100%';m.className='msg ok';m.textContent=`Done in ${Math.round((Date.now()-t0)/1000)} s: ${pkg.cards.length} card designs, ${pkg.packs.length} packs, ${(blob.size/1048576).toFixed(0)} MB. Upload the ZIP to the printer, then set the status to "Sent to printer".`;
+ }catch(e){m.className='msg err';m.textContent='Could not make the files: '+e.message;}finally{btn.disabled=false;}});
+
+/* ---------- sign in ---------- */
+$('inBtn').addEventListener('click',async()=>{KEY=$('keyIn').value.trim();DEMO=false;$('loginMsg').textContent='Checking…';$('loginMsg').className='msg';
+ try{LIST=await api('/api/admin');sessionStorage.setItem('rrAdmin',KEY);show('list');$('listMsg').textContent=LIST.length?'':'No orders yet.';renderList();}catch(e){$('loginMsg').textContent=e.message==='Error 404'?'The server functions are not running here. Deploy the launch folder to Netlify, or try the demo order.':e.message;$('loginMsg').className='msg err';}});
+$('keyIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('inBtn').click();});
+$('demoBtn').addEventListener('click',()=>{DEMO=true;ORDER=demoOrder();show('detail');renderDetail();});
+$('outBtn').addEventListener('click',()=>{sessionStorage.removeItem('rrAdmin');KEY='';DEMO=false;show('login');});
+if(KEY){show('list');loadList().then(()=>{const h=location.hash.slice(1);if(/^RR-/.test(h))openOrder(h);});}else show('login');
+})();
+</script>
+</body>
+</html>

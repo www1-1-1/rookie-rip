@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en" data-live="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Custom trading card packs for youth sports teams. Every player gets a sealed foil pack of their team's cards, with a Gold 1/1 of a different teammate in every pack. Find your own Gold 1/1.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rookie Rip Â· Turn your team into trading cards">
+<meta property="og:description" content="Sealed foil packs for every player, with a Gold 1/1 of a different teammate in every pack. Find your own Gold 1/1 and trade for it.">
+<meta name="theme-color" content="#0b1019">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='26' rx='3' fill='%23e2b444' transform='rotate(8 16 16)'/%3E%3C/svg%3E"><title>Rookie Rip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Yellowtail&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: daylight site for team parents, with "under the lights" night bands wherever the cards appear. */
+:root{
+  --paper:#f5f6f8;--surface:#ffffff;--ink:#0f1724;--muted:#556070;--line:#dfe3ea;--accent-ink:#b86e00;--amber:#ffb627;
+  --band:#0b1019;--band-2:#141c2a;--band-ink:#ece8df;--band-muted:#95a0b2;--band-line:#253146;
+  --ok:#1f8a4c;--warn:#b45309;
+  --display:"Big Shoulders Display","Oswald","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --label:"Barlow Condensed","Arial Narrow","Segoe UI",sans-serif;
+  --script:"Yellowtail","Brush Script MT",cursive;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e131d;--surface:#151c29;--ink:#ece8df;--muted:#9aa5b6;--line:#263247;--accent-ink:#ffc14d;--ok:#4ade80;--warn:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e131d;--surface:#151c29;--ink:#ece8df;--muted:#9aa5b6;--line:#263247;--accent-ink:#ffc14d;--ok:#4ade80;--warn:#fbbf24;color-scheme:dark}
+@property --px{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --py{syntax:'<percentage>';inherits:true;initial-value:50%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,58px)}
+h3{font-size:26px}
+p{margin:0}
+.eyebrow{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:var(--accent-ink);margin-bottom:14px}
+.band .eyebrow{color:var(--amber)}
+.lede{color:var(--muted);max-width:58ch;margin-top:16px;font-size:18px}
+.band .lede{color:var(--band-muted)}
+.btn{font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:16px;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;background:var(--amber);color:#1a1205;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.small{padding:9px 16px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.btn:focus-visible,a:focus-visible,.slot:focus-visible,.pack-btn:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.prow:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+section{padding-block:84px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--band);color:var(--band-ink);border-bottom:1px solid var(--band-line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--band)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.08em;color:var(--band-ink);text-decoration:none}
+.logo i{width:22px;height:30px;border-radius:3px;background:linear-gradient(135deg,#6e4b0e,#d9b04a 30%,#fff0b3 50%,#c8952c 70%);box-shadow:-6px 2px 0 -1px #f26a1b;transform:rotate(8deg);display:block}
+.nav-links{display:flex;gap:26px;align-items:center;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.nav-links a{color:var(--band-muted);text-decoration:none}
+.nav-links a:hover{color:var(--band-ink)}
+.nav .btn{padding:10px 18px;font-size:14px;color:#1a1205}
+
+/* bands */
+.band{background:var(--band);color:var(--band-ink);position:relative;overflow:hidden}
+.hero{padding-block:64px 84px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:720px;background:radial-gradient(ellipse at 72% 32%,rgba(255,182,39,.17),transparent 55%),radial-gradient(ellipse at 15% 0%,rgba(120,160,255,.10),transparent 50%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lede{font-size:19px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:30px}
+.price-note{font-family:var(--label);font-size:16px;letter-spacing:.06em;color:var(--band-muted)}
+.price-note b{color:var(--band-ink)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-family:var(--label);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--band-muted)}
+.trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:9px;vertical-align:2px}
+.stage{position:relative;height:500px}
+.stage .pack{position:absolute;left:2%;top:40px;width:200px;transform:rotate(-8deg)}
+.stage .card{position:absolute;width:210px}
+.stage .c1{left:30%;top:70px;--rot:-4deg;z-index:2}
+.stage .c2{left:47%;top:30px;--rot:5deg;z-index:3}
+.stage .c3{left:62%;top:110px;--rot:13deg;z-index:4}
+
+/* home sections */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 26px 30px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.step-n{font-family:var(--display);font-weight:900;font-size:54px;line-height:1;color:var(--accent-ink)}
+.step p{color:var(--muted);font-size:16px}
+.step .time{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.rip-zone{margin-top:36px;min-height:420px;display:grid;place-items:center}
+.pack-btn{background:none;border:0;padding:0;cursor:pointer;width:230px;max-width:62vw;display:block;color:inherit}
+.pack-btn:hover .pack{transform:translateY(-4px) rotate(-1.5deg)}
+.pack-btn .pack{transition:transform .2s}
+.pack-btn.shake .pack{animation:shake .5s ease-in-out}
+.pack-btn.gone{animation:tearAway .45s ease-in forwards}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes tearAway{to{transform:translateY(-60px) scale(.85);opacity:0}}
+.rip-hint{margin-top:18px;text-align:center;font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--band-muted);font-size:14px}
+.grid18{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;width:100%;align-items:start}
+.slot{background:none;border:0;padding:0;cursor:pointer;display:block;width:100%;color:inherit;opacity:0;transform:translateY(24px) scale(.9);animation:deal .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*40ms)}
+@keyframes deal{to{opacity:1;transform:none}}
+.slot .card{filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.slot .card.landscape{margin-top:14%}
+.slot.hit-gold .card{filter:drop-shadow(0 0 18px rgba(255,205,90,.85))}
+.slot.hit-black .card{filter:drop-shadow(0 0 14px rgba(255,255,255,.45))}
+.slot.hit-green .card{filter:drop-shadow(0 0 14px rgba(90,240,150,.7))}
+.slot.hit-ref .card{filter:drop-shadow(0 0 10px rgba(255,120,200,.5))}
+.rip-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.rip-status{font-family:var(--label);font-size:18px;letter-spacing:.04em;min-height:1.6em;flex:1 1 280px}
+.rip-status b{color:var(--amber)}.rip-status .gold{color:#ffd66b}
+.inside{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.mini-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mini-row figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mini-row figcaption{font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.mini-row figcaption small{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ptypes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.ptype{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.pt-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--accent-ink);padding-bottom:8px}
+.pt-head b{font-family:var(--display);font-weight:900;font-size:22px;text-transform:uppercase}
+.pt-head span{font-family:var(--label);font-weight:700;letter-spacing:.08em;font-size:13px;color:var(--muted);text-transform:uppercase}
+.ptype .contents{margin-top:6px}
+.ptype .contents li{font-size:15px;padding:8px 0}
+.calc{display:grid;gap:14px}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--band-muted)}
+.calc label b{font-family:var(--display);font-size:30px;color:var(--band-ink)}
+.calc input[type=range]{width:100%;accent-color:var(--amber)}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-out div{background:var(--band-2);border:1px solid var(--band-line);border-radius:12px;padding:12px 14px}
+.calc-out small{display:block;font-family:var(--label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--band-muted)}
+.calc-out b{font-family:var(--display);font-weight:900;font-size:34px;color:var(--amber);font-variant-numeric:tabular-nums}
+.calc-out s{color:var(--band-muted);font-size:16px;margin-left:6px}
+@media (max-width:560px){.ptypes{grid-template-columns:1fr}}
+.contents{list-style:none;margin:26px 0 0;padding:0}
+.contents li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.contents li b{font-family:var(--display);font-weight:900;font-size:19px;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.contents li:last-child{border-bottom:0;font-weight:700}
+.price-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:44px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.plan-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.plan-name{font-family:var(--label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-size:15px}
+.plan-price{font-family:var(--display);font-weight:900;font-size:76px;line-height:.9}
+.plan-price .was{font-size:34px;color:var(--muted);margin-right:12px;text-decoration-thickness:3px;vertical-align:14px}
+.plan-price small{font-family:var(--label);font-size:18px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-left:6px}
+.pill{font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--amber);color:#1a1205}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.plan li{display:flex;gap:12px;font-size:16px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--amber) 0 4px,transparent 5px),var(--paper);box-shadow:inset 0 0 0 1.5px var(--accent-ink)}
+.plan .fine{font-size:14px;color:var(--muted)}
+.split{background:var(--band);color:var(--band-ink);border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.split h3{font-size:30px}
+.split p{color:var(--band-muted);font-size:16px}
+.math{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-family:var(--label);font-size:18px;color:var(--band-muted)}
+.math .big{font-family:var(--display);font-weight:900;font-size:56px;color:var(--amber);line-height:1}
+.venmo{margin-top:auto;background:var(--band-2);border:1px solid var(--band-line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45}
+.venmo b{display:block;font-family:var(--label);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);margin-bottom:4px}
+.faq{margin-top:40px;max-width:820px}
+details.q{border-bottom:1px solid var(--line)}
+details.q summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:19px;position:relative}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:30px;color:var(--accent-ink)}
+details.q[open] summary::after{content:"–"}
+details.q p{padding:0 0 22px;color:var(--muted);max-width:66ch}
+.cta-grid{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.cta-card{background:var(--band-2);border:1px solid var(--band-line);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:16px}
+.cta-card p{color:var(--band-muted);font-size:15px}
+.seasons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.season{border:1px solid var(--band-line);border-radius:12px;padding:12px;font-family:var(--label);text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--band-muted)}
+.season b{display:block;color:var(--band-ink);font-size:17px}
+footer{padding-block:40px 60px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* order builder */
+.order-head{padding-block:40px 28px}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.stepper button{font-family:var(--label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;border:0;border-radius:999px;padding:9px 16px;background:var(--band-2);color:var(--band-muted);cursor:pointer;box-shadow:inset 0 0 0 1px var(--band-line)}
+.stepper button[aria-current="step"]{background:var(--amber);color:#1a1205;box-shadow:none}
+.stepper button.done{color:var(--band-ink)}
+.ostep{padding-block:44px 80px}
+.o-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;min-width:0}
+.panel h3{font-size:24px;margin-bottom:6px}
+.panel .hint{color:var(--muted);font-size:15px;margin-bottom:18px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.fgrid .full{grid-column:1/-1}
+.fld{display:flex;flex-direction:column;gap:6px;font-family:var(--label);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--muted);min-width:0}
+.fld input,.fld select,.fld textarea{font:500 16px var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+.fld input[type=color]{padding:4px;height:46px;cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+.o-nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.preview-dark{background:var(--band);border-radius:16px;padding:26px;display:flex;align-items:center;justify-content:center;gap:24px;min-height:360px;position:sticky;top:90px;flex-wrap:wrap}
+.preview-dark .pack{width:150px;transform:rotate(-6deg)}
+.preview-dark .card{width:180px;--rot:4deg}
+.preview-dark .box-scene{width:auto;padding:0}
+.preview-dark .box-scene::after{display:none}
+.plist{display:flex;flex-direction:column;gap:8px;max-height:620px;overflow:auto;padding-right:4px}
+.prow{display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.pmeta{min-width:0}
+.pname{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname .ph{color:var(--muted);font-weight:500}
+.psub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.st.todo{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.ed-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ed-col .preview-dark{position:static;min-height:0}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--paper);transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--accent-ink)}
+.drop b{font-family:var(--display);font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.drop span{color:var(--muted);font-size:14px}
+.drop.has{flex-direction:row;text-align:left;gap:14px;padding:12px 16px;justify-content:flex-start}
+.drop.has img{width:52px;height:66px;object-fit:cover;border-radius:6px;flex:none}
+.drop.has div{display:flex;flex-direction:column;gap:2px}
+.ed-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+optgroup{font-weight:700}
+.prow.sel{border-color:var(--accent-ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--amber) 45%,transparent)}
+.prow input,.prow select{font:500 15px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%;min-width:0}
+.thumb{width:44px;height:56px;border-radius:6px;background:var(--line) center/cover no-repeat;display:grid;place-items:center;font-family:var(--label);font-size:10px;color:var(--muted);text-align:center;line-height:1.1}
+.icon-btn{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:20px;padding:4px 6px;border-radius:6px}
+.icon-btn:hover{color:var(--ink);background:var(--line)}
+.plist-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.plist-empty{margin:0;padding:22px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:15px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer}
+.consent input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--gold,#e2b444)}
+.consent a{color:inherit}
+.upbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 8px}
+.upbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e2b444,#fff0b3);transition:width .25s}
+.ed-empty{width:min(300px,80vw);aspect-ratio:5/7;border:2px dashed var(--band-line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--band-muted);font-family:var(--label);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.editor{display:flex;flex-direction:column;align-items:center;gap:16px}
+.editor .card{width:min(300px,80vw)}
+.editor .card.cropping .photo{cursor:grab;touch-action:none}
+.ed-controls{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;color:var(--band-ink)}
+.ed-controls label{display:flex;align-items:center;gap:12px;font-family:var(--label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--band-muted)}
+.ed-controls input[type=range]{flex:1}
+.qual{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--band-2);color:var(--band-ink)}
+.qual.ok{box-shadow:inset 3px 0 0 #4ade80}.qual.warn{box-shadow:inset 3px 0 0 #fbbf24}.qual.none{box-shadow:inset 3px 0 0 var(--band-line)}
+.review-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
+.sum{display:grid;gap:10px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.sum-row b{font-family:var(--display);font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.sum-row.total{border-top:1px solid var(--line);padding-top:12px;font-weight:700}
+.sum-row.total b{font-size:34px;color:var(--accent-ink)}
+.notice{border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--amber) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--amber) 50%,var(--line));font-size:15px}
+.err{color:var(--warn);font-size:14px;min-height:1.2em}
+
+/* ---------- card system ---------- */
+.card{position:relative;width:100%;max-width:100%;aspect-ratio:5/7;container-type:inline-size;--mx:50%;--my:50%;--rx:0deg;--ry:0deg;transform:perspective(1100px) rotateZ(var(--rot,0deg)) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.card.landscape{aspect-ratio:7/5}
+.card.tilting{transition:none}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:3cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.landscape .face{border-radius:2.2cqw}
+.face.back{transform:rotateY(180deg)}
+.frame{position:absolute;inset:0;padding:4.4cqw}
+.r-base .frame{background:linear-gradient(160deg,var(--c1),color-mix(in srgb,var(--c1) 58%,#000))}
+.r-refractor .frame{background:conic-gradient(from 210deg at 50% 50%,#cfd6df,#f7f9fb,#97a2b0,#e9eef3,#b6bfca,#cfd6df)}
+.r-green .frame{background:linear-gradient(150deg,#0b5d2a,#38e07b 28%,#d4ffe1 45%,#22b45c 62%,#0a4d22 82%,#5df29a)}
+.r-black .frame{background:linear-gradient(150deg,#050505,#2c2c33 28%,#7a7a86 44%,#151518 60%,#000 80%,#45454d)}
+.r-gold .frame{background:linear-gradient(135deg,#6e4b0e,#d9b04a 24%,#fff0b3 44%,#c8952c 60%,#7a5410 80%,#e6c35f)}
+.r-coach .frame{background:linear-gradient(160deg,#25252b,#0f0f12)}
+.r-team .frame{background:linear-gradient(160deg,var(--c2),color-mix(in srgb,var(--c2) 70%,#555))}
+.photo{position:absolute;left:4.4cqw;right:4.4cqw;top:4.4cqw;bottom:23cqw;overflow:hidden;border-radius:1.2cqw;box-shadow:0 0 0 .9cqw var(--c3);background:#1c2230}
+.r-refractor .photo{box-shadow:0 0 0 .9cqw #eef2f6}.r-green .photo{box-shadow:0 0 0 .9cqw #c9ffd9}.r-black .photo{box-shadow:0 0 0 .9cqw #1b1b1f,0 0 0 1.4cqw #8a8a96}.r-gold .photo{box-shadow:0 0 0 .9cqw #fff0b3}.r-coach .photo{box-shadow:0 0 0 .9cqw var(--c1)}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transform:scale(var(--z,1));transform-origin:var(--oo,50% 50%);user-select:none;-webkit-user-drag:none;pointer-events:none}
+.r-black .photo>img{filter:contrast(1.12) saturate(.8)}
+.photo::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,transparent 24%,transparent 64%,rgba(0,0,0,.55) 100%)}
+.photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.r-gold .photo::before{background:linear-gradient(160deg,rgba(255,206,100,.55),rgba(140,80,0,.35));mix-blend-mode:soft-light}
+.r-green .photo::before{background:linear-gradient(160deg,rgba(120,255,170,.5),rgba(0,90,40,.35));mix-blend-mode:soft-light}
+.r-black .photo::before{background:linear-gradient(160deg,rgba(0,0,0,.15),rgba(0,0,0,.45));mix-blend-mode:multiply}
+.r-refractor .photo::before{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(80,90,120,.2));mix-blend-mode:soft-light}
+.nophoto{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--label);font-weight:700;letter-spacing:.14em;font-size:5cqw;color:rgba(255,255,255,.55);background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 3cqw,transparent 3cqw 6cqw),#1c2230}
+.motif{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.55}
+.script{position:absolute;left:7cqw;top:5.5cqw;max-width:62cqw;font-family:var(--script);font-size:14.5cqw;line-height:1;color:var(--c1);transform:rotate(-9deg);-webkit-text-stroke:1.6cqw var(--c2);paint-order:stroke fill;text-shadow:0 1cqw 2cqw rgba(0,0,0,.35);z-index:4;white-space:nowrap}
+.r-gold .script{color:#ffe38a;-webkit-text-stroke-color:#3b2705}.r-green .script{color:#d4ffe1;-webkit-text-stroke-color:#063a1a}.r-black .script{color:#f2f2f2;-webkit-text-stroke-color:#000}.r-refractor .script{color:#fff;-webkit-text-stroke-color:#1b2230}
+.tag{position:absolute;right:7cqw;top:7cqw;display:flex;align-items:center;gap:1.4cqw;font-family:var(--label);font-weight:700;font-size:4.2cqw;letter-spacing:.08em;padding:.8cqw 2.4cqw .8cqw 1.2cqw;border-radius:9cqw;background:rgba(10,10,12,.72);color:#f4efe6;z-index:4}
+.tag svg{width:4.8cqw;height:4.8cqw;display:block}
+.chip{position:absolute;right:6.4cqw;bottom:25cqw;font-family:var(--label);font-weight:700;font-size:3.8cqw;letter-spacing:.12em;padding:.8cqw 2.2cqw;border-radius:1cqw;z-index:4;text-transform:uppercase}
+.r-refractor .chip{background:linear-gradient(90deg,#ff5fa2,#ffd25f,#5fffc6,#5fb8ff,#c25fff);color:#101318}.r-green .chip{background:#062b16;color:#7dffb0;box-shadow:0 0 0 .4cqw #38e07b}.r-black .chip{background:#000;color:#fff;box-shadow:0 0 0 .4cqw #8a8a96}.r-gold .chip{background:#1a1206;color:#ffe38a;box-shadow:0 0 0 .4cqw #e6c35f}
+.serial{position:absolute;right:6cqw;top:16cqw;z-index:5;display:flex;align-items:baseline;padding:1.3cqw 2.6cqw 1.5cqw;border-radius:1.8cqw;font-family:var(--display);font-weight:900;line-height:.9;font-variant-numeric:tabular-nums}
+.serial b{font-size:8.6cqw}.serial i{font-style:normal;font-size:4.8cqw;margin-left:.3cqw;opacity:.8}
+.r-gold .serial{background:linear-gradient(135deg,#fff5cf,#e6b84a 45%,#a06e16);color:#2a1a03;box-shadow:0 0 0 .6cqw #2a1a03,0 0 5cqw rgba(255,214,102,.7)}
+.r-green .serial{background:linear-gradient(135deg,#e6ffee,#43e588 45%,#12863f);color:#03200e;box-shadow:0 0 0 .6cqw #03200e,0 0 4cqw rgba(90,240,150,.5)}
+.r-black .serial{background:linear-gradient(135deg,#43434c,#060606 55%,#24242a);color:#fff;box-shadow:0 0 0 .6cqw #b8b8c4,0 0 4cqw rgba(255,255,255,.25)}
+.plate{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4.4cqw;height:16cqw;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2.6cqw;padding:0 3cqw;border-radius:1.2cqw;background:var(--c2);z-index:4}
+.pos{min-width:10.5cqw;height:10.5cqw;padding:0 1.4cqw;border-radius:6cqw;display:grid;place-items:center;background:var(--c1);color:var(--c2);font-family:var(--label);font-weight:700;font-size:4.2cqw}
+.nm{display:flex;flex-direction:column;line-height:.95;min-width:0}
+.nm small{font-family:var(--label);font-weight:600;font-size:4.2cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--c3);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm b{font-family:var(--display);font-weight:900;font-size:9.2cqw;text-transform:uppercase;color:var(--c3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.no{font-family:var(--display);font-weight:900;font-size:9cqw;color:var(--c1)}
+.r-refractor .plate{background:#121821;box-shadow:inset 0 0 0 .5cqw #c9d2dc}
+.r-green .plate{background:#062b16;box-shadow:inset 0 0 0 .5cqw #5df29a}.r-green .pos{background:#5df29a;color:#062b16}.r-green .no{color:#5df29a}.r-green .nm b,.r-green .nm small{color:#eafff1}
+.r-black .plate{background:#000;box-shadow:inset 0 0 0 .5cqw #8a8a96}.r-black .pos{background:#f2f2f2;color:#000}.r-black .no,.r-black .nm b,.r-black .nm small{color:#f2f2f2}
+.r-gold .plate{background:#1a1206;box-shadow:inset 0 0 0 .5cqw #e6c35f}.r-gold .pos{background:linear-gradient(135deg,#fff0b3,#c8952c);color:#2a1a03}
+.r-gold .nm b,.r-gold .no{background:linear-gradient(180deg,#fff3c4,#d9a93a 60%,#fff0b3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-refractor .nm b,.r-refractor .nm small,.r-gold .nm small{color:#f4efe6}
+.r-coach .plate{background:var(--c1)}.r-coach .pos{background:var(--c2);color:var(--c1)}.r-coach .nm b,.r-coach .nm small,.r-coach .no{color:var(--c2)}
+.fx,.shine{position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:inherit}
+.shine{background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 42%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s}
+.card:hover .shine,.card.tilting .shine{opacity:1}
+.fx-refractor,.fx-black{background:repeating-linear-gradient(115deg,#ff2d8f 0%,#ffd000 7%,#2dffb4 14%,#2da2ff 21%,#b42dff 28%,#ff2d8f 35%);background-size:320% 320%;background-position:var(--px) var(--py);mix-blend-mode:color-dodge;opacity:.3}
+.fx-black{opacity:.24}
+.fx-green{background:radial-gradient(circle,rgba(220,255,230,.9) 0 .3cqw,transparent .55cqw) 0 0/8cqw 8cqw,repeating-linear-gradient(115deg,rgba(60,255,140,0) 0%,rgba(140,255,185,.6) 8%,rgba(60,255,140,0) 16%);background-size:8cqw 8cqw,300% 300%;background-position:0 0,var(--px) var(--py);mix-blend-mode:color-dodge;opacity:.5}
+.fx-gold{background:radial-gradient(circle,rgba(255,250,220,.95) 0 .35cqw,transparent .6cqw) 0 0/7cqw 7cqw,radial-gradient(circle,rgba(255,236,170,.8) 0 .25cqw,transparent .5cqw) 3.5cqw 3.5cqw/9cqw 9cqw,repeating-linear-gradient(125deg,rgba(255,215,120,0) 0%,rgba(255,232,160,.5) 9%,rgba(255,215,120,0) 15%);background-size:7cqw 7cqw,9cqw 9cqw,280% 280%;background-position:0 0,3.5cqw 3.5cqw,var(--px) var(--py);mix-blend-mode:color-dodge;opacity:.5}
+.idle .fx{animation:sweep 6s ease-in-out infinite alternate}
+.card.tilting .fx{animation:none}
+@keyframes sweep{0%{--px:10%;--py:20%}100%{--px:90%;--py:80%}}
+.tphoto{position:absolute;left:3cqw;right:3cqw;top:3cqw;bottom:15.5cqw;border-radius:1cqw;overflow:hidden;box-shadow:0 0 0 .7cqw var(--c1);background:#1c2230}
+.tphoto img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 58%);display:block}
+.tphoto .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.5cqw;background:var(--c1)}
+.tphoto .mosaic img{min-width:0;min-height:0}
+.tphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,transparent 70%,rgba(0,0,0,.45) 100%)}
+.landscape .frame{padding:3cqw}
+.landscape .script{left:5.5cqw;top:4.5cqw;font-size:10cqw;-webkit-text-stroke-width:1.1cqw;max-width:60cqw}
+.landscape .tag{right:5.5cqw;top:5.5cqw;font-size:2.8cqw;gap:1cqw;padding:.6cqw 1.8cqw .6cqw .9cqw}
+.landscape .tag svg{width:3.3cqw;height:3.3cqw}
+.tband{position:absolute;left:3cqw;right:3cqw;bottom:3cqw;height:11cqw;background:var(--c2);border-radius:1cqw;display:flex;align-items:center;gap:2.2cqw;padding:0 3cqw;box-shadow:inset 0 -.8cqw 0 var(--c1);z-index:4}
+.tb-year{font-family:var(--display);font-weight:900;font-size:7.6cqw;color:var(--c1);line-height:1}
+.tb-name{font-family:var(--display);font-weight:900;font-size:7.6cqw;color:var(--c3);letter-spacing:.05em;line-height:1;white-space:nowrap}
+.tb-meta{margin-left:auto;font-family:var(--label);font-weight:700;font-size:2.6cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--c3);opacity:.8;text-align:right;line-height:1.3;white-space:nowrap}
+.back{background:#efe8da;color:#1a1410;display:flex;flex-direction:column;padding:4.4cqw;gap:3cqw;font-family:var(--label)}
+.bk-band{display:grid;grid-template-columns:auto 1fr auto;gap:2.6cqw;align-items:center;background:var(--c2);color:var(--c3);border-radius:1.4cqw;padding:2.4cqw 3cqw;box-shadow:inset 0 -1cqw 0 var(--c1)}
+.bk-num{font-family:var(--display);font-weight:900;font-size:10cqw;color:var(--c1);line-height:1}
+.bk-name{font-family:var(--display);font-weight:900;font-size:6.4cqw;text-transform:uppercase;line-height:1}
+.bk-meta{font-size:3.3cqw;letter-spacing:.08em;opacity:.8;text-transform:uppercase}
+.bk-cardno{font-family:var(--display);font-weight:900;font-size:4.4cqw;background:var(--c1);color:var(--c2);padding:.6cqw 1.8cqw;border-radius:1cqw}
+.bk-label{font-size:3.2cqw;letter-spacing:.14em;text-transform:uppercase;color:#6b3a12;font-weight:700}
+.bk-team{font-family:var(--script);font-size:13cqw;line-height:1;color:var(--c1);-webkit-text-stroke:1.2cqw var(--c2);paint-order:stroke fill;transform:rotate(-5deg);margin:1cqw 0}
+.bk-roster{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw 3cqw;font-family:var(--body);font-size:3.4cqw;font-weight:600;color:#1a1410}
+.bk-roster span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-roster.big{grid-template-columns:repeat(3,1fr);font-size:2.5cqw;gap:.3cqw 2cqw}
+.landscape .bk-roster.big{grid-template-columns:repeat(4,1fr);font-size:2cqw}
+.bk-note{font-family:var(--label);font-weight:700;font-size:3.3cqw;letter-spacing:.06em;text-transform:uppercase;color:#1a1410;background:color-mix(in srgb,var(--c1) 18%,#efe8da);border-left:1cqw solid var(--c1);padding:1.2cqw 2cqw;border-radius:.8cqw}
+.bk-foot{margin-top:auto;display:flex;justify-content:space-between;font-size:3cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.7;border-top:.3cqw solid rgba(0,0,0,.2);padding-top:1.6cqw}
+.landscape .back{padding:3cqw;gap:2cqw}.landscape .bk-band{padding:1.6cqw 2.4cqw}.landscape .bk-num{font-size:7cqw}.landscape .bk-name{font-size:4.6cqw}.landscape .bk-meta{font-size:2.4cqw}.landscape .bk-cardno{font-size:3.2cqw}.landscape .bk-label{font-size:2.3cqw}.landscape .bk-roster{grid-template-columns:repeat(3,1fr);font-size:2.5cqw}.landscape .bk-foot{font-size:2.2cqw}
+.brandback{display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c1) 35%,var(--c2)),var(--c2) 70%)}
+.brandback::before{content:"";position:absolute;inset:4cqw;border:.6cqw solid var(--c1);border-radius:2cqw;opacity:.7}
+.bb-logo{position:relative;text-align:center;font-family:var(--display);font-weight:900;font-size:17cqw;line-height:.85;letter-spacing:.06em}
+.r-thanks{background:linear-gradient(158deg,transparent 0 46%,var(--c1) 46% 64%,transparent 64%),radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--c2) 80%,#3a3a3a),var(--c2) 70%);color:#ece8df}
+.tyf{position:absolute;inset:0;padding:7cqw 7cqw 6cqw;display:flex;flex-direction:column;gap:3.4cqw}
+.tyf-brand{font-family:var(--display);font-weight:900;font-size:7cqw;letter-spacing:.16em}
+.tyf-title{font-family:var(--display);font-weight:900;font-size:13cqw;line-height:.88;text-transform:uppercase}
+.tyf-title em{font-style:normal;color:var(--c1)}
+.tyf p{margin:0;font-family:var(--body);font-size:4.2cqw;line-height:1.35;color:#e4ded3}
+.tyf-row{margin-top:auto;display:grid;grid-template-columns:32cqw 1fr;gap:4cqw;align-items:center;background:#efe8da;color:#1a1410;border-radius:2.4cqw;padding:2.6cqw}
+.tyf-social{display:flex;flex-direction:column;gap:.6cqw;font-family:var(--label);font-weight:700;font-size:4cqw}
+.tyf-social b{font-family:var(--display);font-weight:900;font-size:6.4cqw}
+.qr{width:100%;aspect-ratio:1;background:#efe8da;border-radius:1cqw;overflow:hidden;font-family:var(--mono);font-size:2.6cqw;word-break:break-all}
+.qr canvas,.qr img{width:100%!important;height:auto!important}
+.pack{position:relative;aspect-ratio:287/515;max-width:100%;container-type:inline-size;filter:drop-shadow(0 22px 30px rgba(0,0,0,.6))}
+.pack-body{position:absolute;inset:0;clip-path:var(--crimp);background:linear-gradient(158deg,transparent 0 37%,var(--c1) 37% 58%,transparent 58%),linear-gradient(158deg,transparent 0 60%,color-mix(in srgb,var(--c1) 55%,#000) 60% 63%,transparent 63%),radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--c2) 80%,#333),var(--c2) 70%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:11cqw 8cqw}
+.crimp{position:absolute;left:0;right:0;height:4.4%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3.4cqw),linear-gradient(180deg,#9ea6b0,#5d646d);clip-path:var(--crimp)}
+.crimp.top{top:0}.crimp.bot{bottom:0}
+.pack-sheen{position:absolute;inset:0;clip-path:var(--crimp);background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 58%);background-size:250% 100%;background-position:var(--px) 0;mix-blend-mode:screen;pointer-events:none}
+.pack.idle .pack-sheen{animation:sweep 5s ease-in-out infinite alternate}
+.silver{background:linear-gradient(180deg,#f4f6f8,#9aa3ad 55%,#e3e7ec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pk-top,.pk-mid,.pk-bot{display:flex;flex-direction:column;align-items:center;gap:2.2cqw;width:100%}
+.pk-mid{gap:3.6cqw}
+.pk-brand{font-family:var(--display);font-weight:900;font-size:11cqw;letter-spacing:.14em}
+.pk-league{font-family:var(--label);font-weight:700;font-size:4.6cqw;letter-spacing:.14em;color:var(--c1);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pk-script{font-family:var(--script);font-size:26cqw;line-height:.9;color:var(--c1);-webkit-text-stroke:2.4cqw var(--c2);paint-order:stroke fill;transform:rotate(-8deg);white-space:nowrap}
+.pk-season{font-family:var(--display);font-weight:800;font-size:8.6cqw;letter-spacing:.06em}
+.pk-fan{position:relative;width:54cqw;height:33cqw}
+.pk-fan i{position:absolute;left:50%;bottom:0;width:24cqw;height:33.6cqw;border-radius:1.6cqw;transform-origin:50% 100%;box-shadow:0 0 0 .8cqw var(--c2)}
+.pk-fan i:nth-child(1){transform:translateX(-50%) rotate(-18deg);background:linear-gradient(160deg,var(--c1),color-mix(in srgb,var(--c1) 50%,#000))}
+.pk-fan i:nth-child(2){transform:translateX(-50%);background:linear-gradient(135deg,#9aa3ad,#e3e7ec 45%,#7d8792)}
+.pk-fan i:nth-child(3){transform:translateX(-50%) rotate(18deg);background:linear-gradient(135deg,#6e4b0e,#d9b04a 30%,#fff0b3 50%,#c8952c 70%)}
+.pk-count{font-family:var(--display);font-weight:900;font-size:9cqw;letter-spacing:.08em}
+.pk-chase{font-family:var(--label);font-weight:700;font-size:5cqw;letter-spacing:.12em;color:var(--c1)}
+.pk-chase b{color:#e2b444}
+.box-scene{perspective:1100px;padding:30px 0;display:grid;place-items:center;position:relative}
+.box3d{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-32deg);transition:transform .6s}
+.box3d:hover{transform:rotateX(-10deg) rotateY(-52deg)}
+.bf{position:absolute;overflow:hidden;container-type:inline-size}
+.bf-front{inset:0;transform:translateZ(calc(var(--d)/2))}
+.bf-side{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d))/2);transform:rotateY(90deg) translateZ(calc(var(--w)/2));filter:brightness(.82)}
+.bf-top{width:var(--w);height:var(--d);top:calc((var(--h) - var(--d))/2);transform:rotateX(90deg) translateZ(calc(var(--h)/2));filter:brightness(1.12)}
+.bx{background:linear-gradient(158deg,transparent 0 40%,var(--c1) 40% 60%,transparent 60%),radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--c2) 78%,#3a3a3a),var(--c2) 70%);color:#ece8df}
+.bxf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8cqw 6cqw 7cqw}
+.bxf .silver{font-family:var(--display);font-weight:900;font-size:9cqw;letter-spacing:.14em}
+.bx-kind{font-family:var(--label);font-weight:700;letter-spacing:.3em;font-size:4.2cqw;color:var(--c1);margin-top:1.5cqw;white-space:nowrap}
+.bx-script{font-family:var(--script);font-size:25cqw;line-height:.95;color:var(--c1);-webkit-text-stroke:2cqw var(--c2);paint-order:stroke fill;transform:rotate(-8deg);margin-top:6cqw;white-space:nowrap}
+.bx-season{font-family:var(--display);font-weight:800;font-size:6.6cqw;letter-spacing:.06em;margin-top:3cqw}
+.bx-icon{width:12cqw;margin-top:auto}.bx-icon svg{width:100%;height:auto;display:block}
+.bx-badge{margin-top:3cqw;display:flex;gap:2cqw;align-items:center;font-family:var(--display);font-weight:900;font-size:4.6cqw;letter-spacing:.06em}
+.bx-badge span{padding:1cqw 2.4cqw;border-radius:1.4cqw;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 .4cqw rgba(255,255,255,.35)}
+.bx-badge .gd{background:linear-gradient(135deg,#fff5cf,#e6b84a 45%,#a06e16);color:#2a1a03}
+.vt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--display);font-weight:900;font-size:15cqw;letter-spacing:.12em;white-space:nowrap}
+.side-ic{position:absolute;left:50%;bottom:8cqw;width:26cqw;transform:translateX(-50%)}.side-ic svg{width:100%;height:auto;display:block}
+/* one continuous zigzag stripe around the box: each face's edge meets the next face at the same height */
+.bx{background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--c2) 78%,#3a3a3a),var(--c2) 70%)}
+.stripe,.stripe2{position:absolute;inset:0;pointer-events:none}
+.stripe{background:var(--c1);clip-path:polygon(0 calc(var(--a) - 11%),100% calc(var(--b) - 11%),100% calc(var(--b) + 11%),0 calc(var(--a) + 11%))}
+.stripe2{background:color-mix(in srgb,var(--c1) 55%,#000);clip-path:polygon(0 calc(var(--a) + 13%),100% calc(var(--b) + 13%),100% calc(var(--b) + 16%),0 calc(var(--a) + 16%))}
+.tp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw}
+.tp .silver{font-family:var(--display);font-weight:900;font-size:8cqw;letter-spacing:.16em}
+.tp small{font-family:var(--label);font-weight:700;letter-spacing:.24em;font-size:3.6cqw;text-transform:uppercase;color:var(--c1)}
+
+@media (max-width:980px){
+  .hero-grid,.inside,.price-grid,.cta-grid,.o-grid{grid-template-columns:1fr}
+  .stage{height:420px;max-width:560px;margin:0 auto;width:100%}
+  .steps{grid-template-columns:1fr}
+  .grid18,.review-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nav-links a:not(.btn){display:none}
+  .preview-dark{position:static}
+}
+@media (max-width:560px){
+  section{padding-block:60px}
+  .stage{height:330px}
+  .stage .pack{width:132px;top:30px}
+  .stage .card{width:140px}
+  .stage .c1{left:24%;top:60px}.stage .c2{left:40%;top:26px}.stage .c3{left:54%;top:96px}
+  .grid18,.review-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .mini-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan,.split,.cta-card,.panel{padding:20px}
+  .plan-price{font-size:60px}
+  .seasons,.fgrid{grid-template-columns:1fr}
+  .prow{grid-template-columns:40px 1fr auto}
+  .prow .st{display:none}
+  .preview-dark .box-scene{display:none}
+  .preview-dark .pack{width:110px}.preview-dark .card{width:130px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .idle .fx,.pack.idle .pack-sheen{animation:none}
+  .card,.flip,.box3d{transition:none}
+  .slot{animation:none;opacity:1;transform:none}
+  .pack-btn.shake .pack,.pack-btn.gone{animation:none}
+}
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>ROOKIE RIP</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#inside">What's inside</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#order">Build your team's preview</a>
+    </nav>
+  </div>
+</header>
+
+<main id="viewHome">
+<div class="band hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Custom trading card packs for youth teams</p>
+      <h1>Turn your team into <em>trading cards</em></h1>
+      <p class="lede">Every player gets a sealed foil pack of their own team's cards, and every pack holds a Gold 1/1 of a different teammate. The end-of-season gift that gets the whole team trading.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#order">Build your team's preview</a>
+        <span class="price-note"><b>$21 per player</b> launch price · regular $25</span>
+      </div>
+      <div class="trust"><span>Gold 1/1 in every pack</span><span>Find your own Gold 1/1</span><span>Free US shipping</span></div>
+    </div>
+    <div class="stage" id="stage" aria-label="A sealed Rookie Rip pack and three cards"></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps, about 15 minutes of your time</h2>
+    <p class="lede">You set up the team. Add every player's photo, name and number. We design, print and seal the packs and ship them to your door in a team box.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><h3>Set up your team</h3><p>Pick your sport, team name and colors. Cards, packs and the box all take your team's look.</p><div class="time">About 3 minutes</div></div>
+      <div class="step"><div class="step-n">2</div><h3>Add the players</h3><p>Upload a phone photo for each kid. We crop it to the card, and you can nudge or zoom it yourself.</p><div class="time">About 10 minutes for a team of 12</div></div>
+      <div class="step"><div class="step-n">3</div><h3>Packs show up sealed</h3><p>You check every card before it prints. One sealed pack per player arrives in a team box, ready for the party.</p><div class="time">About 2 weeks after you approve</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rip">
+  <div class="wrap">
+    <p class="eyebrow">Try it</p>
+    <h2>Rip a sample pack</h2>
+    <p class="lede">This is what each kid opens at the party. Team cards first, then a Rainbow Foil and a Green Foil, and a Gold 1/1 at the back. Whose Gold will it be?</p>
+    <div class="rip-zone" id="ripZone"></div>
+    <div class="rip-bar" id="ripBar" hidden>
+      <button class="btn" id="revealAll" type="button">Reveal all</button>
+      <button class="btn ghost" id="newPack" type="button">Rip another pack</button>
+      <div class="rip-status" id="ripStatus" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap inside">
+    <div>
+      <p class="eyebrow">What's inside</p>
+      <h2>Every pack is equal</h2>
+      <p class="lede">Every pack has the same cards and the same rare cards. What changes is whose Rainbow, Green and Gold you pull. Shown for a 12-player team.</p>
+      <div class="ptypes">
+        <div class="ptype"><div class="pt-head"><b>Teams of 6 to 12</b><span>Baseball, softball, basketball, soccer</span></div>
+          <ul class="contents"><li>Base cards, every player on the team <b>6–12</b></li><li>Coach card and team card <b>2</b></li><li>Rainbow Foil of a teammate <b>1</b></li><li>Green Foil of a teammate <b>1</b></li><li>Gold 1/1 of a teammate <b>1</b></li><li>Thank-you card <b>1</b></li><li>Cards <b>12–18</b></li></ul></div>
+        <div class="ptype"><div class="pt-head"><b>Big teams, 13 to 35</b><span>Football, hockey, big soccer</span></div>
+          <ul class="contents"><li>Base cards of 12 teammates <b>12</b></li><li>Coach card and team card <b>2</b></li><li>Rainbow Foil of a teammate <b>1</b></li><li>Green Foil of a teammate <b>1</b></li><li>Gold 1/1 of a teammate <b>1</b></li><li>Thank-you card <b>1</b></li><li>Cards <b>18</b></li></ul></div>
+      </div>
+      <p class="lede" style="font-size:15px">A pack holds 18 cards, so a big team doesn't fit in one. Each pack gets 12 different teammates, and every player's card appears in the same number of packs across the team.</p>
+    </div>
+    <div class="mini-row" id="miniRow"></div>
+  </div>
+</section>
+
+<section id="expect" style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">Rip day</p>
+    <h2>What to expect at the party</h2>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><h3>Everyone gets the same</h3><p>One sealed pack per player, all with the same number of cards and the same rare cards. Packs aren't labeled, so hand them out at random.</p></div>
+      <div class="step"><div class="step-n">2</div><h3>Every pack has a Gold 1/1</h3><p>Each player has exactly one Gold in the whole team set. It might be your player's own, but it's more likely a teammate's.</p></div>
+      <div class="step"><div class="step-n">3</div><h3>Find your own Gold 1/1</h3><p>Your player's Gold 1/1 is in someone's pack. Kids swap Golds until everyone has found their own. Big teams also trade for the teammates their pack didn't have.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>One simple price per player</h2>
+    <div class="price-grid">
+      <div class="plan">
+        <div class="plan-top">
+          <div><div class="plan-name">Team Set</div><div class="plan-price"><s class="was">$25</s>$21<small>per player</small></div></div>
+          <span class="pill">Launch price</span>
+        </div>
+        <ul>
+          <li>Teams of 6 to 35 players, every sport</li>
+          <li>One sealed foil pack per player</li>
+          <li>Printed team box in your colors</li>
+          <li>Coach card and horizontal team card</li>
+          <li>A Gold 1/1 in every pack, one per player</li>
+          <li>Free shipping anywhere in the US</li>
+        </ul>
+        <a class="btn" href="#order" style="align-self:flex-start">Build your team's preview</a>
+        <p class="fine">Launch price for our first teams, then $25 per player. You approve every card before anything prints.</p>
+      </div>
+      <div class="split">
+        <h3>What your team pays</h3>
+        <div class="calc">
+          <label for="calcN">Players on your team <b id="calcNOut">12</b></label>
+          <input type="range" id="calcN" min="6" max="35" value="12">
+          <div class="calc-out"><div><small>Team total</small><b id="calcTotal">$252</b><s id="calcReg">$300</s></div><div><small>Per family</small><b id="calcEach">$21</b></div><div><small>Sealed packs</small><b id="calcPacks">12</b></div><div><small>Team boxes</small><b id="calcBoxes">1</b></div></div>
+          <p id="calcNote" style="font-size:14px;color:var(--band-muted)"></p>
+        </div>
+        <div class="venmo"><b>Copy-paste for your group chat</b><span id="calcMsg">Doing real trading card packs for the kids this year, every player gets a sealed pack of our team's cards. $21 per family, Venmo me by Friday!</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>Team parent FAQ</h2>
+    <div class="faq">
+      <details class="q"><summary>How long does it take?</summary><p>About 2 to 3 weeks from the day you order: we check every card, print, seal and box the packs in 7 to 10 business days, then ship free with tracking. Order 3 to 4 weeks before your last game and you'll have the packs for the party.</p></details>
+      <details class="q"><summary>What if something is wrong with my order?</summary><p>If a card has a mistake we made, or a pack arrives damaged, we reprint it for free. Because every set is custom-made for your team, we can't take returns once printing starts. Read the full <a href="refunds.html" style="color:inherit">refund policy</a>, or email <a href="mailto:hello@rookierip.com" style="color:inherit">hello@rookierip.com</a>.</p></details>
+      <details class="q"><summary>What happens to the kids' photos?</summary><p>Photos are used only to print your team's cards. They're never shared, sold or posted, and we delete them 60 days after your order ships. See our <a href="privacy.html" style="color:inherit">privacy policy</a>.</p></details>
+      <details class="q"><summary>What kind of photos work?</summary><p>Any clear phone photo where the player is easy to see. We crop it to the card, and you can drag and zoom it yourself. If a photo is too small to print sharp, the builder tells you right away.</p></details>
+      <details class="q"><summary>Which sports do you do?</summary><p>Baseball, softball, soccer, basketball, hockey and football. Each sport gets its own field markings, ball icon and full list of positions.</p></details>
+      <details class="q"><summary>Does every kid get the same thing?</summary><p>Yes. Every pack has the same number of cards and the same rare cards: one Rainbow Foil, one Green Foil and one Gold 1/1. The only difference is which teammates are on them. We build all of a team's packs together so no Rainbow, Green or Gold ever doubles up.</p></details>
+      <details class="q"><summary>What does Gold 1/1 mean?</summary><p>Each player has exactly one Gold card in your team's whole set, and there is one Gold in every pack. So every Gold is truly one of a kind. Your player might pull their own Gold, but it's more likely to be a teammate's, and their Gold is waiting in someone else's pack.</p></details>
+      <details class="q"><summary>What happens to the kids' photos?</summary><p>We use them only to print your team's cards. They're stored privately and deleted after your order ships. We never post them anywhere without your permission.</p></details>
+      <details class="q"><summary>How big can our team be?</summary><p>From 6 to 35 players, so small-sided soccer, basketball, hockey and full football rosters all work. Up to 12 players, every pack has every teammate, so every kid finds their own card. With more than 12, a pack can't hold the whole roster: each pack gets 12 different teammates, every player's card appears in the same number of packs, and your player's own card may be in a teammate's pack instead of theirs. Trading is how kids build out their roster. Each team box holds 20 packs, so teams of 21 to 35 get two boxes at the same per-player price.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cta-grid">
+    <div>
+      <p class="eyebrow">Ready when your season is</p>
+      <h2>Build your team's preview in 15 minutes</h2>
+      <p class="lede">Set up the team, add the players and see every card. Then check out, or reserve your launch price before ordering opens.</p>
+    </div>
+    <div class="cta-card">
+      <div class="seasons">
+        <div class="season"><b>Spring</b>Baseball, softball</div>
+        <div class="season"><b>Fall</b>Soccer, football</div>
+        <div class="season"><b>Winter</b>Basketball, hockey</div>
+      </div>
+      <a class="btn" href="#order">Build your team's preview</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="viewOrder" hidden>
+  <div class="band order-head">
+    <div class="wrap">
+      <p class="eyebrow">Your order</p>
+      <h2 id="orderTitle">Build your team's packs</h2>
+      <nav class="stepper" id="stepper" aria-label="Order steps"></nav>
+    </div>
+  </div>
+
+  <section class="ostep" id="step1">
+    <div class="wrap o-grid">
+      <div class="panel">
+        <h3>Your team</h3>
+        <p class="hint">This sets the colors and name on every card, pack and box.</p>
+        <form class="fgrid" id="teamForm" autocomplete="off">
+          <label class="fld">Sport<select id="fSport"></select></label>
+          <label class="fld">Season<select id="fSeason"><option>Spring 2027</option><option>Summer 2027</option><option>Fall 2027</option><option>Winter 2027</option></select></label>
+          <label class="fld">Team name<input id="fTeam" maxlength="12" placeholder="Tigers"></label>
+          <label class="fld">Age group<input id="fAge" maxlength="5" placeholder="10U"></label>
+          <label class="fld full">Town or league<input id="fTown" maxlength="18" placeholder="Riverside"></label>
+          <label class="fld">Main color<input type="color" id="fC1"></label>
+          <label class="fld">Dark color<input type="color" id="fC2"></label>
+        </form>
+        <div class="o-nav"><a class="btn ghost small" href="#top">Back to home</a><button class="btn" type="button" data-go="2">Next: add players</button></div>
+      </div>
+      <div class="preview-dark" id="pv1"></div>
+    </div>
+  </section>
+
+  <section class="ostep" id="step2" hidden>
+    <div class="wrap o-grid">
+      <div class="panel">
+        <h3 id="plTitle">Players</h3>
+        <p class="hint">Tap <b>Add player</b> for each kid on the team and fill in their card on the right: photo, first and last name, jersey number and position. Tap a player in the list to change their card later. 6 to 35 players.</p>
+        <div class="plist" id="plist"></div>
+        <div class="plist-actions">
+          <button class="btn small" type="button" id="addPlayer">+ Add player</button>
+        </div>
+        <h3 style="margin-top:28px;font-size:20px">Coach and team photo</h3>
+        <div class="fgrid" style="margin-top:12px">
+          <label class="fld">Coach first name<input id="fCoachF" maxlength="14"></label>
+          <label class="fld">Coach last name<input id="fCoachL" maxlength="14"></label>
+          <label class="fld">Coach photo<input type="file" id="fCoachPhoto" accept="image/*"></label>
+          <label class="fld">Team photo (optional)<input type="file" id="fTeamPhoto" accept="image/*"></label>
+        </div>
+        <p class="err" id="err2"></p>
+        <div class="o-nav"><button class="btn ghost small" type="button" data-go="1">Back</button><button class="btn" type="button" data-go="3">Next: check the cards</button></div>
+      </div>
+      <div class="ed-col">
+        <div class="panel">
+          <h3 id="edTitle">Player 1</h3>
+          <p class="hint">Changes show on the card right away.</p>
+          <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload a photo for this player"></div>
+          <input type="file" id="edFile" accept="image/*" hidden>
+          <div class="fgrid" style="margin-top:16px">
+            <label class="fld">First name<input id="pF" maxlength="12" autocomplete="off" placeholder="Jake"></label>
+            <label class="fld">Last name<input id="pL" maxlength="14" autocomplete="off" placeholder="Morrison"></label>
+            <label class="fld">Jersey number<input id="pN" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="7"></label>
+            <label class="fld">Position<select id="pPos"></select></label>
+          </div>
+          <div class="ed-nav"><button class="btn ghost small" type="button" id="edPrev">Previous player</button><button class="btn small" type="button" id="edNext">Next player</button></div>
+        </div>
+        <div class="preview-dark editor" id="editor">
+          <div id="edCard"></div>
+          <div class="ed-controls">
+            <label>Zoom<input type="range" id="edZoom" min="1" max="3" step="0.01" value="1"></label>
+            <div class="qual none" id="edQual">Add a photo to see it on the card. Drag the photo to move it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ostep" id="step3" hidden>
+    <div class="wrap">
+      <div class="panel" style="margin-bottom:24px">
+        <h3>Check every card</h3>
+        <p class="hint">This is exactly what prints, one card per player plus the coach card and the team card. Go back to fix anything.</p>
+        <div class="review-grid" id="reviewGrid"></div>
+      </div>
+      <div class="o-grid">
+        <div class="panel">
+          <h3>What you get</h3>
+          <div class="sum" id="sum3"></div>
+          <div class="o-nav"><button class="btn ghost small" type="button" data-go="2">Back</button><button class="btn" type="button" data-go="4">Next: checkout</button></div>
+        </div>
+        <div class="preview-dark" id="pv3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ostep" id="step4" hidden>
+    <div class="wrap o-grid">
+      <div class="panel">
+        <h3 id="s4Title">Reserve your launch price</h3>
+        <p class="hint" id="s4Hint">No payment today. Ordering opens soon: we'll email you when it does and hold the $21 per player launch price for your team.</p>
+        <form class="fgrid" id="shipForm" name="reserve" method="POST" data-netlify="true" netlify-honeypot="bot-field" autocomplete="on">
+          <input type="hidden" name="form-name" value="reserve">
+          <input type="hidden" name="team" id="hTeam"><input type="hidden" name="sport" id="hSport"><input type="hidden" name="players" id="hPlayers"><input type="hidden" name="price" id="hPrice">
+          <p hidden><label>Leave this empty<input name="bot-field" id="sBot"></label></p>
+          <label class="fld">Your name<input id="sName" name="name" autocomplete="name" maxlength="60" required></label>
+          <label class="fld">Email<input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+          <label class="fld">Phone (optional)<input id="sPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="For delivery questions only"></label>
+          <label class="fld">State<input id="sState" name="state" autocomplete="address-level1" maxlength="2" placeholder="TX"></label>
+          <label class="fld">Last game or party date<input id="sDate" name="party_date" type="date"></label>
+          <label class="fld full">Anything we should know? (optional)<textarea id="sNotes" name="notes" rows="2" maxlength="500" placeholder="Nicknames, spelling, a deadline…"></textarea></label>
+          <label class="consent full"><input type="checkbox" id="sConsent" name="consent" required> <span>I'm ordering for this team, and every family agreed to have their player's name and photo printed on the cards. I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a>.</span></label>
+          <p class="full" style="font-size:13px;color:var(--muted)">We use these details and photos only to make and ship your order, and delete the photos after delivery. See our <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">privacy policy</a>.</p>
+        </form>
+        <p class="err" id="err4"></p>
+        <div class="upbar" id="upBar" hidden><i id="upFill"></i></div>
+        <div class="o-nav"><button class="btn ghost small" type="button" data-go="3">Back</button><button class="btn" type="button" id="payBtn">Reserve my launch price</button></div>
+        <div class="notice" id="payNotice" hidden></div>
+      </div>
+      <div class="panel">
+        <h3>Order summary</h3>
+        <div class="sum" id="sum4"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Rookie Rip. Not affiliated with Topps, Panini, MLB or Little League. <a href="terms.html" style="color:inherit">Terms</a> · <a href="refunds.html" style="color:inherit">Refunds</a> · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@rookierip.com" style="color:inherit">hello@rookierip.com</a></span>
+    <span>Sample team and names are made up. Sample photos from Pexels.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+const QR_URL='https://rookierip.com/rip';
+/* Team sizes cover every sport we offer: 6 (small-sided soccer) to 35 (youth tackle football). A pack holds at most 18 cards. */
+const PER_PLAYER=21, REGULAR=25, MIN_P=6, MAX_P=35, FULL_ROSTER_MAX=12, PACK_MAX=18, BOX_CAP=20;
+const blackRun=n=>Math.max(1,Math.floor(n/2)-1);
+const packCards=n=>Math.min(n,FULL_ROSTER_MAX)+6;
+const boxes=n=>Math.ceil(n/BOX_CAP);
+function fillQR(root){root.querySelectorAll('.qr:empty').forEach(el=>{if(window.QRCode){try{new QRCode(el,{text:el.dataset.url,width:160,height:160,colorDark:'#16120f',colorLight:'#efe8da',correctLevel:QRCode.CorrectLevel.M});return;}catch(e){}}el.textContent=el.dataset.url;});}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PH={
+ red:{src:'photos/p2-redjersey.jpg',x:57,y:26,z:1.75},run:{src:'photos/p1-running.jpg',x:45,y:25,z:1.08},bat:{src:'photos/p3-batting.jpg',x:70,y:42,z:1.3},base:{src:'photos/p4-firstbase.jpg',x:52,y:62,z:1.2},
+ soccer:{src:'photos/s-soccer.jpg',x:62,y:42,z:1.12},bball:{src:'photos/s-basketball.jpg',x:55,y:62,z:1.2},soft:{src:'photos/s-softball.jpg',x:50,y:28,z:1.25},hockey:{src:'photos/s-hockey.jpg',x:42,y:42,z:1.22},
+ football:{src:'photos/s-football.jpg',x:40,y:25,z:1.3},
+ coach:{src:'photos/coach.jpg',x:50,y:44,z:1.9},team:{src:'photos/team.jpg',x:50,y:58,z:1}
+};
+const ICON={
+ baseball:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#fff"/><path d="M5 3.5c2.5 3 2.5 10 0 13M15 3.5c-2.5 3-2.5 10 0 13" stroke="#d62828" stroke-width="1.4" fill="none" stroke-dasharray="1.6 1.2"/></svg>',
+ softball:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#f5e663"/><path d="M5 3.5c2.5 3 2.5 10 0 13M15 3.5c-2.5 3-2.5 10 0 13" stroke="#c81e1e" stroke-width="1.4" fill="none" stroke-dasharray="1.6 1.2"/></svg>',
+ soccer:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#fff"/><path d="M10 6.2l3.4 2.5-1.3 4h-4.2l-1.3-4z" fill="#111"/><path d="M10 6.2V2M13.4 8.7l3.9-1.3M12.1 12.7l2.4 3.4M7.9 12.7l-2.4 3.4M6.6 8.7L2.7 7.4" stroke="#111" stroke-width="1"/></svg>',
+ basketball:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#ef7d22"/><path d="M1 10h18M10 1v18M4 3.6c3 3.4 3 9.4 0 12.8M16 3.6c-3 3.4-3 9.4 0 12.8" stroke="#1a1a1a" stroke-width="1.1" fill="none"/></svg>',
+ hockey:'<svg viewBox="0 0 20 20"><ellipse cx="10" cy="12" rx="8.5" ry="4" fill="#111"/><rect x="1.5" y="8" width="17" height="4" fill="#111"/><ellipse cx="10" cy="8" rx="8.5" ry="4" fill="#3a3a3a"/></svg>',
+ football:'<svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="9.2" ry="5.6" transform="rotate(-35 10 10)" fill="#8a4a1c"/><path d="M6.2 13.8 13.8 6.2" stroke="#fff" stroke-width="1.1"/><path d="M8.1 10.5l1.4 1.4M9.5 9.1l1.4 1.4M10.9 7.7l1.4 1.4" stroke="#fff" stroke-width="1"/></svg>'
+};
+const MOTIF={
+ baseball:'<path d="M50 140 L14 104 L50 68 L86 104 Z" fill="none" stroke="#fff" stroke-width=".9"/><circle cx="50" cy="104" r="4" fill="none" stroke="#fff" stroke-width=".8"/>',
+ softball:'<path d="M50 136 L20 106 L50 76 L80 106 Z" fill="none" stroke="#fff" stroke-width=".9"/><circle cx="50" cy="106" r="8" fill="none" stroke="#fff" stroke-width=".8"/>',
+ soccer:'<circle cx="50" cy="125" r="22" fill="none" stroke="#fff" stroke-width=".9"/><path d="M0 125H100" stroke="#fff" stroke-width=".9"/>',
+ basketball:'<path d="M6 126V108A44 44 0 0 1 94 108V126" fill="none" stroke="#fff" stroke-width=".9"/><path d="M34 126V96H66V126" fill="none" stroke="#fff" stroke-width=".9"/>',
+ hockey:'<circle cx="50" cy="116" r="17" fill="none" stroke="#e33" stroke-width="1"/><circle cx="50" cy="116" r="1.8" fill="#e33"/><path d="M0 100H100" stroke="#3a7bff" stroke-width="1.4"/>',
+ football:'<path d="M0 94H100M0 106H100M0 118H100" stroke="#fff" stroke-width=".8"/><path d="M33 90v4M33 102v4M33 114v4M67 90v4M67 102v4M67 114v4" stroke="#fff" stroke-width=".8"/>'
+};
+const SPORTS={
+ baseball:{label:'Baseball',team:'Tigers',town:'Riverside',age:'10U',season:'Spring 2027',c1:'#f26a1b',c2:'#16120f',pos:['P','C','1B','2B','SS','3B','LF','CF','RF','OF','UT'],photos:['red','run','bat','base']},
+ softball:{label:'Softball',team:'Hornets',town:'Oak Hill',age:'12U',season:'Spring 2027',c1:'#ffc72c',c2:'#141414',pos:['P','C','1B','2B','SS','3B','LF','CF','RF','OF','UT'],photos:['soft']},
+ soccer:{label:'Soccer',team:'Strikers',town:'Lakeview',age:'U10',season:'Fall 2027',c1:'#15b5a8',c2:'#0d1b2a',pos:['GK','DEF','MID','FWD'],photos:['soccer']},
+ basketball:{label:'Basketball',team:'Thunder',town:'Westbrook',age:'10U',season:'Winter 2027',c1:'#3d7bff',c2:'#0b1020',pos:['PG','SG','SF','PF','C','G','F'],photos:['bball']},
+ hockey:{label:'Hockey',team:'Blades',town:'North Shore',age:'U12',season:'Winter 2027',c1:'#e5383b',c2:'#0e1a3a',photos:['hockey']},
+ football:{label:'Football',team:'Eagles',town:'Pine Ridge',age:'12U',season:'Fall 2027',c1:'#8b5cf6',c2:'#140d24',photos:['football']}
+};
+const POS={
+ baseball:[['Infield',[['P','Pitcher'],['C','Catcher'],['1B','First base'],['2B','Second base'],['3B','Third base'],['SS','Shortstop']]],['Outfield',[['LF','Left field'],['CF','Center field'],['RF','Right field']]],['Other',[['DH','Designated hitter'],['IF','Infield'],['OF','Outfield'],['UT','Utility']]]],
+ softball:[['Infield',[['P','Pitcher'],['C','Catcher'],['1B','First base'],['2B','Second base'],['3B','Third base'],['SS','Shortstop']]],['Outfield',[['LF','Left field'],['CF','Center field'],['RF','Right field'],['SF','Short fielder']]],['Other',[['DP','Designated player'],['FLEX','Flex'],['IF','Infield'],['OF','Outfield'],['UT','Utility']]]],
+ soccer:[['Goalkeeper',[['GK','Goalkeeper']]],['Defense',[['CB','Center back'],['LB','Left back'],['RB','Right back'],['LWB','Left wing back'],['RWB','Right wing back'],['SW','Sweeper'],['DEF','Defender']]],['Midfield',[['CDM','Defensive midfielder'],['CM','Center midfielder'],['CAM','Attacking midfielder'],['LM','Left midfielder'],['RM','Right midfielder'],['MID','Midfielder']]],['Attack',[['LW','Left winger'],['RW','Right winger'],['CF','Center forward'],['ST','Striker'],['FWD','Forward']]]],
+ basketball:[['Guards',[['PG','Point guard'],['SG','Shooting guard'],['G','Guard']]],['Forwards',[['SF','Small forward'],['PF','Power forward'],['F','Forward']]],['Center',[['C','Center']]],['Hybrid',[['G/F','Guard / forward'],['F/C','Forward / center']]]],
+ hockey:[['Forwards',[['C','Center'],['LW','Left wing'],['RW','Right wing'],['F','Forward']]],['Defense',[['LD','Left defense'],['RD','Right defense'],['D','Defense']]],['Goalie',[['G','Goalie']]]],
+ football:[['Offense',[['QB','Quarterback'],['RB','Running back'],['FB','Fullback'],['WR','Wide receiver'],['TE','Tight end'],['C','Center'],['OG','Offensive guard'],['OT','Offensive tackle'],['OL','Offensive line']]],['Defense',[['DE','Defensive end'],['DT','Defensive tackle'],['NT','Nose tackle'],['DL','Defensive line'],['MLB','Middle linebacker'],['OLB','Outside linebacker'],['LB','Linebacker'],['CB','Cornerback'],['FS','Free safety'],['SS','Strong safety'],['S','Safety'],['DB','Defensive back']]],['Special teams',[['K','Kicker'],['P','Punter'],['LS','Long snapper'],['KR','Kick returner'],['PR','Punt returner']]],['Both ways',[['ATH','Athlete']]]]
+};
+const POS_FLAT=sp=>POS[sp].flatMap(g=>g[1].map(x=>x[0]));
+const DEFAULT_POS={baseball:['SS','CF','1B','OF','P','C','2B','3B','LF','RF','P','C'],softball:['P','C','1B','2B','SS','3B','LF','CF','RF','P','OF','C'],soccer:['ST','CM','CB','GK','LW','CAM','RB','CDM','RW','LB','CM','CB'],basketball:['PG','SG','SF','PF','C','PG','SG','SF','PF','C','G','F'],hockey:['C','LW','RW','LD','RD','G','C','LW','RW','D','D','F'],football:['QB','RB','WR','WR','TE','OL','DL','LB','LB','CB','S','K']};
+const SAMPLE_NAMES=[['Jake','Morrison',7,'SS'],['Marcus','Reed',3,'CF'],['Noah','Patel',14,'1B'],['Grayson','Hill',8,'OF'],['Ava','Chen',12,'P'],['Liam',"O'Connor",21,'C'],['Sofia','Ramirez',9,'2B'],['Ethan','Brooks',5,'3B'],['Mia','Johnson',18,'LF'],['Caleb','Wright',2,'RF'],['Owen','Davis',11,'P'],['Lucas','Kim',24,'C']];
+const shortOf=season=>{const [s,y]=season.split(' ');return s.toUpperCase()+" '"+y.slice(2);};
+const photoFromPH=k=>{const p=PH[k];return {src:p.src,x:p.x,y:p.y,z:p.z,w:900,h:1200,sample:true};};
+function sampleOrder(){
+ const sp='baseball',b=SPORTS[sp];
+ return {sport:sp,team:b.team,town:b.town,age:b.age,season:b.season,c1:b.c1,c2:b.c2,coachF:'Mike',coachL:'Torres',coachPhoto:photoFromPH('coach'),teamPhoto:{src:PH.team.src,x:50,y:58,z:1,sample:true},
+  players:SAMPLE_NAMES.map((n,i)=>({f:n[0],l:n[1],n:n[2],pos:n[3],photo:photoFromPH(b.photos[i%b.photos.length])}))};
+}
+/* A real order starts with an empty roster; parents add players one at a time. */
+function emptyOrder(){const b=SPORTS.baseball;return {sport:'baseball',team:b.team,town:b.town,age:b.age,season:b.season,c1:b.c1,c2:b.c2,coachF:'',coachL:'',coachPhoto:null,teamPhoto:null,players:[]};}
+let ORDER=emptyOrder();
+const SAMPLE=sampleOrder();
+let C=null;
+function ctxFrom(o){
+ const b=SPORTS[o.sport];
+ const S={sport:o.sport,label:b.label,team:esc(o.team||b.team),town:esc(o.town||b.town),age:esc(o.age||b.age),season:o.season||b.season,c1:o.c1||b.c1,c2:o.c2||b.c2};
+ S.c3=`color-mix(in srgb, ${S.c1} 10%, #ffffff)`;S.short=shortOf(S.season);S.league=S.town+' Youth '+b.label;
+ const P=o.players.map(p=>({f:esc(p.f),l:esc(p.l),n:esc(p.n),pos:esc(p.pos),photo:p.photo}));
+ const COACH={f:esc(o.coachF||'Coach'),l:esc(o.coachL||''),pos:'COACH',coach:true,photo:o.coachPhoto};
+ return {S,P,COACH,teamPhoto:o.teamPhoto};
+}
+const themeVars=()=>`--c1:${C.S.c1};--c2:${C.S.c2};--c3:${C.S.c3}`;
+function photoImg(ph){
+ if(!ph) return '<div class="nophoto">ADD<br>PHOTO</div>';
+ return `<img src="${ph.src}" alt="" decoding="async" style="--op:${ph.x}% ${ph.y}%;--z:${ph.z};--oo:${ph.x}% ${ph.y}%">`;
+}
+const motif=()=>`<svg class="motif" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">${MOTIF[C.S.sport]}</svg>`;
+const CHIP={refractor:'Rainbow Foil',green:'Green Foil',black:'Black Foil',gold:'Gold Foil'};
+const RNAME={green:'Green',black:'Black',gold:'Gold'};
+function front(p,r,serial){
+ const S=C.S;
+ if(r==='thanks') return `<div class="face front r-thanks"><div class="tyf"><div class="tyf-brand silver">ROOKIE RIP</div><div class="tyf-title">Thanks for <em>ripping</em> with us!</div><p>Gold 1/1 in every pack. Now find your own Gold 1/1 and trade for it! We'd love to see the moment. Parents, if you have a minute, scan to share your rip video or leave a quick review.</p><div class="tyf-row"><div class="qr" data-url="${QR_URL}"></div><div class="tyf-social"><b>@rookierip</b><span>rookierip.com</span><span>#RookieRip</span></div></div></div><div class="shine"></div></div>`;
+ if(r==='team'){
+  let inner;
+  if(C.teamPhoto) inner=`<img src="${C.teamPhoto.src}" alt="" style="--op:${C.teamPhoto.x}% ${C.teamPhoto.y}%">`;
+  else {const ps=C.P.filter(q=>q.photo).slice(0,8);inner=ps.length?`<div class="mosaic" style="grid-template-columns:repeat(${Math.min(4,ps.length)},1fr)">${ps.map(q=>`<img src="${q.photo.src}" alt="" style="object-position:${q.photo.x}% ${q.photo.y}%">`).join('')}</div>`:'<div class="nophoto">TEAM PHOTO</div>';}
+  return `<div class="face front r-team"><div class="frame"><div class="tphoto">${inner}</div><div class="script">${S.team}</div><div class="tag">${ICON[S.sport]}${S.short}</div><div class="tband"><span class="tb-year">2027</span><span class="tb-name">${S.team.toUpperCase()}</span><span class="tb-meta">${S.town} · ${S.age}<br>${S.label} · ${S.season}</span></div></div><div class="shine"></div></div>`;
+ }
+ const ser=r==='gold'?'1/1':serial;
+ const mark=r==='gold'&&ser?`<div class="serial"><b>${ser.split('/')[0]}</b><i>/${ser.split('/')[1]}</i></div>`:'';
+ const chip=CHIP[r]?`<div class="chip">${CHIP[r]}</div>`:'';
+ const photo=p.coach?photoImg(p.photo):photoImg(p.photo)+motif();
+ return `<div class="face front r-${r}"><div class="frame"><div class="photo">${photo}</div><div class="script">${S.team}</div><div class="tag">${ICON[S.sport]}${S.short}</div>${mark}${chip}<div class="plate"><span class="pos">${p.pos}</span><span class="nm"><small>${p.coach?'Coach':p.f}</small><b>${p.l}</b></span><span class="no">${p.coach?'':(p.n!==''?'#'+p.n:'')}</span></div></div><div class="fx fx-${r}"></div><div class="shine"></div></div>`;
+}
+function back(p,r,serial){
+ const S=C.S,total=C.P.length+2;
+ const foot=`<div class="bk-foot"><span>Rookie Rip · ${S.team} ${S.age}</span><span>${S.season}</span></div>`;
+ const roster=`<div class="bk-roster${C.P.length>16?' big':''}">${C.P.map(q=>`<span>${q.n} ${q.f} ${q.l}</span>`).join('')}</div>`;
+ if(r==='thanks') return `<div class="face back brandback"><div class="bb-logo silver">ROOKIE<br>RIP</div></div>`;
+ if(r==='team') return `<div class="face back"><div class="bk-band"><span class="bk-num">'27</span><div><div class="bk-name">${S.team} ${S.age}</div><div class="bk-meta">${S.league}</div></div><span class="bk-cardno">${total}/${total}</span></div><div class="bk-label">Roster</div>${roster}${foot}</div>`;
+ const idx=p.coach?total-1:C.P.indexOf(p)+1;
+ const setName=`${S.town} ${S.team} ${S.age} ${S.season.split(' ')[1]}`;
+ let note='';
+ if(r==='gold') note=`<div class="bk-note">Gold Foil 1/1 · ${p.f} ${p.l}'s only Gold in the ${setName} set</div>`;
+ return `<div class="face back"><div class="bk-band"><span class="bk-num">${p.coach?'HC':p.n}</span><div><div class="bk-name">${p.f} ${p.l}</div><div class="bk-meta">${p.coach?'Head coach':p.pos} · ${S.label} · ${S.age}</div></div><span class="bk-cardno">${idx}/${total}</span></div>${note}<div class="bk-team">${S.team}</div><div class="bk-label">${S.town} · ${S.season} roster</div>${roster}${foot}</div>`;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function attachTilt(el){if(reduce)return;
+ el.addEventListener('pointermove',e=>{if(el.classList.contains('cropping'))return;const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;el.classList.add('tilting');el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.setProperty('--px',x*100+'%');el.style.setProperty('--py',y*100+'%');el.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg');el.style.setProperty('--ry',((x-.5)*20).toFixed(2)+'deg');});
+ el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');});}
+function cardEl(p,r,o){o=o||{};const el=document.createElement('div');
+ el.className='card'+(r==='team'?' landscape':'')+(o.idle?' idle':'')+(o.flipped?' flipped':'')+(o.cls?' '+o.cls:'');
+ el.setAttribute('style',themeVars());el.innerHTML=`<div class="flip">${front(p,r,o.serial)}${back(p,r,o.serial)}</div>`;if(!o.noTilt)attachTilt(el);fillQR(el);return el;}
+(function(){const n=22,d=2.1,pts=[];for(let i=0;i<=n;i++)pts.push(`${(i/n*100).toFixed(2)}% ${i%2?0:d}%`);for(let i=n;i>=0;i--)pts.push(`${(i/n*100).toFixed(2)}% ${100-(i%2?0:d)}%`);document.documentElement.style.setProperty('--crimp',`polygon(${pts.join(',')})`);})();
+function packEl(){const S=C.S,el=document.createElement('div');el.className='pack idle';el.setAttribute('style',themeVars());
+ el.innerHTML=`<div class="pack-body"><div class="pk-top"><div class="pk-brand silver">ROOKIE RIP</div><div class="pk-league">${S.league.toUpperCase()}</div></div><div class="pk-mid"><div class="pk-script">${S.team}</div><div class="pk-season silver">${S.age} · ${S.season.toUpperCase()}</div></div><div class="pk-fan"><i></i><i></i><i></i></div><div class="pk-bot"><div class="pk-count silver">18 CARDS</div><div class="pk-chase"><b>GOLD 1/1</b> IN EVERY PACK<br>FIND YOUR OWN <b>GOLD 1/1</b></div></div></div><div class="crimp top"></div><div class="crimp bot"></div><div class="pack-sheen"></div>`;return el;}
+function boxEl(w){const S=C.S,sc=document.createElement('div');sc.className='box-scene';const el=document.createElement('div');el.className='box3d';
+ el.setAttribute('style',`${themeVars()};--w:${w}px;--h:${Math.round(w*5.78/5.21)}px;--d:${Math.round(w*2.37/5.21)}px`);
+ const stripe=(a,b)=>`<i class="stripe" style="--a:${a}%;--b:${b}%"></i><i class="stripe2" style="--a:${a}%;--b:${b}%"></i>`;
+ el.innerHTML=`<div class="bf bf-front bx">${stripe(34,66)}<div class="bxf"><div class="silver">ROOKIE RIP</div><div class="bx-kind">TEAM BOX · ${S.label.toUpperCase()}</div><div class="bx-script">${S.team}</div><div class="bx-season">${S.age} · ${S.season.toUpperCase()}</div><div class="bx-icon">${ICON[S.sport]}</div><div class="bx-badge"><span>${C.P.length?Math.min(C.P.length,BOX_CAP)+' PACKS':'TEAM PACKS'}</span><span class="gd">GOLD 1/1 IN EVERY PACK</span></div></div></div><div class="bf bf-side bx">${stripe(66,34)}<div class="vt">${S.team.toUpperCase()} ${S.age}</div><div class="side-ic">${ICON[S.sport]}</div></div><div class="bf bf-top bx"><div class="tp"><span class="silver">ROOKIE RIP</span><small>Find your own Gold 1/1</small></div></div>`;
+ sc.appendChild(el);return sc;}
+
+/* ---------- home ---------- */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function renderHome(){
+ C=ctxFrom(SAMPLE);const P=C.P;
+ const stage=document.getElementById('stage');stage.innerHTML='';stage.appendChild(packEl());
+ stage.appendChild(cardEl(P[0],'refractor',{idle:true,cls:'c1'}));stage.appendChild(cardEl(P[2],'green',{idle:true,cls:'c2'}));stage.appendChild(cardEl(P[1],'gold',{idle:true,cls:'c3'}));
+ const mini=document.getElementById('miniRow');mini.innerHTML='';
+ [[P[2],'refractor','Rainbow Foil','1 per pack',''],[P[3],'green','Green Foil','1 per pack',''],[P[1],'gold','Gold 1/1','1 per pack, 1 per player','']].forEach(([p,r,t,o,s])=>{const f=document.createElement('figure');f.appendChild(cardEl(p,r,{idle:true,serial:s}));const c=document.createElement('figcaption');c.innerHTML=`${t}<small>${o}</small>`;f.appendChild(c);mini.appendChild(f);});
+ showPack();
+}
+const zone=document.getElementById('ripZone'),bar=document.getElementById('ripBar'),status=document.getElementById('ripStatus');
+let contents=[],revealed=0,timer=null;
+function buildPack(){const P=C.P;const early=shuffle([...P.map(p=>({p,r:'base'})),{p:C.COACH,r:'coach'},{p:P[0],r:'team'}]);
+ const pick=shuffle([...P]);const roll=Math.floor(Math.random()*12);
+ const gold={p:pick[2],r:'gold',serial:'1/1'};const refs=[{p:pick[0],r:'refractor'}];const green={p:pick[1],r:'green'};
+ return [{p:P[0],r:'thanks'},...early,...refs,green,gold];}
+function showPack(){clearTimeout(timer);C=ctxFrom(SAMPLE);bar.hidden=true;status.textContent='';zone.innerHTML='';
+ const b=document.createElement('button');b.type='button';b.className='pack-btn';b.setAttribute('aria-label','Rip the sample pack');b.appendChild(packEl());
+ const h=document.createElement('div');h.className='rip-hint';h.textContent='Tap the pack to rip it';const box=document.createElement('div');box.append(b,h);zone.appendChild(box);
+ b.addEventListener('click',()=>{b.classList.add('shake');setTimeout(()=>b.classList.add('gone'),reduce?0:480);setTimeout(deal,reduce?0:900);});}
+function deal(){C=ctxFrom(SAMPLE);contents=buildPack();revealed=0;zone.innerHTML='';const g=document.createElement('div');g.className='grid18';
+ contents.forEach((it,i)=>{const s=document.createElement('button');s.type='button';s.className='slot';s.style.setProperty('--i',i);s.setAttribute('aria-label','Card '+(i+1)+', tap to flip');const c=cardEl(it.p,it.r,{flipped:true,serial:it.serial});s.appendChild(c);s.addEventListener('click',()=>reveal(i));it.el=s;it.card=c;g.appendChild(s);});
+ zone.appendChild(g);bar.hidden=false;status.textContent='Flip them one by one or hit "Reveal all". The best cards are at the back.';}
+const label=it=>it.r==='thanks'?'Thank-you card':it.r==='team'?'Team card':it.p.coach?'Coach '+it.p.l:it.p.f+' '+it.p.l;
+function reveal(i){const it=contents[i];if(!it||it.open)return;it.open=true;revealed++;it.card.classList.remove('flipped');
+ const cls={gold:'hit-gold',black:'hit-black',green:'hit-green',refractor:'hit-ref'}[it.r];if(cls)it.el.classList.add(cls);
+ if(revealed===contents.length){const g=contents.find(c=>c.r==='gold'),gr=contents.find(c=>c.r==='green'),rb=contents.find(c=>c.r==='refractor');
+  status.innerHTML=`<span class="gold">GOLD 1/1: ${label(g)}!</span> The only ${g.p.f} ${g.p.l} Gold on the team. Plus Green Foil ${label(gr)} and Rainbow Foil ${label(rb)}. Now find your own Gold 1/1 and trade for it.`;}}
+document.getElementById('revealAll').addEventListener('click',()=>{clearTimeout(timer);const order=contents.map((c,i)=>i).filter(i=>!contents[i].open);let k=0;
+ const step=()=>{if(k>=order.length)return;reveal(order[k++]);const nx=contents[order[k]];timer=setTimeout(step,reduce?0:!nx?0:nx.r==='refractor'?320:nx.r==='green'?700:(nx.r==='black'||nx.r==='gold')?1000:90);};step();});
+document.getElementById('newPack').addEventListener('click',showPack);
+/* price calculator */
+const calcN=document.getElementById('calcN');
+function renderCalc(){const n=+calcN.value;document.getElementById('calcNOut').textContent=n;document.getElementById('calcTotal').textContent='$'+n*PER_PLAYER;document.getElementById('calcReg').textContent='$'+n*REGULAR;document.getElementById('calcEach').textContent='$'+PER_PLAYER;
+ document.getElementById('calcPacks').textContent=n;document.getElementById('calcBoxes').textContent=boxes(n);
+ document.getElementById('calcNote').textContent=n<=FULL_ROSTER_MAX?`Every pack has all ${n} players, so every kid finds their own card.`:`Big team: each pack has 12 of your ${n} players, so a player's own card may be in a teammate's pack. Kids trade to build out the roster.${boxes(n)>1?' Ships in '+boxes(n)+' team boxes of up to 20 packs.':''}`;
+ document.getElementById('calcMsg').textContent=`Doing real trading card packs for the kids this year, every player gets a sealed pack of our team's cards. $${PER_PLAYER} per family, Venmo me by Friday!`;}
+calcN.addEventListener('input',renderCalc);renderCalc();
+
+/* ---------- order builder ---------- */
+let STEP=1,SEL=0;
+const stepper=document.getElementById('stepper');
+const STEPS=['Team','Players','Check cards','Checkout'];
+function renderStepper(){stepper.innerHTML=STEPS.map((t,i)=>`<button type="button" data-go="${i+1}" ${STEP===i+1?'aria-current="step"':''} class="${i+1<STEP?'done':''}">${i+1}. ${t}</button>`).join('');}
+function price(){return ORDER.players.length*PER_PLAYER;}
+function goStep(n){
+ let msg='';
+ if(n>=3&&!validPlayers()){n=2;msg=document.getElementById('err2').textContent;}
+ STEP=n;for(let i=1;i<=4;i++)document.getElementById('step'+i).hidden=i!==n;
+ renderStepper();
+ if(n===1)renderStep1();if(n===2)renderStep2();if(n===3)renderStep3();if(n===4)renderStep4();
+ if(msg)document.getElementById('err2').textContent=msg;
+ document.getElementById('viewOrder').scrollIntoView({behavior:'auto'});
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!document.getElementById('viewOrder').hidden){goStep(+g.dataset.go);}});
+/* step 1 */
+const fSport=document.getElementById('fSport');
+Object.entries(SPORTS).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.label;fSport.appendChild(o);});
+function syncTeamForm(){const set=(id,v)=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=v;};
+ set('fSport',ORDER.sport);set('fSeason',ORDER.season);set('fTeam',ORDER.team);set('fAge',ORDER.age);set('fTown',ORDER.town);set('fC1',ORDER.c1);set('fC2',ORDER.c2);}
+function renderPreview(id){C=ctxFrom(ORDER);const pv=document.getElementById(id);pv.innerHTML='';pv.appendChild(packEl());const first=C.P.find(p=>p.photo)||C.P[0];if(first)pv.appendChild(cardEl(first,'base',{idle:true}));pv.appendChild(boxEl(140));}
+function renderStep1(){syncTeamForm();renderPreview('pv1');}
+let tTimer=null;
+document.getElementById('teamForm').addEventListener('input',e=>{
+ const id=e.target.id,v=e.target.value;
+ if(id==='fSport'){const b=SPORTS[v];const old=SPORTS[ORDER.sport];ORDER.sport=v;
+  if(ORDER.team===old.team)ORDER.team=b.team;if(ORDER.town===old.town)ORDER.town=b.town;if(ORDER.age===old.age)ORDER.age=b.age;if(ORDER.c1===old.c1)ORDER.c1=b.c1;if(ORDER.c2===old.c2)ORDER.c2=b.c2;if(ORDER.season===old.season)ORDER.season=b.season;
+  ORDER.players.forEach((p,i)=>{if(!POS_FLAT(v).includes(p.pos)||(p.photo&&p.photo.sample))p.pos=DEFAULT_POS[v][i%12];if(p.photo&&p.photo.sample)p.photo=photoFromPH(b.photos[i%b.photos.length]);});syncTeamForm();}
+ const map={fSeason:'season',fTeam:'team',fAge:'age',fTown:'town',fC1:'c1',fC2:'c2'};
+ if(map[id])ORDER[map[id]]=v.trim()||SPORTS[ORDER.sport][map[id]];
+ clearTimeout(tTimer);tTimer=setTimeout(()=>renderPreview('pv1'),150);
+});
+document.getElementById('teamForm').addEventListener('submit',e=>e.preventDefault());
+/* step 2 */
+const plist=document.getElementById('plist');
+function validPlayers(){const n=ORDER.players.length;const err=document.getElementById('err2');
+ if(n<MIN_P){err.textContent=`Add at least ${MIN_P} players. You have ${n}.`;return false;}
+ const missing=ORDER.players.filter(p=>!p.f.trim()||!p.l.trim()).length,nop=ORDER.players.filter(p=>!p.photo).length;
+ if(missing){err.textContent=`${missing} player${missing>1?'s need':' needs'} a first and last name.`;return false;}
+ if(nop){err.textContent=`${nop} player${nop>1?'s need':' needs'} a photo.`;return false;}
+ if(!String(ORDER.coachL||'').trim()){err.textContent="Add the coach's last name. It goes on the coach card.";return false;}
+ err.textContent='';return true;}
+function rowHTML(p,i){const ok=p.photo&&p.f.trim()&&p.l.trim()&&String(p.n).trim();
+ const st=ok?'Ready':!p.photo?'Needs photo':(!p.f.trim()||!p.l.trim())?'Needs name':'Needs number';
+ const nm=(p.f.trim()||p.l.trim())?`${p.n!==''?'#'+esc(p.n)+' ':''}${esc(p.f)} ${esc(p.l)}`:`<span class="ph">Player ${i+1}</span>`;
+ return `<div class="prow${i===SEL?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="Edit player ${i+1}"><div class="thumb" style="${p.photo?`background-image:url('${p.photo.src}');background-position:${p.photo.x}% ${p.photo.y}%`:''}">${p.photo?'':'NO<br>PHOTO'}</div><div class="pmeta"><div class="pname">${nm}</div><div class="psub">${esc(p.pos)} · ${posName(p.pos)}</div></div><span class="st ${ok?'ok':'todo'}">${st}</span><button type="button" class="icon-btn" data-del="${i}" aria-label="Remove player ${i+1}">×</button></div>`;}
+function posName(a){for(const g of POS[ORDER.sport])for(const x of g[1])if(x[0]===a)return x[1];return '';}
+function renderList(){plist.innerHTML=ORDER.players.length?ORDER.players.map(rowHTML).join(''):'<p class="plist-empty">No players yet. Tap <b>Add player</b> to add your first one.</p>';document.getElementById('addPlayer').disabled=ORDER.players.length>=MAX_P;document.getElementById('plTitle').textContent=`Players (${ORDER.players.length})`;}
+function refreshRow(i){const row=plist.querySelector(`.prow[data-i="${i}"]`);if(!row)return;const t=document.createElement('div');t.innerHTML=rowHTML(ORDER.players[i],i);row.replaceWith(t.firstElementChild);}
+function updateThumb(i){const row=plist.querySelector(`.prow[data-i="${i}"] .thumb`);const p=ORDER.players[i];if(!row)return;if(p.photo){row.style.backgroundImage=`url('${p.photo.src}')`;row.style.backgroundPosition=`${p.photo.x}% ${p.photo.y}%`;row.innerHTML='';}else{row.style.backgroundImage='';row.innerHTML='NO<br>PHOTO';}}
+function selectPlayer(i){SEL=i;plist.querySelectorAll('.prow').forEach(r=>r.classList.toggle('sel',+r.dataset.i===SEL));renderEditor();}
+plist.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){const i=+d.dataset.del;ORDER.players.splice(i,1);SEL=Math.max(0,Math.min(SEL,ORDER.players.length-1));renderList();renderEditor();return;}
+ const row=e.target.closest('.prow');if(row)selectPlayer(+row.dataset.i);});
+plist.addEventListener('keydown',e=>{const row=e.target.closest('.prow');if(row&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('[data-del]')){e.preventDefault();selectPlayer(+row.dataset.i);}});
+document.getElementById('addPlayer').addEventListener('click',()=>{if(ORDER.players.length>=MAX_P)return;const dp=DEFAULT_POS[ORDER.sport];ORDER.players.push({f:'',l:'',n:'',pos:dp[ORDER.players.length%dp.length],photo:null});SEL=ORDER.players.length-1;renderList();renderEditor();document.getElementById('pF').focus();});
+function loadFile(file,cb){if(!file||!/^image\//.test(file.type))return;const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>cb({src:url,x:50,y:35,z:1,w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>{URL.revokeObjectURL(url);};im.src=url;}
+const edFile=document.getElementById('edFile');
+const drop=document.getElementById('drop');
+function setPhoto(ph){const p=ORDER.players[SEL];if(!p)return;if(p.photo&&!p.photo.sample)URL.revokeObjectURL(p.photo.src);p.photo=ph;refreshRow(SEL);renderEditor();}
+drop.addEventListener('click',()=>edFile.click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();edFile.click();}});
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files[0];loadFile(f,setPhoto);});
+edFile.addEventListener('change',()=>{loadFile(edFile.files[0],setPhoto);edFile.value='';});
+const pF=document.getElementById('pF'),pL=document.getElementById('pL'),pN=document.getElementById('pN'),pPos=document.getElementById('pPos');
+[pF,pL,pN,pPos].forEach(el=>el.addEventListener('input',()=>{const p=ORDER.players[SEL];if(!p)return;
+ if(el===pN){pN.value=pN.value.replace(/\D/g,'');}
+ p.f=pF.value;p.l=pL.value;p.n=pN.value;p.pos=pPos.value;refreshRow(SEL);renderEdCard();}));
+document.getElementById('edPrev').addEventListener('click',()=>{const n=ORDER.players.length;if(n)selectPlayer((SEL-1+n)%n);});
+document.getElementById('edNext').addEventListener('click',()=>{const n=ORDER.players.length;if(!n||SEL>=n-1){document.getElementById('addPlayer').click();return;}selectPlayer(SEL+1);});
+function posOptions(sel){return POS[ORDER.sport].map(g=>`<optgroup label="${g[0]}">${g[1].map(x=>`<option value="${x[0]}"${x[0]===sel?' selected':''}>${x[0]} · ${x[1]}</option>`).join('')}</optgroup>`).join('');}
+function renderEditor(){const p=ORDER.players[SEL];const n=ORDER.players.length;
+ document.getElementById('edTitle').textContent=p?`Player ${SEL+1} of ${n}`:'No players yet';
+ const edNext=document.getElementById('edNext');edNext.textContent=!p||SEL>=n-1?(n>=MAX_P?'Roster full':'Add next player'):'Next player';edNext.disabled=!!p&&SEL>=n-1&&n>=MAX_P;
+ document.getElementById('edPrev').disabled=n<2;
+ [pF,pL,pN,pPos].forEach(el=>el.disabled=!p);drop.hidden=!p;
+ if(!p){pF.value=pL.value=pN.value='';pPos.innerHTML='';document.getElementById('edCard').innerHTML='<div class="ed-empty">Add your first player to start their card.</div>';edQual.className='qual none';edQual.textContent='Each player needs a photo, first and last name, jersey number and position.';edZoom.disabled=true;return;}
+ if(document.activeElement!==pF)pF.value=p.f;if(document.activeElement!==pL)pL.value=p.l;if(document.activeElement!==pN)pN.value=p.n;
+ pPos.innerHTML=posOptions(p.pos);
+ drop.className='drop'+(p.photo?' has':'');
+ drop.innerHTML=p.photo?`<img src="${p.photo.src}" alt=""><div><b>Replace photo</b><span>Tap to choose another, or drag the photo on the card to move it</span></div>`:`<b>Upload photo</b><span>Tap to choose a photo, or drop one here</span>`;
+ renderEdCard();}
+document.getElementById('fCoachPhoto').addEventListener('change',e=>loadFile(e.target.files[0],ph=>{ORDER.coachPhoto=ph;}));
+document.getElementById('fTeamPhoto').addEventListener('change',e=>loadFile(e.target.files[0],ph=>{ph.y=50;ORDER.teamPhoto=ph;}));
+document.getElementById('fCoachF').addEventListener('input',e=>ORDER.coachF=e.target.value);
+document.getElementById('fCoachL').addEventListener('input',e=>ORDER.coachL=e.target.value);
+const edZoom=document.getElementById('edZoom'),edQual=document.getElementById('edQual');
+function quality(ph){if(!ph)return['none','Add a photo to see it on the card. Drag the photo to move it.'];if(ph.sample)return['ok','Sample photo. Upload this player\'s own photo to replace it.'];
+ const short=Math.min(ph.w,ph.h)/ph.z;if(short<500)return['warn',`This photo is small (${ph.w} × ${ph.h}). It may print soft. A larger photo will look sharper.`];return['ok',`Looks great for print (${ph.w} × ${ph.h}). Drag to move, use the slider to zoom.`];}
+function renderEdCard(){C=ctxFrom(ORDER);const wrap=document.getElementById('edCard');wrap.innerHTML='';const p=C.P[SEL];if(!p){edQual.textContent='';return;}
+ const el=cardEl(p,'base',{noTilt:true});el.classList.add('cropping');wrap.appendChild(el);const ph=ORDER.players[SEL].photo;edZoom.value=ph?ph.z:1;edZoom.disabled=!ph;
+ const [cls,msg]=quality(ph);edQual.className='qual '+cls;edQual.textContent=msg;
+ const area=el.querySelector('.photo');let drag=null;
+ area.addEventListener('pointerdown',e=>{const pp=ORDER.players[SEL].photo;if(!pp)return;drag={x:e.clientX,y:e.clientY,sx:pp.x,sy:pp.y};area.setPointerCapture(e.pointerId);});
+ area.addEventListener('pointermove',e=>{if(!drag)return;const pp=ORDER.players[SEL].photo,b=area.getBoundingClientRect();pp.x=Math.max(0,Math.min(100,drag.sx-(e.clientX-drag.x)/b.width*100/pp.z));pp.y=Math.max(0,Math.min(100,drag.sy-(e.clientY-drag.y)/b.height*100/pp.z));const im=area.querySelector('img');if(im){im.style.setProperty('--op',`${pp.x}% ${pp.y}%`);im.style.setProperty('--oo',`${pp.x}% ${pp.y}%`);}});
+ const end=()=>{if(drag){drag=null;refreshRow(SEL);}};area.addEventListener('pointerup',end);area.addEventListener('pointercancel',end);}
+edZoom.addEventListener('input',()=>{const pp=ORDER.players[SEL]&&ORDER.players[SEL].photo;if(!pp)return;pp.z=+edZoom.value;const im=document.querySelector('#edCard .photo img');if(im)im.style.setProperty('--z',pp.z);const [cls,msg]=quality(pp);edQual.className='qual '+cls;edQual.textContent=msg;});
+function renderStep2(){document.getElementById('fCoachF').value=ORDER.coachF||'';document.getElementById('fCoachL').value=ORDER.coachL||'';SEL=Math.max(0,Math.min(SEL,ORDER.players.length-1));renderList();renderEditor();document.getElementById('err2').textContent='';}
+/* step 3 */
+function sumHTML(){const n=ORDER.players.length,bx=boxes(n);
+ return `<div class="sum-row"><span>${n} players × $${PER_PLAYER} launch price</span><b>$${price()}</b></div><div class="sum-row"><span>${n} sealed packs, ${packCards(n)} cards each</span><b>Included</b></div><div class="sum-row"><span>${n<=FULL_ROSTER_MAX?'Every teammate in every pack':'12 teammates per pack, own card not guaranteed, trade for the rest'}</span><b></b></div><div class="sum-row"><span>${bx} printed team box${bx>1?'es':''}</span><b>Included</b></div><div class="sum-row"><span>Shipping in the US</span><b>Free</b></div><div class="sum-row total"><span>Total at launch price</span><b>$${price()}</b></div><div class="sum-row"><span>Regular price after launch</span><b><s>$${n*REGULAR}</s></b></div><div class="sum-row"><span>Per family</span><b>$${PER_PLAYER}</b></div>`;}
+function renderStep3(){C=ctxFrom(ORDER);const g=document.getElementById('reviewGrid');g.innerHTML='';C.P.forEach(p=>g.appendChild(cardEl(p,'base')));g.appendChild(cardEl(C.COACH,'coach'));
+ const t=cardEl(C.P[0],'team');t.style.gridColumn='span 2';g.appendChild(t);document.getElementById('sum3').innerHTML=sumHTML();renderPreview('pv3');}
+/* step 4 */
+/* Checkout modes:
+   pay     - the server has Stripe keys: photos upload, then the parent pays on Stripe's secure page
+   reserve - the server is running but payments are off: photos upload and the order is saved as a reservation
+   form    - no server functions (plain upload): a short reservation goes to Netlify Forms, photos stay on the device
+   preview - inside the Claude preview: nothing is sent */
+const LIVE=document.documentElement.dataset.live==='1'||/netlify\.app$/.test(location.hostname);
+let MODE=null;
+async function checkoutMode(){if(MODE)return MODE;
+ try{const r=await fetch('/api/status',{cache:'no-store'});if(r.ok&&/json/.test(r.headers.get('content-type')||'')){const j=await r.json();MODE=j.payments?'pay':'reserve';return MODE;}}catch(e){}
+ MODE=LIVE?'form':'preview';return MODE;}
+function payLabel(){return MODE==='pay'?`Pay $${price()} securely`:'Reserve my launch price · no payment today';}
+async function renderStep4(){const sum=()=>document.getElementById('sum4').innerHTML=`<div class="sum-row"><span>${esc(ORDER.town)} ${esc(ORDER.team)} ${esc(ORDER.age)} · ${SPORTS[ORDER.sport].label}</span><b></b></div>`+sumHTML()+`<div class="sum-row"><span>Due today</span><b>$${MODE==='pay'?price():0}</b></div>`;
+ sum();document.getElementById('payNotice').hidden=true;document.getElementById('err4').textContent='';document.getElementById('payBtn').textContent=payLabel();
+ await checkoutMode();sum();document.getElementById('payBtn').textContent=payLabel();
+ const pay=MODE==='pay';document.getElementById('s4Title').textContent=pay?'Checkout':'Reserve your launch price';
+ document.getElementById('s4Hint').textContent=pay?`You'll pay $${price()} on Stripe's secure checkout page and enter the shipping address there. Shipping in the US is free.`:`No payment today. Ordering opens soon: we save your cards and photos, hold the $${PER_PLAYER} per player launch price, and email you a payment link when it does.`;}
+document.getElementById('shipForm').addEventListener('submit',e=>e.preventDefault());
+/* Shrink a photo in the browser before upload: long side 2400 px, JPEG. Plenty for a 300 dpi card with zoom. */
+function shrink(ph){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);cv.toBlob(b=>b?res({blob:b,w,h}):rej(new Error('photo')),'image/jpeg',.9);};im.onerror=()=>rej(new Error('photo'));im.src=ph.src;});}
+const photoOut=ph=>ph&&ph.key?{key:ph.key,x:ph.x,y:ph.y,z:ph.z,w:ph.sw||ph.w,h:ph.sh||ph.h}:null;
+async function uploadAll(onStep){if(!ORDER.draft)ORDER.draft=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+ const list=[...ORDER.players.map(p=>p.photo),ORDER.coachPhoto,ORDER.teamPhoto].filter(ph=>ph&&!ph.key&&!ph.sample);let done=0;onStep(done,list.length);
+ for(const ph of list){const s=await shrink(ph);let r;for(let t=0;t<3;t++){try{r=await fetch('/api/upload-photo?draft='+encodeURIComponent(ORDER.draft),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:s.blob});if(r.ok)break;}catch(e){r=null;}await new Promise(z=>setTimeout(z,800*(t+1)));}
+  if(!r||!r.ok)throw new Error('upload');const j=await r.json();ph.key=j.key;ph.sw=s.w;ph.sh=s.h;onStep(++done,list.length);}}
+document.getElementById('payBtn').addEventListener('click',async()=>{const f=document.getElementById('shipForm');const err=document.getElementById('err4');const note=document.getElementById('payNotice');const btn=document.getElementById('payBtn');
+ const bar=document.getElementById('upBar'),fill=document.getElementById('upFill');
+ if(!f.checkValidity()){err.textContent=!document.getElementById('sConsent').checked&&document.getElementById('sName').value&&document.getElementById('sEmail').validity.valid?'Please check the box to confirm the families agreed and you accept the Terms.':'Add your name and a valid email so we can reach you.';f.reportValidity&&f.reportValidity();return;}
+ if(!validPlayers()){goStep(2);return;}
+ err.textContent='';await checkoutMode();
+ document.getElementById('hTeam').value=`${ORDER.town} ${ORDER.team} ${ORDER.age}`;document.getElementById('hSport').value=SPORTS[ORDER.sport].label;document.getElementById('hPlayers').value=String(ORDER.players.length);document.getElementById('hPrice').value='$'+price();
+ if(MODE==='preview'){note.hidden=false;note.textContent='Preview mode: on the live site this uploads the photos and opens secure checkout. Nothing was sent, and your photos stayed in this browser.';return;}
+ btn.disabled=true;
+ if(MODE==='form'){btn.textContent='Sending…';
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw new Error(r.status);
+   note.hidden=false;note.textContent=`You're on the list! We're holding the $${PER_PLAYER} per player launch price for the ${ORDER.team}. We'll email ${document.getElementById('sEmail').value} as soon as ordering opens.`;btn.textContent='Launch price reserved';
+  }catch(e){btn.disabled=false;btn.textContent=payLabel();err.textContent='Something went wrong sending your reservation. Check your connection and try again.';}
+  return;}
+ try{bar.hidden=false;
+  await uploadAll((d,t)=>{btn.textContent=t?`Uploading photos ${d} of ${t}…`:'Saving…';fill.style.width=(t?Math.round(d/t*90):90)+'%';});
+  btn.textContent=MODE==='pay'?'Opening secure checkout…':'Saving your cards…';
+  const body={draft:ORDER.draft,website:document.getElementById('sBot').value,consent:document.getElementById('sConsent').checked,
+   team:{sport:ORDER.sport,team:ORDER.team,town:ORDER.town,age:ORDER.age,season:ORDER.season,c1:ORDER.c1,c2:ORDER.c2},
+   players:ORDER.players.map(p=>({f:p.f,l:p.l,n:String(p.n),pos:p.pos,photo:photoOut(p.photo)})),
+   coach:{f:ORDER.coachF||'',l:ORDER.coachL||'',photo:photoOut(ORDER.coachPhoto)},teamPhoto:photoOut(ORDER.teamPhoto),
+   contact:{name:document.getElementById('sName').value,email:document.getElementById('sEmail').value,phone:document.getElementById('sPhone').value,state:document.getElementById('sState').value,partyDate:document.getElementById('sDate').value,notes:document.getElementById('sNotes').value}};
+  const r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'server');
+  fill.style.width='100%';location.href=j.url;
+ }catch(e){btn.disabled=false;btn.textContent=payLabel();bar.hidden=true;
+  err.textContent=e.message==='upload'||e.message==='photo'?'A photo did not upload. Check your connection and try again; photos that already uploaded are kept.':e.message&&e.message!=='server'&&e.message!=='Failed to fetch'?e.message:'Something went wrong. Check your connection and try again.';}
+});
+
+/* ---------- routing ---------- */
+function route(){const h=location.hash.replace('#','');const order=h==='order';
+ document.getElementById('viewHome').hidden=order;document.getElementById('viewOrder').hidden=!order;
+ if(order){goStep(STEP);}else if(h){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduce?'auto':'smooth'}),0);}}
+window.addEventListener('hashchange',route);
+renderHome();renderStepper();route();
+})();
+</script>
+
+</body>
+</html>

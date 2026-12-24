@@ -58,9 +58,10 @@ export async function readOrder(body) {
   if (!contact.name) throw new Error('Add your name');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.email)) throw new Error('Add a valid email');
   if (body.consent !== true) throw new Error('Please confirm you have permission to use the photos and names');
+  if (body.proofed !== true) throw new Error('Please confirm you checked the names, numbers and photos');
   return {
     draft, team, players, coach, teamPhoto, contact,
-    consent: { at: new Date().toISOString(), text: 'Has permission from each family to use these names and photos on printed cards; agrees to the Terms and Refund Policy.' },
+    consent: { at: new Date().toISOString(), text: 'Has permission from each family to use these names and photos on printed cards; agrees to the Terms and Refund Policy. Checked every name, number and photo in the preview; cards print as shown.' },
     amount: players.length * PER_PLAYER_CENTS
   };
 }

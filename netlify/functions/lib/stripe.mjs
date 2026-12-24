@@ -71,6 +71,13 @@ export async function createCheckout(order) {
   return { id: s.id, url: s.url };
 }
 
+// Close an unpaid checkout page so an old link can no longer be paid.
+export async function expireCheckout(sessionId) {
+  if (!sessionId || !paymentsOn()) return;
+  try { await stripe(`checkout/sessions/${encodeURIComponent(sessionId)}/expire`, {}); }
+  catch (e) { console.log('expire skipped:', e.message); } // already paid, expired or closed
+}
+
 // Check the Stripe-Signature header against STRIPE_WEBHOOK_SECRET.
 export async function verifyWebhook(raw, header) {
   const secret = env('STRIPE_WEBHOOK_SECRET');

@@ -9,8 +9,8 @@
 //   action "delete"       -> removes the order and its photos
 import { json } from './lib/config.mjs';
 import { requireAdmin } from './lib/auth.mjs';
-import { getOrder, saveOrder, listOrders, orders, photos, photoKeys } from './lib/store.mjs';
-import { paymentsOn, createCheckout } from './lib/stripe.mjs';
+import { getOrder, saveOrder, listOrders, orders, photos, photoKeys, index } from './lib/store.mjs';
+import { paymentsOn, createCheckout, expireCheckout } from './lib/stripe.mjs';
 import { sendShipped, sendPaymentLink } from './lib/email.mjs';
 
 const STATUSES = ['reserved', 'awaiting_payment', 'payment_expired', 'paid', 'checked', 'sent_to_printer', 'printing', 'shipped', 'delivered', 'cancelled', 'refunded'];
@@ -58,7 +58,13 @@ export default async (req) => {
     case 'edit-player': {
       const p = o.players[Number(b.index)];
       if (!p) return json(400, { error: 'No such player' });
-      for (const k of ['f', 'l', 'n', 'pos']) if (b[k] != null) p[k] = String(b[k]).replace(/[<>]/g, '').trim().slice(0, k === 'l' ? 14 : 12);
+      const max = { f: 12, l: 14, n: 2, pos: 5 };
+      for (const k of ['f', 'l', 'n', 'pos']) if (b[k] != null) {
+        let v = String(b[k]).replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim();
+        if (k === 'n') v = v.replace(/\D/g, '');
+        p[k] = v.slice(0, max[k]);
+      }
+      if (!p.f || !p.l) return json(400, { error: 'First and last name cannot be empty' });
       log('edited', { player: Number(b.index) });
       await saveOrder(o);
       return json(200, o);
@@ -66,6 +72,7 @@ export default async (req) => {
     case 'payment-link': {
       if (!paymentsOn()) return json(400, { error: 'Turn on payments first: add STRIPE_SECRET_KEY in Netlify' });
       if (o.paidAt) return json(400, { error: 'Already paid' });
+      await expireCheckout(o.stripeSession); // an older link stops working, so nobody pays twice
       const s = await createCheckout(o);
       o.stripeSession = s.id;
       o.status = 'awaiting_payment';
@@ -75,8 +82,10 @@ export default async (req) => {
       return json(200, { ...o, paymentUrl: s.url });
     }
     case 'delete':
+      if (!o.paidAt) await expireCheckout(o.stripeSession);
       await Promise.all(photoKeys(o).map(k => photos().delete(k)));
       await orders().delete(o.id);
+      if (o.draft) await index().delete('draft/' + o.draft);
       return json(200, { deleted: o.id });
     default:
       return json(400, { error: 'Unknown action' });

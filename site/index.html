@@ -241,6 +241,7 @@ optgroup{font-weight:700}
 .sum-row.total b{font-size:34px;color:var(--accent-ink)}
 .notice{border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--amber) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--amber) 50%,var(--line));font-size:15px}
 .err{color:var(--warn);font-size:14px;min-height:1.2em}
+.date-note{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--warn);font-weight:500}
 
 /* ---------- card system ---------- */
 .card{position:relative;width:100%;max-width:100%;aspect-ratio:5/7;container-type:inline-size;--mx:50%;--my:50%;--rx:0deg;--ry:0deg;transform:perspective(1100px) rotateZ(var(--rot,0deg)) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
@@ -694,9 +695,10 @@ optgroup{font-weight:700}
           <label class="fld">Email<input id="sEmail" name="email" type="email" autocomplete="email" maxlength="120" required></label>
           <label class="fld">Phone (optional)<input id="sPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="For delivery questions only"></label>
           <label class="fld">State<input id="sState" name="state" autocomplete="address-level1" maxlength="2" placeholder="TX"></label>
-          <label class="fld">Last game or party date<input id="sDate" name="party_date" type="date"></label>
+          <label class="fld">Last game or party date<input id="sDate" name="party_date" type="date"><small id="dateNote" class="date-note" hidden></small></label>
           <label class="fld full">Anything we should know? (optional)<textarea id="sNotes" name="notes" rows="2" maxlength="500" placeholder="Nicknames, spelling, a deadline…"></textarea></label>
           <label class="consent full"><input type="checkbox" id="sConsent" name="consent" required> <span>I'm ordering for this team, and every family agreed to have their player's name and photo printed on the cards. I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a>.</span></label>
+          <label class="consent full"><input type="checkbox" id="sProof" name="proofed" required> <span>I checked every name, number and photo in the card preview. The cards print exactly as shown.</span></label>
           <p class="full" style="font-size:13px;color:var(--muted)">We use these details and photos only to make and ship your order, and delete the photos after delivery. See our <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">privacy policy</a>.</p>
         </form>
         <p class="err" id="err4"></p>
@@ -1014,7 +1016,7 @@ async function uploadAll(onStep){if(!ORDER.draft)ORDER.draft=(crypto.randomUUID?
   if(!r||!r.ok)throw new Error('upload');const j=await r.json();ph.key=j.key;ph.sw=s.w;ph.sh=s.h;onStep(++done,list.length);}}
 document.getElementById('payBtn').addEventListener('click',async()=>{const f=document.getElementById('shipForm');const err=document.getElementById('err4');const note=document.getElementById('payNotice');const btn=document.getElementById('payBtn');
  const bar=document.getElementById('upBar'),fill=document.getElementById('upFill');
- if(!f.checkValidity()){err.textContent=!document.getElementById('sConsent').checked&&document.getElementById('sName').value&&document.getElementById('sEmail').validity.valid?'Please check the box to confirm the families agreed and you accept the Terms.':'Add your name and a valid email so we can reach you.';f.reportValidity&&f.reportValidity();return;}
+ if(!f.checkValidity()){const okContact=document.getElementById('sName').value&&document.getElementById('sEmail').validity.valid;err.textContent=!okContact?'Add your name and a valid email so we can reach you.':!document.getElementById('sConsent').checked?'Please check the box to confirm the families agreed and you accept the Terms.':'Please check the box to confirm you checked the names, numbers and photos.';f.reportValidity&&f.reportValidity();return;}
  if(!validPlayers()){goStep(2);return;}
  err.textContent='';await checkoutMode();
  document.getElementById('hTeam').value=`${ORDER.town} ${ORDER.team} ${ORDER.age}`;document.getElementById('hSport').value=SPORTS[ORDER.sport].label;document.getElementById('hPlayers').value=String(ORDER.players.length);document.getElementById('hPrice').value='$'+price();
@@ -1028,7 +1030,7 @@ document.getElementById('payBtn').addEventListener('click',async()=>{const f=doc
  try{bar.hidden=false;
   await uploadAll((d,t)=>{btn.textContent=t?`Uploading photos ${d} of ${t}…`:'Saving…';fill.style.width=(t?Math.round(d/t*90):90)+'%';});
   btn.textContent=MODE==='pay'?'Opening secure checkout…':'Saving your cards…';
-  const body={draft:ORDER.draft,website:document.getElementById('sBot').value,consent:document.getElementById('sConsent').checked,
+  const body={draft:ORDER.draft,website:document.getElementById('sBot').value,consent:document.getElementById('sConsent').checked,proofed:document.getElementById('sProof').checked,
    team:{sport:ORDER.sport,team:ORDER.team,town:ORDER.town,age:ORDER.age,season:ORDER.season,c1:ORDER.c1,c2:ORDER.c2},
    players:ORDER.players.map(p=>({f:p.f,l:p.l,n:String(p.n),pos:p.pos,photo:photoOut(p.photo)})),
    coach:{f:ORDER.coachF||'',l:ORDER.coachL||'',photo:photoOut(ORDER.coachPhoto)},teamPhoto:photoOut(ORDER.teamPhoto),
@@ -1039,6 +1041,13 @@ document.getElementById('payBtn').addEventListener('click',async()=>{const f=doc
  }catch(e){btn.disabled=false;btn.textContent=payLabel();bar.hidden=true;
   err.textContent=e.message==='upload'||e.message==='photo'?'A photo did not upload. Check your connection and try again; photos that already uploaded are kept.':e.message&&e.message!=='server'&&e.message!=='Failed to fetch'?e.message:'Something went wrong. Check your connection and try again.';}
 });
+
+/* party date: warn when it is too soon for print + shipping */
+document.getElementById('sDate').addEventListener('change',e=>{const n=document.getElementById('dateNote');const v=e.target.value;if(!v){n.hidden=true;return;}
+ const days=Math.round((new Date(v+'T12:00:00')-new Date())/864e5);
+ if(days<0){n.hidden=false;n.textContent='That date has passed. Pick the day you hand out the packs.';}
+ else if(days<21){n.hidden=false;n.textContent=`That's ${days} day${days===1?'':'s'} away. Printing and shipping take about 2 to 3 weeks, so the packs may arrive after it. Add a note and we'll tell you honestly if we can make it.`;}
+ else n.hidden=true;});
 
 /* ---------- routing ---------- */
 function route(){const h=location.hash.replace('#','');const order=h==='order';

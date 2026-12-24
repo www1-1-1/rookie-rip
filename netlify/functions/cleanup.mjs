@@ -2,7 +2,8 @@
 //  - photos uploaded but never turned into an order: deleted after 3 days
 //  - unpaid orders (awaiting payment / expired / cancelled): deleted with photos after 30 days
 //  - shipped or delivered orders: photos deleted 60 days after shipping (order record kept)
-import { orders, photos, listOrders, saveOrder, photoKeys } from './lib/store.mjs';
+import { orders, photos, index, listOrders, saveOrder, photoKeys } from './lib/store.mjs';
+import { clearOldLimits } from './lib/limit.mjs';
 
 const DAY = 864e5;
 
@@ -17,6 +18,7 @@ export default async () => {
     if (['awaiting_payment', 'payment_expired', 'cancelled'].includes(o.status) && age > 30 * DAY) {
       await Promise.all(photoKeys(o).map(k => photos().delete(k)));
       await orders().delete(o.id);
+      if (o.draft) await index().delete('draft/' + o.draft);
       removedOrders++;
       continue;
     }
@@ -37,7 +39,8 @@ export default async () => {
     const at = meta && meta.metadata && Date.parse(meta.metadata.uploadedAt);
     if (!at || now - at > 3 * DAY) { await photos().delete(b.key); removedPhotos++; }
   }
-  console.log(`cleanup: ${removedOrders} orders, ${removedPhotos} photos removed`);
+  const removedLimits = await clearOldLimits();
+  console.log(`cleanup: ${removedOrders} orders, ${removedPhotos} photos, ${removedLimits} old rate-limit counters removed`);
 };
 
 export const config = { schedule: '@daily' };

@@ -97,3 +97,10 @@ export function sendOwner(o, what) {
     btn(`${siteUrl()}/studio.html#${o.id}`, 'Open in the print studio'));
   return send({ to, subject: `[Rookie Rip] ${what}: ${teamName(o)} (${o.id})`, html, text: `${what}: ${teamName(o)} ${o.id}` });
 }
+
+// Something needs the owner's attention (a dispute, a payment with no order).
+export function sendAlert(subject, lines) {
+  const to = env('OWNER_EMAIL');
+  const html = layout(esc(subject), lines.map(l => p(esc(l))).join('') + p('Open your Stripe dashboard to see the details.'));
+  return send({ to, subject: `[Rookie Rip] ACTION NEEDED: ${subject}`, html, text: subject + '\n' + lines.join('\n') });
+}

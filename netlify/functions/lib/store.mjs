@@ -3,6 +3,8 @@ import { getStore } from '@netlify/blobs';
 
 export const orders = () => getStore({ name: 'orders', consistency: 'strong' });
 export const photos = () => getStore({ name: 'photos', consistency: 'strong' });
+// Small lookups: draft/<draft id> -> order id, pi/<payment intent> -> order id
+export const index = () => getStore({ name: 'index', consistency: 'strong' });
 
 export async function getOrder(id) {
   return orders().get(id, { type: 'json' });

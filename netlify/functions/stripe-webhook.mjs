@@ -38,6 +38,21 @@ export default async (req) => {
     return json(200, { ignored: 'unknown order' });
   }
 
+  const extra = obj.metadata && obj.metadata.purpose === 'extra';
+  if (paidEvent && extra) {
+    // Players added after payment: the parent paid the difference.
+    o.extraPayments = o.extraPayments || [];
+    if (o.extraPayments.some(x => x.session === obj.id)) return json(200, { duplicate: true });
+    o.extraPayments.push({ session: obj.id, amount: obj.amount_total, at: new Date().toISOString(), paymentIntent: pi });
+    o.amountPaid = (o.amountPaid || 0) + (obj.amount_total || 0);
+    o.extraDue = 0; o.extraSession = null;
+    note(o, `Extra payment received: ${money(obj.amount_total || 0)}`);
+    await saveOrder(o);
+    if (pi) await index().set('pi/' + pi, o.id);
+    await Promise.allSettled([sendOwner(o, `EXTRA PAYMENT ${money(obj.amount_total || 0)}`)]);
+    return json(200, { received: true, extra: true });
+  }
+
   if (paidEvent) {
     if (o.paidAt) return json(200, { duplicate: true });
     const ship = (obj.collected_information && obj.collected_information.shipping_details) || obj.shipping_details || {};
@@ -58,7 +73,8 @@ export default async (req) => {
     await saveOrder(o);
   } else if (event.type === 'charge.refunded') {
     const full = obj.refunded === true || (obj.amount && obj.amount_refunded >= obj.amount);
-    if (full) setStatus(o, 'refunded', { amount: obj.amount_refunded });
+    if (extra) note(o, `Refund on the added-players payment, ${money(obj.amount_refunded || 0)} in total`);
+    else if (full) setStatus(o, 'refunded', { amount: obj.amount_refunded });
     else note(o, `Partial refund, ${money(obj.amount_refunded || 0)} in total`);
     await saveOrder(o);
   } else if (event.type === 'charge.dispute.created') {

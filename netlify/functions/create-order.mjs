@@ -1,5 +1,5 @@
 // POST /api/create-order
-// Saves the team order (photos are already uploaded) and either
+// Saves the order (team set or My Rookie Pack; (photos are already uploaded) and either
 //  - returns a Stripe Checkout link (when STRIPE_SECRET_KEY is set), or
 //  - saves it as a reservation and emails the customer (before payments are switched on).
 import { json, orderId } from './lib/config.mjs';
@@ -27,7 +27,7 @@ export default async (req, context) => {
   const prevId = await index().get('draft/' + input.draft);
   if (prevId) {
     const prev = await getOrder(prevId);
-    if (prev && prev.paidAt) return json(409, { error: `This team is already paid (order ${prev.id}). Check your email, or reload the page to start a new team.` });
+    if (prev && prev.paidAt) return json(409, { error: `This ${input.kind === 'solo' ? 'pack' : 'team'} is already paid (order ${prev.id}). Check your email, or tap Start over to build a new one.` });
     if (prev) {
       await expireCheckout(prev.stripeSession); // the old payment page stops working
       await orders().delete(prev.id);           // photos stay: the new order uses the same ones
@@ -40,7 +40,7 @@ export default async (req, context) => {
     createdAt: now,
     status: paymentsOn() ? 'awaiting_payment' : 'reserved',
     ...input,
-    plan: buildPlan(input.players.length),
+    plan: input.kind === 'solo' ? null : buildPlan(input.players.length),
     history: [{ at: now, status: paymentsOn() ? 'awaiting_payment' : 'reserved', ...(prevId ? { replaces: prevId } : {}) }]
   };
 

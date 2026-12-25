@@ -59,9 +59,16 @@ footer a{color:inherit}
  $('tSub').textContent='Order '+id;
  if(!paid){$('tTitle').textContent='Your launch price is reserved!';$('tMain').textContent='We saved your team\'s cards and photos and emailed you a confirmation. Ordering opens soon: we\'ll email you a secure payment link, and your packs go to print as soon as it\'s paid. Nothing is charged until then.';
   $('tSteps').innerHTML='<li>Watch your inbox for the payment link when ordering opens.</li><li>After you pay, we check every card and send your order to print.</li><li>The team box ships free with tracking, about 2 to 3 weeks after you pay.</li>';}
+ if(q.get('extra')==='1'){$('tTitle').textContent='Thanks, the added players are paid!';$('tMain').textContent='Their cards go into the same sealed packs as the rest of the team. We emailed you a receipt.';return;}
+ /* The order is saved on our side now: clear the copy the builder kept on this device. */
+ const forget=kind=>{try{const r=indexedDB.open('rookierip',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{try{r.result.transaction('kv','readwrite').objectStore('kv').delete(kind);}catch(e){}};}catch(e){}};
  let tries=0;
  async function check(){try{const r=await fetch('/api/status?order='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)return;const j=await r.json();const o=j.order;if(!o)return;
-   if(o.status==='paid'||o.status==='checked'||o.status==='sent_to_printer'){$('tTitle').textContent='Payment received!';$('tMain').textContent=`The ${o.team} packs (${o.players} players) are going to print. We emailed you a receipt and the next steps.`;return;}
+   const solo=o.kind==='solo';
+   if(o.status!=='awaiting_payment'&&o.status!=='payment_expired')forget(solo?'solo':'team');
+   if(!paid&&solo){$('tMain').textContent='We saved your rookie pack and emailed you a confirmation. Ordering opens soon: we\'ll email you a secure payment link, and your pack goes to print as soon as it\'s paid. Nothing is charged until then.';}
+   if(o.status==='paid'||o.status==='checked'||o.status==='sent_to_printer'){$('tTitle').textContent='Payment received!';$('tMain').textContent=solo?`Your ${o.team} is going to print. We emailed you a receipt and the next steps.`:`The ${o.team} packs (${o.players} players) are going to print. We emailed you a receipt and the next steps.`;
+    if(solo)$('tSteps').innerHTML='<li>We check all 10 cards by hand (1 business day).</li><li>Your pack is printed, sealed and packed (about 7 to 10 business days).</li><li>It ships free in a padded mailer, with tracking by email.</li>';return;}
    if(paid&&o.status==='awaiting_payment'&&tries++<6){$('tMain').textContent='Confirming your payment with Stripe…';setTimeout(check,2500);}
    else if(paid&&o.status==='awaiting_payment'){$('tMain').textContent='Your payment is still being confirmed. You\'ll get an email as soon as it goes through. If you don\'t hear from us within an hour, email hello@rookierip.com.';}
   }catch(e){}}

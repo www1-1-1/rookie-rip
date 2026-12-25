@@ -52,7 +52,7 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#172235}
   <section class="panel" id="login">
     <h2>Sign in</h2>
     <p class="hint">Paste the admin key you saved in Netlify as <b>ADMIN_TOKEN</b>. It stays in this browser tab only.</p>
-    <div class="row"><label style="flex:1;min-width:260px">Admin key<input id="keyIn" type="password" autocomplete="current-password"></label><button id="inBtn">Open orders</button><button class="ghost" id="demoBtn">Try a demo order</button></div>
+    <div class="row"><label style="flex:1;min-width:260px">Admin key<input id="keyIn" type="password" autocomplete="current-password"></label><button id="inBtn">Open orders</button><button class="ghost" id="demoBtn">Try a demo order</button><button class="ghost" id="demoSoloBtn">Demo My Rookie Pack</button></div>
     <div class="msg" id="loginMsg"></div>
   </section>
 
@@ -62,6 +62,13 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#172235}
         <div class="row"><label>Show<select id="filter"><option value="todo">To do (paid, checked, at printer)</option><option value="all">All orders</option><option value="reserved">Reservations</option><option value="shipped">Shipped</option></select></label><button class="ghost" id="refreshBtn">Refresh</button></div></div>
       <div class="msg" id="listMsg"></div>
       <table><thead><tr><th>Date</th><th>Order</th><th>Team</th><th>Players</th><th>Amount</th><th>Party</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="panel" id="reviews">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Reviews</h2>
+        <div class="row"><label>Show<select id="rvFilter"><option value="pending">Waiting for you</option><option value="published">Published</option><option value="hidden">Held back</option><option value="all">All</option></select></label><a class="small" href="reviews.html" target="_blank" rel="noopener">Open the reviews page ↗</a></div></div>
+      <p class="small">Publish every genuine review, good or bad (US law bans hiding negative reviews and writing fake ones). Hold back only spam, abuse, or a child's full name, school or address. You can answer in public, but never change what the parent wrote.</p>
+      <div class="msg" id="rvMsg"></div>
+      <div id="rvList"></div>
     </div>
   </section>
 
@@ -96,7 +103,7 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#172235}
       </div>
       <div class="panel">
         <h3>3 · More</h3>
-        <div class="row"><button class="ghost" id="slipBtn">Print packing slip</button><button class="ghost" id="linkBtn">Send payment link</button><button class="danger" id="delBtn">Delete order and photos</button></div>
+        <div class="row"><button class="ghost" id="slipBtn">Print packing slip</button><button class="ghost" id="linkBtn">Send payment link</button><button id="extraBtn" hidden>Send link for added players</button><button class="danger" id="delBtn">Delete order and photos</button></div>
         <label style="margin-top:14px">Private note<textarea id="note" rows="3"></textarea></label>
         <div class="row" style="margin-top:8px"><button class="ghost" id="noteBtn">Save note</button></div>
         <div class="msg" id="moreMsg"></div>
@@ -115,8 +122,15 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#172235}
         <h3>Players</h3>
         <p class="hint">Fix a typo the parent emailed you about. Changes go into the print files.</p>
         <table class="edit"><thead><tr><th>#</th><th>First</th><th>Last</th><th>No.</th><th>Pos</th><th></th></tr></thead><tbody id="pRows"></tbody></table>
+        <div id="addBox">
+          <h3 style="margin-top:20px">Add a player</h3>
+          <p class="hint">A new kid joined, or the parent forgot one. On a paid order the difference ($21 per player) is added to "Extra due" and you send the link with "Send link for added players". The pack plan is rebuilt, so do this before the order goes to the printer.</p>
+          <div class="row"><label>First<input id="aF" maxlength="12" style="width:110px"></label><label>Last<input id="aL" maxlength="14" style="width:120px"></label><label>No.<input id="aN" maxlength="2" style="width:52px"></label><label>Pos<input id="aPos" maxlength="5" style="width:64px"></label></div>
+          <div class="row" style="margin-top:8px"><label>Photo<input type="file" id="aPhoto" accept="image/*"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="aNoPhoto" style="width:auto"> No photo (silhouette)</label><button id="addBtn">Add player</button></div>
+          <div class="msg" id="addMsg"></div>
+        </div>
       </div>
-      <div class="panel">
+      <div class="panel" id="planPanel">
         <h3>Pack plan</h3>
         <p class="hint">Every player has exactly one Rainbow, one Green and one Gold, and no pack repeats a player among its three foils.</p>
         <table><thead><tr><th>Pack</th><th>Rainbow</th><th>Green</th><th>Gold 1/1</th></tr></thead><tbody id="planRows"></tbody></table>
@@ -129,6 +143,7 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#172235}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="js/print-render.js"></script>
+<script src="js/solo-cards.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -160,36 +175,62 @@ function getImage(ph){if(!ph)return Promise.resolve(null);const k=ph.key||ph.src
 /* ---------- list ---------- */
 async function loadList(){$('listMsg').textContent='Loading…';$('listMsg').className='msg';
  try{LIST=DEMO?[summary(demoOrder())]:await api('/api/admin');$('listMsg').textContent=LIST.length?'':'No orders yet.';renderList();}catch(e){$('listMsg').textContent=e.message;$('listMsg').className='msg err';if(/admin key/i.test(e.message)){sessionStorage.removeItem('rrAdmin');show('login');}}}
-const summary=o=>({id:o.id,createdAt:o.createdAt,status:o.status,players:o.players.length,team:`${o.team.town} ${o.team.team} ${o.team.age}`,amount:o.amountPaid??o.amount,partyDate:o.contact.partyDate});
+const isSolo=o=>o&&o.kind==='solo';
+const nameOf=o=>isSolo(o)?`My Rookie Pack · ${o.players[0].f} ${o.players[0].l}`:`${o.team.town} ${o.team.team} ${o.team.age}`.trim();
+const summary=o=>({id:o.id,createdAt:o.createdAt,status:o.status,players:o.players.length,kind:o.kind||'team',team:nameOf(o),amount:o.amountPaid??o.amount,partyDate:o.contact.partyDate,extraDue:o.extraDue||0});
+function demoSolo(){const o=demoOrder();return {...o,id:'RR-DEMOSO',kind:'solo',players:[{f:'Ava',l:'Chen',n:'12',pos:'P'}],photos:[{src:'photos/p3-batting.jpg',w:900,h:1200},{src:'photos/p1-running.jpg',w:1200,h:900},{src:'photos/p2-redjersey.jpg',w:900,h:1200}],
+ cards:[0,1,1,2,0,2,1,0,2,0].map(k=>({photo:k,x:null,y:null,z:null})),coach:null,teamPhoto:null,plan:null,amount:2900,amountPaid:2900};}
 function renderList(){const f=$('filter').value;const keep=o=>f==='all'||(f==='todo'?['paid','checked','sent_to_printer','printing'].includes(o.status):f==='shipped'?['shipped','delivered'].includes(o.status):o.status===f);
- $('rows').innerHTML=LIST.filter(keep).map(o=>`<tr class="click" data-id="${esc(o.id)}"><td>${new Date(o.createdAt).toLocaleDateString('en-US')}</td><td><b>${esc(o.id)}</b></td><td>${esc(o.team)}</td><td>${o.players}</td><td>${money(o.amount)}</td><td>${esc(o.partyDate||'')}</td><td><span class="st ${esc(o.status)}">${STATUS[o.status]||esc(o.status)}</span></td></tr>`).join('')||'<tr><td colspan="7" class="small">Nothing here.</td></tr>';}
+ $('rows').innerHTML=LIST.filter(keep).map(o=>`<tr class="click" data-id="${esc(o.id)}"><td>${new Date(o.createdAt).toLocaleDateString('en-US')}</td><td><b>${esc(o.id)}</b></td><td>${esc(o.team)}</td><td>${o.kind==='solo'?'solo':o.players}</td><td>${money(o.amount)}${o.extraDue?` <span class="small">+${money(o.extraDue)} due</span>`:''}</td><td>${esc(o.partyDate||'')}</td><td><span class="st ${esc(o.status)}">${STATUS[o.status]||esc(o.status)}</span></td></tr>`).join('')||'<tr><td colspan="7" class="small">Nothing here.</td></tr>';}
 $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openOrder(tr.dataset.id);});
-$('filter').addEventListener('change',renderList);$('refreshBtn').addEventListener('click',loadList);
+$('filter').addEventListener('change',renderList);$('refreshBtn').addEventListener('click',()=>{loadList();loadReviews();});
+
+/* ---------- reviews ---------- */
+let REVIEWS=[];
+async function loadReviews(){if(DEMO){$('rvMsg').textContent='Reviews show here once the site is live.';return;}
+ try{REVIEWS=await api('/api/admin?reviews=1');renderReviews();}catch(e){$('rvMsg').textContent=e.message;$('rvMsg').className='msg err';}}
+function renderReviews(){const f=$('rvFilter').value,l=REVIEWS.filter(r=>f==='all'||r.state===f);const wait=REVIEWS.filter(r=>r.state==='pending').length;
+ $('rvMsg').className='msg';$('rvMsg').textContent=REVIEWS.length?(wait?wait+' waiting for you.':'Nothing waiting.'):'No reviews yet.';
+ $('rvList').innerHTML=l.map(r=>`<div class="panel" style="margin:10px 0;padding:14px" data-rid="${esc(r.id)}">
+  <div class="row" style="justify-content:space-between"><b>${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)} ${esc(r.name)}${r.role?' · '+esc(r.role):''}</b><span class="small">${new Date(r.at).toLocaleDateString('en-US')} · ${r.kind==='solo'?'My Rookie Pack':'Team Set'} · ${r.verified?'<b>verified '+esc(r.orderId)+'</b>':r.orderId?esc(r.orderId)+' (no match)':'no order number'} · <span class="st ${r.state==='published'?'shipped':r.state==='hidden'?'refunded':'reserved'}">${esc(r.state)}</span></span></div>
+  <p style="white-space:pre-line;margin:8px 0">${esc(r.text)}</p>
+  <label class="small" style="display:block">Public reply (optional)<textarea class="rvReply" rows="2" style="width:100%">${esc(r.reply||'')}</textarea></label>
+  <div class="row" style="margin-top:6px"><button data-s="published">Publish</button><button class="ghost" data-s="hidden">Hold back</button><button class="ghost" data-s="reply">Save reply</button><button class="ghost danger" data-s="delete">Delete</button></div></div>`).join('');}
+$('rvFilter').addEventListener('change',renderReviews);
+$('rvList').addEventListener('click',async e=>{const b=e.target.closest('button[data-s]');if(!b)return;const box=b.closest('[data-rid]'),s=b.dataset.s;
+ if(s==='delete'&&!confirm('Delete this review for good? Only do this for spam.'))return;
+ const body={action:'review',rid:box.dataset.rid,reply:box.querySelector('.rvReply').value};if(s!=='reply')body.state=s;
+ try{await api('/api/admin',{method:'POST',body:JSON.stringify(body)});await loadReviews();}catch(err){$('rvMsg').textContent=err.message;$('rvMsg').className='msg err';}});
 
 /* ---------- detail ---------- */
 async function openOrder(id){show('detail');location.hash=id;$('dTitle').textContent='Loading…';
  try{ORDER=DEMO?(ORDER&&ORDER.id===id?ORDER:demoOrder()):await api('/api/admin?id='+encodeURIComponent(id));renderDetail();}catch(e){$('dTitle').textContent=e.message;}}
 const kv=(rows)=>rows.filter(r=>r[1]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
 function renderDetail(){const o=ORDER,s=o.shipping||{},c=o.contact||{};
- $('dTitle').textContent=`${o.team.town} ${o.team.team} ${o.team.age}`;$('dStatus').className='st '+o.status;$('dStatus').textContent=STATUS[o.status]||o.status;
+ const solo=isSolo(o);
+ $('dTitle').textContent=nameOf(o);$('dStatus').className='st '+o.status;$('dStatus').textContent=STATUS[o.status]||o.status;
  $('dSub').textContent=`${o.id} · created ${new Date(o.createdAt).toLocaleString('en-US')}${DEMO?' · DEMO (nothing is saved)':''}`;
  $('dCustomer').innerHTML='<h3>Customer</h3>'+kv([['Name',esc(c.name)],['Email',`<a href="mailto:${esc(c.email)}" style="color:inherit">${esc(c.email)}</a>`],['Phone',esc(c.phone)],['Party date',esc(c.partyDate)]]);
  $('dShip').innerHTML='<h3>Ship to</h3>'+(s.line1?kv([['Name',esc(s.name)],['Address',esc(s.line1)+(s.line2?'<br>'+esc(s.line2):'')],['City',`${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}`]]):'<p class="small">No address yet. Stripe adds it when the order is paid.</p>');
- $('dOrder').innerHTML='<h3>Order</h3>'+kv([['Sport',esc(o.team.sport)],['Season',esc(o.team.season)],['Players',o.players.length],['Packs / boxes',`${o.players.length} / ${Math.ceil(o.players.length/20)}`],['Price',money(o.amount)],['Paid',o.amountPaid!=null?money(o.amountPaid):''],['Tracking',o.tracking?esc((o.tracking.carrier||'')+' '+(o.tracking.number||'')):'']]);
+ $('dOrder').innerHTML='<h3>Order</h3>'+kv([['Product',solo?'My Rookie Pack (1 pack, 10 cards)':'Team set'],['Sport',esc(o.team.sport)],['Season',esc(o.team.season)],['Team',solo?esc(o.team.team):''],['Players',solo?'':o.players.length],['Packs / boxes',solo?'1 / mailer':`${o.players.length} / ${Math.ceil(o.players.length/20)}`],['Price',money(o.amount)],['Paid',o.amountPaid!=null?money(o.amountPaid):''],['Extra due',o.extraDue?`<span style="color:#fbbf24">${money(o.extraDue)}</span>`:''],['Tracking',o.tracking?esc((o.tracking.carrier||'')+' '+(o.tracking.number||'')):'']]);
+ $('addBox').hidden=solo;$('planPanel').hidden=solo;$('prevBtn').hidden=solo;$('extraBtn').hidden=!(o.paidAt&&o.extraDue>0);if(o.extraDue)$('extraBtn').textContent=`Send link for added players (${money(o.extraDue)})`;
  $('dNotes').textContent=c.notes?'Customer note: '+c.notes:'';$('note').value=o.adminNote||'';
  if([...$('stSel').options].some(op=>op.value===o.status))$('stSel').value=o.status;
  $('fmt').value=o.players.length>16?'jpg':'png';
- $('pRows').innerHTML=o.players.map((p,i)=>`<tr data-i="${i}"><td>${i+1}</td><td><input value="${esc(p.f)}" data-k="f" maxlength="12"></td><td><input value="${esc(p.l)}" data-k="l" maxlength="14"></td><td><input value="${esc(p.n)}" data-k="n" maxlength="2" style="width:52px"></td><td><input value="${esc(p.pos)}" data-k="pos" maxlength="5" style="width:64px"></td><td><button class="ghost" data-save="${i}">Save</button></td></tr>`).join('');
+ $('pRows').innerHTML=o.players.map((p,i)=>`<tr data-i="${i}"><td>${i+1}</td><td><input value="${esc(p.f)}" data-k="f" maxlength="12"></td><td><input value="${esc(p.l)}" data-k="l" maxlength="14"></td><td><input value="${esc(p.n)}" data-k="n" maxlength="2" style="width:52px"></td><td><input value="${esc(p.pos)}" data-k="pos" maxlength="5" style="width:64px"></td><td style="white-space:nowrap"><button class="ghost" data-save="${i}">Save</button>${solo?'':` <button class="ghost" data-rm="${i}" title="Remove ${esc(p.f)} from the team">Remove</button>`}${p.nophoto?' <span class="small">no photo</span>':''}</td></tr>`).join('');
  const nm=i=>{const p=o.players[i];return p?esc(p.f+' '+p.l):'?';};
  $('planRows').innerHTML=(o.plan||[]).map(pk=>`<tr><td>${pk.pack}</td><td>${nm(pk.rainbow)}</td><td>${nm(pk.green)}</td><td><b>${nm(pk.gold)}</b></td></tr>`).join('');
  ['zipMsg','stMsg','moreMsg'].forEach(id=>{$(id).textContent='';$(id).className='msg';});
  renderPreview(false);}
 async function renderPreview(all){const o=ORDER,box=$('prev');box.innerHTML='<span class="small">Drawing cards…</span>';
- try{await RRPrint.fontsReady();const out=[];const imgs=await Promise.all(o.players.map(p=>getImage(p.photo)));
+ if(isSolo(o)){try{await RRPrint.fontsReady();const imgs=await Promise.all((o.photos||[]).map(getImage));const out=[];
+   for(let i=0;i<RRSolo.STYLES.length;i++){const cv=await RRSolo.front(o,i,imgs[(o.cards[i]||{}).photo||0]||imgs[0]);if(cv.width>cv.height)cv.classList.add('land');out.push(cv);}
+   out.push(RRSolo.back(o,0));const w=await RRSolo.wrapper(o);out.push(w);box.innerHTML='';out.forEach(cv=>box.appendChild(cv));}catch(e){box.innerHTML=`<span class="msg err">${esc(e.message)}</span>`;}return;}
+ try{await RRPrint.fontsReady();const out=[];const imgs=await Promise.all(o.players.map(p=>p.photo?getImage(p.photo):null));
   const list=all?o.players.map((p,i)=>[p,'base',i]):[[o.players[0],'base',0],[o.players[o.plan[0].gold],'gold',o.plan[0].gold],[o.players[o.plan[0].green],'green',o.plan[0].green],[o.players[o.plan[0].rainbow],'rainbow',o.plan[0].rainbow]];
   for(const [p,k,i] of list)out.push(await RRPrint.playerFront(o,p,k,imgs[i]));
   if(!all){out.push(await RRPrint.playerFront(o,{f:o.coach.f,l:o.coach.l,photo:o.coach.photo||{x:50,y:40,z:1}},'coach',o.coach.photo?await getImage(o.coach.photo):null));
-   const t=await RRPrint.teamFront(o,o.teamPhoto?await getImage(o.teamPhoto):null,o.players.map((p,i)=>[imgs[i],p.photo]));t.classList.add('land');out.push(t);
+   const t=await RRPrint.teamFront(o,o.teamPhoto?await getImage(o.teamPhoto):null,o.players.map((p,i)=>[imgs[i],p.photo]).filter(x=>x[0]));t.classList.add('land');out.push(t);
    out.push(RRPrint.playerBack(o,o.players[0],'base',1));}
   box.innerHTML='';out.forEach(cv=>box.appendChild(cv));
  }catch(e){box.innerHTML=`<span class="msg err">${esc(e.message)}</span>`;}}
@@ -207,15 +248,32 @@ $('shipBtn').addEventListener('click',()=>{if(!$('trackNo').value.trim()){$('stM
 $('noteBtn').addEventListener('click',()=>act({action:'note',note:$('note').value},'moreMsg','Note saved.'));
 $('linkBtn').addEventListener('click',async()=>{const r=await act({action:'payment-link'},'moreMsg','Payment link emailed to the customer.');if(r&&r.paymentUrl)$('moreMsg').innerHTML+=` <a href="${esc(r.paymentUrl)}" target="_blank" rel="noopener" style="color:inherit">Open link</a>`;});
 $('delBtn').addEventListener('click',async()=>{if(!confirm(`Delete order ${ORDER.id} and all its photos for good? This can't be undone.`))return;const r=await act({action:'delete'},'moreMsg','Deleted.');if(r&&r.deleted){show('list');loadList();}});
-$('pRows').addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const i=+b.dataset.save,tr=b.closest('tr'),vals={};tr.querySelectorAll('input').forEach(inp=>vals[inp.dataset.k]=inp.value);
+$('extraBtn').addEventListener('click',async()=>{if(!confirm(`Email ${ORDER.contact.email} a payment link for ${money(ORDER.extraDue)}?`))return;const r=await act({action:'extra-link'},'moreMsg','Payment link for the added players emailed.');if(r&&r.paymentUrl)$('moreMsg').innerHTML+=` <a href="${esc(r.paymentUrl)}" target="_blank" rel="noopener" style="color:inherit">Open link</a>`;});
+/* Shrink a photo before upload, the same way the website does: long side 2400 px, JPEG. */
+function shrinkFile(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);cv.toBlob(b=>b?res({blob:b,w,h}):rej(new Error('Could not read the photo')),'image/jpeg',.9);};im.onerror=()=>rej(new Error('Could not read the photo'));im.src=url;});}
+$('addBtn').addEventListener('click',async()=>{const m=$('addMsg');m.className='msg';const f=$('aF').value.trim(),l=$('aL').value.trim(),file=$('aPhoto').files[0],nophoto=$('aNoPhoto').checked;
+ if(!f||!l){m.textContent='Add a first and last name.';m.className='msg err';return;}
+ if(!file&&!nophoto){m.textContent='Choose a photo, or tick "No photo".';m.className='msg err';return;}
+ const player={f,l,n:$('aN').value.replace(/\D/g,''),pos:$('aPos').value.trim(),nophoto:!file&&nophoto};
+ if(!confirm(`Add ${f} ${l} to ${nameOf(ORDER)}?${ORDER.paidAt?' The order is paid, so $21 goes on "Extra due".':''}`))return;
+ try{if(DEMO){player.photo=file?{src:URL.createObjectURL(file),x:50,y:35,z:1}:null;ORDER.players.push(player);ORDER.plan=demoPlan(ORDER.players.length);if(ORDER.paidAt||ORDER.amountPaid)ORDER.extraDue=(ORDER.extraDue||0)+2100;renderDetail();$('addMsg').textContent='Demo: added here only.';$('addMsg').className='msg ok';return;}
+  if(file){m.textContent='Uploading the photo…';const s=await shrinkFile(file);const r=await fetch('/api/upload-photo?draft='+encodeURIComponent(ORDER.draft),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:s.blob});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Upload failed');player.photo={key:j.key,x:50,y:35,z:1,w:s.w,h:s.h};}
+  const r=await act({action:'add-player',player},'addMsg',`${f} ${l} added.`);if(r){['aF','aL','aN','aPos','aPhoto'].forEach(id=>$(id).value='');$('aNoPhoto').checked=false;renderDetail();$('addMsg').textContent=`${f} ${l} added.${ORDER.extraDue?` Extra due: ${money(ORDER.extraDue)}.`:''}`;$('addMsg').className='msg ok';}
+ }catch(e){m.textContent=e.message;m.className='msg err';}});
+$('pRows').addEventListener('click',async e=>{const rm=e.target.closest('[data-rm]');if(rm){const i=+rm.dataset.rm,p=ORDER.players[i];
+  if(!confirm(`Remove ${p.f} ${p.l} from the team? Their cards come out of every pack.${ORDER.paidAt?' The order is paid: refund $21 in Stripe yourself if you agreed to.':''}`))return;
+  if(DEMO){ORDER.players.splice(i,1);ORDER.plan=demoPlan(ORDER.players.length);renderDetail();return;}
+  const r=await act({action:'remove-player',index:i},'moreMsg',`${p.f} ${p.l} removed.`);if(r)renderDetail();return;}
+ const b=e.target.closest('[data-save]');if(!b)return;const i=+b.dataset.save,tr=b.closest('tr'),vals={};tr.querySelectorAll('input').forEach(inp=>vals[inp.dataset.k]=inp.value);
  if(DEMO){Object.assign(ORDER.players[i],vals);renderPreview(false);return;}
  const r=await act({action:'edit-player',index:i,...vals},'moreMsg','Player saved.');if(r)renderDetail();});
 const syncFmt=()=>{const pdf=$('layout').value==='pdf';$('fmt').disabled=pdf;$('fmt').value=$('layout').value==='list'&&ORDER&&ORDER.players.length<=16?'png':'jpg';};
 $('layout').addEventListener('change',syncFmt);
-$('slipBtn').addEventListener('click',()=>{const n=ORDER.players.length;const w=window.open('','_blank');if(!w)return;w.document.write(RRPrint.packingSlip(ORDER,n,Math.ceil(n/20)));w.document.close();w.focus();setTimeout(()=>w.print(),300);});
+$('slipBtn').addEventListener('click',()=>{const n=ORDER.players.length;const w=window.open('','_blank');if(!w)return;w.document.write(isSolo(ORDER)?RRSolo.packingSlip(ORDER):RRPrint.packingSlip(ORDER,n,Math.ceil(n/20)));w.document.close();w.focus();setTimeout(()=>w.print(),300);});
 $('zipBtn').addEventListener('click',async()=>{const btn=$('zipBtn'),m=$('zipMsg'),bar=$('zipBar'),fill=$('zipFill');btn.disabled=true;bar.hidden=false;m.className='msg';
  try{const t0=Date.now();const pkg=await RRPrint.buildPackage(ORDER,{getImage,format:$('fmt').value,layout:$('layout').value,qrUrl:location.origin.startsWith('http')&&!/localhost|127\.0\.0\.1/.test(location.hostname)?location.origin+'/rip':'https://rookierip.com/rip',onProgress:(d,t,w)=>{fill.style.width=Math.round(d/t*90)+'%';m.textContent=`Drawing ${d} of ${t}: ${w}`;}});
-  m.textContent='Packing the ZIP…';const zip=new JSZip();const root=`${ORDER.id}-${ORDER.team.team.replace(/[^a-z0-9]+/gi,'-')}`;pkg.files.forEach(f=>zip.file(root+'/'+f.path,f.blob));
+  m.textContent='Packing the ZIP…';const zip=new JSZip();const root=`${ORDER.id}-${(isSolo(ORDER)?'MyRookiePack-'+ORDER.players[0].l:ORDER.team.team).replace(/[^a-z0-9]+/gi,'-')}`;pkg.files.forEach(f=>zip.file(root+'/'+f.path,f.blob));
   const blob=await zip.generateAsync({type:'blob',compression:'STORE'},md=>{fill.style.width=(90+md.percent/10)+'%';});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=root+'-print-files.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   fill.style.width='100%';m.className='msg ok';m.textContent=`Done in ${Math.round((Date.now()-t0)/1000)} s: ${pkg.cards.length} card designs, ${pkg.packs.length} packs, ${(blob.size/1048576).toFixed(0)} MB. Upload the ZIP to the printer, then set the status to "Sent to printer".`;
@@ -223,11 +281,12 @@ $('zipBtn').addEventListener('click',async()=>{const btn=$('zipBtn'),m=$('zipMsg
 
 /* ---------- sign in ---------- */
 $('inBtn').addEventListener('click',async()=>{KEY=$('keyIn').value.trim();DEMO=false;$('loginMsg').textContent='Checking…';$('loginMsg').className='msg';
- try{LIST=await api('/api/admin');sessionStorage.setItem('rrAdmin',KEY);show('list');$('listMsg').textContent=LIST.length?'':'No orders yet.';renderList();}catch(e){$('loginMsg').textContent=e.message==='Error 404'?'The server functions are not running here. Deploy the launch folder to Netlify, or try the demo order.':e.message;$('loginMsg').className='msg err';}});
+ try{LIST=await api('/api/admin');sessionStorage.setItem('rrAdmin',KEY);show('list');$('listMsg').textContent=LIST.length?'':'No orders yet.';renderList();loadReviews();}catch(e){$('loginMsg').textContent=e.message==='Error 404'?'The server functions are not running here. Deploy the launch folder to Netlify, or try the demo order.':e.message;$('loginMsg').className='msg err';}});
 $('keyIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('inBtn').click();});
 $('demoBtn').addEventListener('click',()=>{DEMO=true;ORDER=demoOrder();show('detail');renderDetail();});
+$('demoSoloBtn').addEventListener('click',()=>{DEMO=true;ORDER=demoSolo();show('detail');renderDetail();});
 $('outBtn').addEventListener('click',()=>{sessionStorage.removeItem('rrAdmin');KEY='';DEMO=false;show('login');});
-if(KEY){show('list');loadList().then(()=>{const h=location.hash.slice(1);if(/^RR-/.test(h))openOrder(h);});}else show('login');
+if(KEY){show('list');loadReviews();loadList().then(()=>{const h=location.hash.slice(1);if(/^RR-/.test(h))openOrder(h);});}else show('login');
 })();
 </script>
 </body>

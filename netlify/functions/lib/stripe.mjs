@@ -1,5 +1,5 @@
 // Minimal Stripe client using the REST API (no extra package needed).
-import { env, siteUrl, PER_PLAYER_CENTS } from './config.mjs';
+import { env, siteUrl, PER_PLAYER_CENTS, SOLO_CENTS } from './config.mjs';
 
 export const paymentsOn = () => !!env('STRIPE_SECRET_KEY');
 
@@ -28,44 +28,48 @@ async function stripe(path, params) {
   return data;
 }
 
-export async function createCheckout(order) {
+// Short name for emails, Stripe and the studio.
+export function orderName(order) {
+  if (order.kind === 'solo') { const p = order.players[0] || {}; return `My Rookie Pack · ${p.f} ${p.l}`.trim(); }
+  return `${order.team.town} ${order.team.team} ${order.team.age}`.trim();
+}
+
+// extra = { cents, players } charges only an added amount on an order that is already paid
+// (players added after payment). Shipping address is already known, so none is asked.
+export async function createCheckout(order, extra) {
   const base = siteUrl();
   const n = order.players.length;
-  const name = `${order.team.town} ${order.team.team} ${order.team.age}`.trim();
+  const name = orderName(order);
+  const tax = env('STRIPE_TAX') === 'on' ? { tax_behavior: 'exclusive' } : {};
+  let item;
+  if (extra) item = { quantity: 1, price_data: { currency: 'usd', unit_amount: extra.cents, product_data: { name: `Added to your order · ${name}`, description: extra.label || 'Extra player packs added to your order' }, ...tax } };
+  else if (order.kind === 'solo') item = { quantity: 1, price_data: { currency: 'usd', unit_amount: SOLO_CENTS, product_data: { name, description: 'One sealed foil pack of 10 cards, 10 different designs, with a Gold Foil 1/1. Free US shipping.' }, ...tax } };
+  else item = { quantity: n, price_data: { currency: 'usd', unit_amount: PER_PLAYER_CENTS, product_data: { name: `Rookie Rip team packs · ${name}`, description: `One sealed foil pack per player (${n} packs), team box and free US shipping. Gold 1/1 in every pack.` }, ...tax } };
   const params = {
     mode: 'payment',
     client_reference_id: order.id,
     customer_email: order.contact.email,
-    allow_promotion_codes: 'true',
+    allow_promotion_codes: extra ? 'false' : 'true',
     billing_address_collection: 'auto',
-    shipping_address_collection: { allowed_countries: ['US'] },
-    phone_number_collection: { enabled: 'true' },
-    line_items: [{
-      quantity: n,
-      price_data: {
-        currency: 'usd',
-        unit_amount: PER_PLAYER_CENTS,
-        product_data: {
-          name: `Rookie Rip team packs · ${name}`,
-          description: `One sealed foil pack per player (${n} packs), team box and free US shipping. Gold 1/1 in every pack.`
-        },
-        ...(env('STRIPE_TAX') === 'on' ? { tax_behavior: 'exclusive' } : {})
-      }
-    }],
-    shipping_options: [{
+    line_items: [item],
+    metadata: { order_id: order.id, team: name, players: n, purpose: extra ? 'extra' : 'order' },
+    payment_intent_data: { metadata: { order_id: order.id, purpose: extra ? 'extra' : 'order' }, description: `Rookie Rip ${order.id} · ${name}${extra ? ' · added' : ''}` },
+    success_url: `${base}/thanks.html?order=${order.id}&paid=1${extra ? '&extra=1' : ''}`,
+    cancel_url: `${base}/${order.kind === 'solo' ? '#mypack' : '#order'}`,
+    expires_at: Math.floor(Date.now() / 1000) + 23 * 3600
+  };
+  if (!extra) {
+    params.shipping_address_collection = { allowed_countries: ['US'] };
+    params.phone_number_collection = { enabled: 'true' };
+    params.shipping_options = [{
       shipping_rate_data: {
         display_name: 'Free US shipping',
         type: 'fixed_amount',
         fixed_amount: { amount: 0, currency: 'usd' },
         delivery_estimate: { minimum: { unit: 'business_day', value: 10 }, maximum: { unit: 'business_day', value: 18 } }
       }
-    }],
-    metadata: { order_id: order.id, team: name, players: n },
-    payment_intent_data: { metadata: { order_id: order.id }, description: `Rookie Rip ${order.id} · ${name}` },
-    success_url: `${base}/thanks.html?order=${order.id}&paid=1`,
-    cancel_url: `${base}/#order`,
-    expires_at: Math.floor(Date.now() / 1000) + 23 * 3600
-  };
+    }];
+  }
   if (env('STRIPE_TAX') === 'on') params.automatic_tax = { enabled: 'true' };
   const s = await stripe('checkout/sessions', params);
   return { id: s.id, url: s.url };

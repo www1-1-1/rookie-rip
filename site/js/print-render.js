@@ -126,6 +126,13 @@
     g.fillStyle = v.ring(c); rr(g, px - .9 * u, py - .9 * u, pw + 1.8 * u, ph + 1.8 * u, 2.1 * u); g.fill();
     g.save(); rr(g, px, py, pw, ph, 1.2 * u); g.clip(); g.fillStyle = '#1c2230'; g.fillRect(px, py, pw, ph);
     if (img) cover(g, img, px, py, pw, ph, p.photo.x, p.photo.y, p.photo.z);
+    else if (kind !== 'coach') { // family chose no photo: silhouette with the jersey number
+      g.fillStyle = lin(g, px, py, pw, ph, 160, [[0, mix(c.c2, c.c1, .78)], [1, c.c2]]); g.fillRect(px, py, pw, ph);
+      if (p.n) { font(g, 900, 62 * u, F.display); spacing(g, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,.10)'; g.fillText(p.n, px + pw / 2, py + ph * .4); }
+      g.fillStyle = 'rgba(255,255,255,.22)'; const sx = px + pw / 2, sy = py + ph * .36;
+      g.beginPath(); g.arc(sx, sy, 15 * u, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.moveTo(sx - 34 * u, py + ph); g.bezierCurveTo(sx - 34 * u, sy + 22 * u, sx - 18 * u, sy + 18 * u, sx, sy + 18 * u); g.bezierCurveTo(sx + 18 * u, sy + 18 * u, sx + 34 * u, sy + 22 * u, sx + 34 * u, py + ph); g.closePath(); g.fill();
+    }
     else { // coach without a photo
       g.fillStyle = lin(g, px, py, pw, ph, 160, [[0, c.c2], [1, mix(c.c2, c.c1, .7)]]); g.fillRect(px, py, pw, ph);
       g.drawImage(await svgImg(ICON[c.S.sport]), px + pw / 2 - 18 * u, py + ph / 2 - 24 * u, 36 * u, 36 * u);
@@ -431,6 +438,7 @@
   }
 
   async function buildPackage(o, opts) {
+    if (o.kind === 'solo') { if (!window.RRSolo) throw new Error('js/solo-cards.js is not loaded'); return window.RRSolo.buildPackage(o, opts); }
     const { getImage, onProgress = () => {}, qrUrl = 'https://rookierip.com/rip', social = { handle: '@rookierip', site: 'rookierip.com', tag: '#RookieRip' } } = opts;
     // layout: 'list'    = each card design once + pack-list.csv (printer collates)
     //         'folders' = one folder per pack with that pack's cards numbered in order (fixed-set packs, e.g. QPMN)
@@ -443,13 +451,13 @@
     const total = cards.length * 2 + 6 + (layout === 'list' ? 0 : packs.length);
     let done = 0; const step = (what) => onProgress(++done, total, what);
     const add = async (path, cv) => { files.push({ path, blob: await toBlob(cv, type, q) }); step(path); };
-    const imgs = await Promise.all(o.players.map(p => getImage(p.photo)));
+    const imgs = await Promise.all(o.players.map(p => p.photo ? getImage(p.photo) : null));
     const coachImg = o.coach.photo ? await getImage(o.coach.photo) : null;
     const teamImg = o.teamPhoto ? await getImage(o.teamPhoto) : null;
     for (const cd of cards) {
       let f, b;
       if (cd.type === 'coach') { f = await playerFront(o, { f: o.coach.f, l: o.coach.l, photo: o.coach.photo || { x: 50, y: 40, z: 1 } }, 'coach', coachImg); b = playerBack(o, { f: o.coach.f, l: o.coach.l }, 'coach', o.players.length + 1); }
-      else if (cd.type === 'team') { f = await teamFront(o, teamImg, o.players.map((p, i) => [imgs[i], p.photo])); b = teamBack(o); }
+      else if (cd.type === 'team') { f = await teamFront(o, teamImg, o.players.map((p, i) => [imgs[i], p.photo]).filter(x => x[0])); b = teamBack(o); }
       else if (cd.type === 'thanks') { f = thanksFront(o, qrUrl, social); b = brandBack(o); }
       else { const p = o.players[cd.player]; f = await playerFront(o, p, cd.type, imgs[cd.player]); b = playerBack(o, p, cd.type, cd.player + 1); }
       const fb = await toBlob(f, type, q); step(cd.id + ' front');
@@ -567,5 +575,7 @@ ${o.contact && o.contact.partyDate ? `<tr><td>Needed by</td><td><b>${e(o.contact
 <p>Gift order. Please do not include prices or invoices in the box.</p></body></html>`;
   }
 
-  window.RRPrint = { buildPackage, playerFront, playerBack, teamFront, teamBack, thanksFront, brandBack, wrapperFront, boxPanels, fontsReady, cardList, packSlots, packingSlip };
+  window.RRPrint = { buildPackage, playerFront, playerBack, teamFront, teamBack, thanksFront, brandBack, wrapperFront, boxPanels, fontsReady, cardList, packSlots, packingSlip,
+    // shared drawing helpers for js/solo-cards.js
+    _h: { F, LABEL, ICON, MOTIF, rgb, mix, lin, radial, rr, font, spacing, fit, svgImg, motifSvg, cover, silver, goldText, scriptText, pill, shortOf, yearOf, ctxOf, canvas, frameBg, foilTexture, band, foot, wrapText, slug, pad2, csv, toBlob } };
 })();

@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='26' rx='3' fill='%23e2b444' transform='rotate(8 16 16)'/%3E%3C/svg%3E"><title>Rookie Rip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Yellowtail&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Yellowtail&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: daylight site for team parents, with "under the lights" night bands wherever the cards appear. */
 :root{
@@ -421,6 +421,58 @@ optgroup{font-weight:700}
   .preview-dark .box-scene{display:none}
   .preview-dark .pack{width:110px}.preview-dark .card{width:130px}
 }
+/* ---------- My Rookie Pack ---------- */
+.solo-promo{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.solo-fan{position:relative;height:420px}
+.solo-fan canvas{position:absolute;width:190px;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s}
+.solo-fan canvas.l{width:262px}
+.solo-fan canvas:hover{transform:translateY(-8px) rotate(var(--r)) !important}
+.solo-list{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:15px}
+.solo-list li::before{content:"✦ ";color:var(--amber)}
+.solo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
+.solo-right{display:flex;flex-direction:column;gap:18px;position:sticky;top:84px;min-width:0}
+.solo-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:center;background:var(--band);border-radius:16px;padding:16px}
+.solo-cards button{all:unset;cursor:pointer;display:block;border-radius:8px;outline-offset:3px;position:relative}
+.solo-cards button[aria-pressed=true]{outline:3px solid var(--amber)}
+.solo-cards button:focus-visible{outline:3px solid #fff}
+.solo-cards canvas{width:100%;display:block;border-radius:6px}
+.solo-cards button i{position:absolute;left:4px;top:4px;font:700 11px var(--label);background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:1px 6px;font-style:normal}
+.solo-ed{background:var(--band);color:var(--band-ink);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.solo-ed .big{touch-action:none;cursor:grab;border-radius:10px;width:100%;display:block}
+.solo-ed .big.l{grid-column:1/-1}
+.solo-ed h4{font:900 22px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.solo-ed p{font-size:14px;color:var(--band-muted);margin:4px 0 12px}
+.solo-ed label{display:flex;flex-direction:column;gap:6px;font:700 12px var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);margin-top:12px}
+.solo-ed .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ph-pick{display:flex;gap:8px;flex-wrap:wrap}
+.ph-pick button{all:unset;cursor:pointer;width:52px;height:66px;border-radius:6px;background:#222 center/cover;box-shadow:0 0 0 2px transparent}
+.ph-pick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--amber)}
+.sphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:6px}
+.sphotos .ph{position:relative;aspect-ratio:3/4;border-radius:10px;background:#222 center/cover}
+.sphotos .ph button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.sphotos .ph small{position:absolute;left:4px;bottom:4px;font:700 10px var(--label);background:rgba(0,0,0,.65);color:#fff;border-radius:5px;padding:1px 5px}
+.sphotos .add{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;cursor:pointer;background:var(--paper);font:700 13px var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px}
+.sphotos .add:hover,.sphotos .add.over{border-color:var(--accent-ink)}
+.solo-h{font-size:20px;margin:26px 0 10px}
+.restore{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.restore button{font:inherit;font-weight:700;background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;padding:0}
+.nophoto-opt{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;cursor:pointer}
+.nophoto-opt input{width:18px;height:18px;accent-color:var(--gold,#e2b444)}
+.nophoto.sil{background:radial-gradient(circle at 50% 36%,rgba(255,255,255,.22) 0 13%,transparent 13.5%),radial-gradient(ellipse 34% 30% at 50% 100%,rgba(255,255,255,.22) 0 99%,transparent 100%),linear-gradient(160deg,color-mix(in srgb,var(--c2) 78%,var(--c1)),var(--c2));font:900 40cqw var(--display);color:rgba(255,255,255,.1);letter-spacing:0}
+.plan.solo-plan{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.price-grid .split{grid-column:1/-1}
+@media (min-width:981px){.price-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){
+  .solo-promo,.solo-grid{grid-template-columns:1fr}
+  .solo-right{position:static}
+  .solo-fan{height:360px}
+}
+@media (max-width:560px){
+  .solo-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .solo-ed{grid-template-columns:1fr}
+  .solo-fan{height:300px}.solo-fan canvas{width:130px}.solo-fan canvas.l{width:180px}
+  .solo-list{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .idle .fx,.pack.idle .pack-sheen{animation:none}
@@ -439,6 +491,8 @@ optgroup{font-weight:700}
       <a href="#how">How it works</a>
       <a href="#inside">What's inside</a>
       <a href="#pricing">Pricing</a>
+      <a href="#solo">My Rookie Pack</a>
+      <a href="reviews.html">Reviews</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="#order">Build your team's preview</a>
     </nav>
@@ -496,8 +550,8 @@ optgroup{font-weight:700}
       <h2>Every pack is equal</h2>
       <p class="lede">Every pack has the same cards and the same rare cards. What changes is whose Rainbow, Green and Gold you pull. Shown for a 12-player team.</p>
       <div class="ptypes">
-        <div class="ptype"><div class="pt-head"><b>Teams of 6 to 12</b><span>Baseball, softball, basketball, soccer</span></div>
-          <ul class="contents"><li>Base cards, every player on the team <b>6–12</b></li><li>Coach card and team card <b>2</b></li><li>Rainbow Foil of a teammate <b>1</b></li><li>Green Foil of a teammate <b>1</b></li><li>Gold 1/1 of a teammate <b>1</b></li><li>Thank-you card <b>1</b></li><li>Cards <b>12–18</b></li></ul></div>
+        <div class="ptype"><div class="pt-head"><b>Teams of 8 to 12</b><span>Baseball, softball, basketball, soccer</span></div>
+          <ul class="contents"><li>Base cards, every player on the team <b>8–12</b></li><li>Coach card and team card <b>2</b></li><li>Rainbow Foil of a teammate <b>1</b></li><li>Green Foil of a teammate <b>1</b></li><li>Gold 1/1 of a teammate <b>1</b></li><li>Thank-you card <b>1</b></li><li>Cards <b>14–18</b></li></ul></div>
         <div class="ptype"><div class="pt-head"><b>Big teams, 13 to 35</b><span>Football, hockey, big soccer</span></div>
           <ul class="contents"><li>Base cards of 12 teammates <b>12</b></li><li>Coach card and team card <b>2</b></li><li>Rainbow Foil of a teammate <b>1</b></li><li>Green Foil of a teammate <b>1</b></li><li>Gold 1/1 of a teammate <b>1</b></li><li>Thank-you card <b>1</b></li><li>Cards <b>18</b></li></ul></div>
       </div>
@@ -530,7 +584,7 @@ optgroup{font-weight:700}
           <span class="pill">Launch price</span>
         </div>
         <ul>
-          <li>Teams of 6 to 35 players, every sport</li>
+          <li>Teams of 8 to 35 players, every sport</li>
           <li>One sealed foil pack per player</li>
           <li>Printed team box in your colors</li>
           <li>Coach card and horizontal team card</li>
@@ -540,17 +594,48 @@ optgroup{font-weight:700}
         <a class="btn" href="#order" style="align-self:flex-start">Build your team's preview</a>
         <p class="fine">Launch price for our first teams, then $25 per player. You approve every card before anything prints.</p>
       </div>
+      <div class="plan solo-plan">
+        <div class="plan-top">
+          <div><div class="plan-name">My Rookie Pack</div><div class="plan-price"><span class="soloPrice">$29</span><small>one pack</small></div></div>
+          <span class="pill">Just your player</span>
+        </div>
+        <ul>
+          <li>One sealed foil pack, all about your player</li>
+          <li>10 cards, 10 different designs</li>
+          <li>Rainbow Foil, Green Foil and a Gold Foil 1/1</li>
+          <li>Use up to 6 photos, a different one on every card</li>
+          <li>Free shipping anywhere in the US</li>
+        </ul>
+        <a class="btn ghost" href="#mypack" style="align-self:flex-start">Build my rookie pack</a>
+        <p class="fine">Whole team chipping in? The team set is cheaper per player and every kid gets a pack.</p>
+      </div>
       <div class="split">
         <h3>What your team pays</h3>
         <div class="calc">
           <label for="calcN">Players on your team <b id="calcNOut">12</b></label>
-          <input type="range" id="calcN" min="6" max="35" value="12">
+          <input type="range" id="calcN" min="8" max="35" value="12">
           <div class="calc-out"><div><small>Team total</small><b id="calcTotal">$252</b><s id="calcReg">$300</s></div><div><small>Per family</small><b id="calcEach">$21</b></div><div><small>Sealed packs</small><b id="calcPacks">12</b></div><div><small>Team boxes</small><b id="calcBoxes">1</b></div></div>
           <p id="calcNote" style="font-size:14px;color:var(--band-muted)"></p>
         </div>
         <div class="venmo"><b>Copy-paste for your group chat</b><span id="calcMsg">Doing real trading card packs for the kids this year, every player gets a sealed pack of our team's cards. $21 per family, Venmo me by Friday!</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="solo">
+  <div class="wrap solo-promo">
+    <div>
+      <p class="eyebrow">Just for your player</p>
+      <h2>My Rookie Pack</h2>
+      <p class="lede">Not ordering for the whole team? Make a sealed pack that's all about your player: 10 cards, and every one looks different. Different layouts, frames, graphics and photos, with a Gold Foil 1/1 at the back.</p>
+      <ul class="solo-list" id="soloList"></ul>
+      <div class="hero-cta" style="margin-top:26px">
+        <a class="btn" href="#mypack">Build my rookie pack</a>
+        <span class="price-note"><b class="soloPrice">$29</b> one sealed pack · free US shipping</span>
+      </div>
+    </div>
+    <div class="solo-fan" id="soloFan" aria-label="Sample My Rookie Pack cards"></div>
   </div>
 </section>
 
@@ -566,8 +651,10 @@ optgroup{font-weight:700}
       <details class="q"><summary>Which sports do you do?</summary><p>Baseball, softball, soccer, basketball, hockey and football. Each sport gets its own field markings, ball icon and full list of positions.</p></details>
       <details class="q"><summary>Does every kid get the same thing?</summary><p>Yes. Every pack has the same number of cards and the same rare cards: one Rainbow Foil, one Green Foil and one Gold 1/1. The only difference is which teammates are on them. We build all of a team's packs together so no Rainbow, Green or Gold ever doubles up.</p></details>
       <details class="q"><summary>What does Gold 1/1 mean?</summary><p>Each player has exactly one Gold card in your team's whole set, and there is one Gold in every pack. So every Gold is truly one of a kind. Your player might pull their own Gold, but it's more likely to be a teammate's, and their Gold is waiting in someone else's pack.</p></details>
-      <details class="q"><summary>What happens to the kids' photos?</summary><p>We use them only to print your team's cards. They're stored privately and deleted after your order ships. We never post them anywhere without your permission.</p></details>
-      <details class="q"><summary>How big can our team be?</summary><p>From 6 to 35 players, so small-sided soccer, basketball, hockey and full football rosters all work. Up to 12 players, every pack has every teammate, so every kid finds their own card. With more than 12, a pack can't hold the whole roster: each pack gets 12 different teammates, every player's card appears in the same number of packs, and your player's own card may be in a teammate's pack instead of theirs. Trading is how kids build out their roster. Each team box holds 20 packs, so teams of 21 to 35 get two boxes at the same per-player price.</p></details>
+      <details class="q"><summary>Can I order just for my own kid?</summary><p>Yes, that's the <a href="#solo" style="color:inherit">My Rookie Pack</a>: one sealed pack of 10 cards, all of your player, each in a different design, for $<span class="soloPriceN">29</span>. If the whole team chips in, the team set works out cheaper per player ($21 at launch) and every kid gets a pack with their teammates.</p></details>
+      <details class="q"><summary>A family doesn't want their kid's photo on the cards. What then?</summary><p>No problem. In the builder, tick "No photo" for that player. Their card prints with a silhouette and their jersey number instead, and their name stays on it. Leave the name off too if the family prefers: use a nickname or initials.</p></details>
+      <details class="q"><summary>Is my work saved if I close the page?</summary><p>Yes. The builder saves your team and photos on this device as you go, so you can come back later and pick up where you left off. Nothing is sent to us until you check out.</p></details>
+      <details class="q"><summary>How big can our team be?</summary><p>From 8 to 35 players, so basketball, hockey, soccer and full football rosters all work. Smaller team? Add an assistant coach, the team manager or a sibling as a player card to reach 8, and they get a pack too. Up to 12 players, every pack has every teammate, so every kid finds their own card. With more than 12, a pack can't hold the whole roster: each pack gets 12 different teammates, every player's card appears in the same number of packs, and your player's own card may be in a teammate's pack instead of theirs. Trading is how kids build out their roster. Each team box holds 20 packs, so teams of 21 to 35 get two boxes at the same per-player price.</p></details>
     </div>
   </div>
 </section>
@@ -607,7 +694,7 @@ optgroup{font-weight:700}
         <p class="hint">This sets the colors and name on every card, pack and box.</p>
         <form class="fgrid" id="teamForm" autocomplete="off">
           <label class="fld">Sport<select id="fSport"></select></label>
-          <label class="fld">Season<select id="fSeason"><option>Spring 2027</option><option>Summer 2027</option><option>Fall 2027</option><option>Winter 2027</option></select></label>
+          <label class="fld">Season<select id="fSeason"></select></label>
           <label class="fld">Team name<input id="fTeam" maxlength="12" placeholder="Tigers"></label>
           <label class="fld">Age group<input id="fAge" maxlength="5" placeholder="10U"></label>
           <label class="fld full">Town or league<input id="fTown" maxlength="18" placeholder="Riverside"></label>
@@ -624,7 +711,7 @@ optgroup{font-weight:700}
     <div class="wrap o-grid">
       <div class="panel">
         <h3 id="plTitle">Players</h3>
-        <p class="hint">Tap <b>Add player</b> for each kid on the team and fill in their card on the right: photo, first and last name, jersey number and position. Tap a player in the list to change their card later. 6 to 35 players.</p>
+        <p class="hint">Tap <b>Add player</b> for each kid on the team and fill in their card on the right: photo, first and last name, jersey number and position. Tap a player in the list to change their card later. 8 to 35 players.</p>
         <div class="plist" id="plist"></div>
         <div class="plist-actions">
           <button class="btn small" type="button" id="addPlayer">+ Add player</button>
@@ -645,6 +732,7 @@ optgroup{font-weight:700}
           <p class="hint">Changes show on the card right away.</p>
           <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload a photo for this player"></div>
           <input type="file" id="edFile" accept="image/*" hidden>
+          <label class="nophoto-opt" id="noPhotoWrap"><input type="checkbox" id="pNoPhoto"> No photo for this player (their card shows a silhouette with their number)</label>
           <div class="fgrid" style="margin-top:16px">
             <label class="fld">First name<input id="pF" maxlength="12" autocomplete="off" placeholder="Jake"></label>
             <label class="fld">Last name<input id="pL" maxlength="14" autocomplete="off" placeholder="Morrison"></label>
@@ -714,19 +802,79 @@ optgroup{font-weight:700}
   </section>
 </main>
 
+<main id="viewSolo" hidden>
+  <div class="band order-head">
+    <div class="wrap">
+      <p class="eyebrow">My Rookie Pack · <span class="soloPrice">$29</span></p>
+      <h2>One player, ten different cards</h2>
+      <p class="lede" style="margin-top:10px">Fill in your player, add a few photos, then tap any card to pick its photo and move or zoom it. Everything you see is exactly what prints.</p>
+    </div>
+  </div>
+  <section class="ostep">
+    <div class="wrap solo-grid">
+      <div class="panel">
+        <div class="restore notice" id="soloRestore" hidden><span>We restored the pack you were building on this device.</span><button type="button" id="soloReset">Start over</button></div>
+        <h3>1. Your player</h3>
+        <p class="hint">Their name and colors go on all 10 cards.</p>
+        <form class="fgrid" id="soloForm" autocomplete="off">
+          <label class="fld">First name<input id="oF" maxlength="12" placeholder="Jake" required></label>
+          <label class="fld">Last name<input id="oL" maxlength="14" placeholder="Morrison" required></label>
+          <label class="fld">Jersey number<input id="oN" maxlength="2" inputmode="numeric" placeholder="7"></label>
+          <label class="fld">Sport<select id="oSport"></select></label>
+          <label class="fld">Position<select id="oPos"></select></label>
+          <label class="fld">Season<select id="oSeason"></select></label>
+          <label class="fld">Team name<input id="oTeam" maxlength="12" placeholder="Tigers"></label>
+          <label class="fld">Age group<input id="oAge" maxlength="5" placeholder="10U"></label>
+          <label class="fld full">Town or league<input id="oTown" maxlength="18" placeholder="Riverside"></label>
+          <label class="fld">Main color<input type="color" id="oC1"></label>
+          <label class="fld">Dark color<input type="color" id="oC2"></label>
+        </form>
+        <h3 class="solo-h">2. Photos</h3>
+        <p class="hint" style="margin-bottom:8px">Add 1 to 6 photos. With more photos, every card can show a different moment. Action shots, portraits, the team jersey: mix them up.</p>
+        <div class="sphotos" id="oPhotos"></div>
+        <input type="file" id="oFile" accept="image/*" multiple hidden>
+        <h3 class="solo-h">3. Checkout</h3>
+        <form class="fgrid" id="soloShip" autocomplete="on">
+          <p hidden><label>Leave this empty<input id="oBot"></label></p>
+          <label class="fld">Your name<input id="oName" autocomplete="name" maxlength="60" required></label>
+          <label class="fld">Email<input id="oEmail" type="email" autocomplete="email" maxlength="120" required></label>
+          <label class="fld">Phone (optional)<input id="oPhone" type="tel" autocomplete="tel" maxlength="24" placeholder="For delivery questions only"></label>
+          <label class="fld">Needed by (optional)<input id="oDate" type="date"><small id="oDateNote" class="date-note" hidden></small></label>
+          <label class="fld full">Anything we should know? (optional)<textarea id="oNotes" rows="2" maxlength="500" placeholder="Nickname, spelling, a birthday…"></textarea></label>
+          <label class="consent full"><input type="checkbox" id="oConsent" required> <span>I'm this player's parent or guardian and I agree to have their name and photos printed on the cards. I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a>.</span></label>
+          <label class="consent full"><input type="checkbox" id="oProof" required> <span>I checked all 10 cards: name, number and photos. The cards print exactly as shown.</span></label>
+          <p class="full" style="font-size:13px;color:var(--muted)">We use these details and photos only to make and ship your pack, and delete the photos after delivery. See our <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">privacy policy</a>.</p>
+        </form>
+        <div class="sum" id="oSum" style="margin-top:16px"></div>
+        <p class="err" id="oErr"></p>
+        <div class="upbar" id="oBar" hidden><i id="oFill"></i></div>
+        <div class="o-nav"><a class="btn ghost small" href="#solo">Back</a><button class="btn" type="button" id="oPay">Pay $29 securely</button></div>
+        <div class="notice" id="oNotice" hidden></div>
+      </div>
+      <div class="solo-right">
+        <div class="solo-cards" id="oCards" aria-label="Your 10 cards. Tap one to edit it."></div>
+        <div class="solo-ed" id="oEd"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
 <footer>
   <div class="wrap">
-    <span>© 2027 Rookie Rip. Not affiliated with Topps, Panini, MLB or Little League. <a href="terms.html" style="color:inherit">Terms</a> · <a href="refunds.html" style="color:inherit">Refunds</a> · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:hello@rookierip.com" style="color:inherit">hello@rookierip.com</a></span>
+    <span>© 2027 Rookie Rip. Not affiliated with Topps, Panini, MLB or Little League. <a href="terms.html" style="color:inherit">Terms</a> · <a href="refunds.html" style="color:inherit">Refunds</a> · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="reviews.html" style="color:inherit">Reviews</a> · <a href="mailto:hello@rookierip.com" style="color:inherit">hello@rookierip.com</a></span>
     <span>Sample team and names are made up. Sample photos from Pexels.</span>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/print-render.js"></script>
+<script src="js/solo-cards.js"></script>
 <script>
 (function(){
 const QR_URL='https://rookierip.com/rip';
-/* Team sizes cover every sport we offer: 6 (small-sided soccer) to 35 (youth tackle football). A pack holds at most 18 cards. */
-const PER_PLAYER=21, REGULAR=25, MIN_P=6, MAX_P=35, FULL_ROSTER_MAX=12, PACK_MAX=18, BOX_CAP=20;
+/* Team sizes: 8 (minimum order, keeps print and shipping worth it) to 35 (youth tackle football). A pack holds at most 18 cards.
+   Smaller teams add an assistant coach, team manager or sibling as a player to reach 8. */
+const PER_PLAYER=21, REGULAR=25, MIN_P=8, MAX_P=35, FULL_ROSTER_MAX=12, PACK_MAX=18, BOX_CAP=20;
 const blackRun=n=>Math.max(1,Math.floor(n/2)-1);
 const packCards=n=>Math.min(n,FULL_ROSTER_MAX)+6;
 const boxes=n=>Math.ceil(n/BOX_CAP);
@@ -762,6 +910,16 @@ const SPORTS={
  hockey:{label:'Hockey',team:'Blades',town:'North Shore',age:'U12',season:'Winter 2027',c1:'#e5383b',c2:'#0e1a3a',photos:['hockey']},
  football:{label:'Football',team:'Eagles',town:'Pine Ridge',age:'12U',season:'Fall 2027',c1:'#8b5cf6',c2:'#140d24',photos:['football']}
 };
+/* Seasons roll forward by themselves: last season, this season and the next three.
+   Winter 2026 = Dec 2026 to Feb 2027. The server accepts the same names. */
+const SEASON_N=['Spring','Summer','Fall','Winter'];
+function seasonList(d){d=d||new Date();const m=d.getMonth();let y=d.getFullYear(),i;
+ if(m>=2&&m<=4)i=0;else if(m>=5&&m<=7)i=1;else if(m>=8&&m<=10)i=2;else{i=3;if(m<2)y--;}
+ const n=y*4+i;return [-1,0,1,2,3].map(k=>SEASON_N[(n+k)%4]+' '+Math.floor((n+k)/4));}
+const SEASONS=seasonList();
+const seasonFor=name=>SEASONS.slice(1).find(s=>s.startsWith(name))||SEASONS[1];
+Object.values(SPORTS).forEach(b=>{b.season=seasonFor(b.season.split(' ')[0]);});
+function fillSeasons(sel,val){sel.innerHTML='';const list=SEASONS.includes(val)||!val?SEASONS:[val,...SEASONS];list.forEach(s=>{const o=document.createElement('option');o.textContent=s;sel.appendChild(o);});if(val)sel.value=val;}
 const POS={
  baseball:[['Infield',[['P','Pitcher'],['C','Catcher'],['1B','First base'],['2B','Second base'],['3B','Third base'],['SS','Shortstop']]],['Outfield',[['LF','Left field'],['CF','Center field'],['RF','Right field']]],['Other',[['DH','Designated hitter'],['IF','Infield'],['OF','Outfield'],['UT','Utility']]]],
  softball:[['Infield',[['P','Pitcher'],['C','Catcher'],['1B','First base'],['2B','Second base'],['3B','Third base'],['SS','Shortstop']]],['Outfield',[['LF','Left field'],['CF','Center field'],['RF','Right field'],['SF','Short fielder']]],['Other',[['DP','Designated player'],['FLEX','Flex'],['IF','Infield'],['OF','Outfield'],['UT','Utility']]]],
@@ -789,12 +947,13 @@ function ctxFrom(o){
  const b=SPORTS[o.sport];
  const S={sport:o.sport,label:b.label,team:esc(o.team||b.team),town:esc(o.town||b.town),age:esc(o.age||b.age),season:o.season||b.season,c1:o.c1||b.c1,c2:o.c2||b.c2};
  S.c3=`color-mix(in srgb, ${S.c1} 10%, #ffffff)`;S.short=shortOf(S.season);S.league=S.town+' Youth '+b.label;
- const P=o.players.map(p=>({f:esc(p.f),l:esc(p.l),n:esc(p.n),pos:esc(p.pos),photo:p.photo}));
+ const P=o.players.map(p=>({f:esc(p.f),l:esc(p.l),n:esc(p.n),pos:esc(p.pos),photo:p.photo,nophoto:!!p.nophoto&&!p.photo}));
  const COACH={f:esc(o.coachF||'Coach'),l:esc(o.coachL||''),pos:'COACH',coach:true,photo:o.coachPhoto};
  return {S,P,COACH,teamPhoto:o.teamPhoto};
 }
 const themeVars=()=>`--c1:${C.S.c1};--c2:${C.S.c2};--c3:${C.S.c3}`;
-function photoImg(ph){
+function photoImg(ph,p){
+ if(!ph&&p&&p.nophoto) return `<div class="nophoto sil">${p.n||''}</div>`;
  if(!ph) return '<div class="nophoto">ADD<br>PHOTO</div>';
  return `<img src="${ph.src}" alt="" decoding="async" style="--op:${ph.x}% ${ph.y}%;--z:${ph.z};--oo:${ph.x}% ${ph.y}%">`;
 }
@@ -808,12 +967,12 @@ function front(p,r,serial){
   let inner;
   if(C.teamPhoto) inner=`<img src="${C.teamPhoto.src}" alt="" style="--op:${C.teamPhoto.x}% ${C.teamPhoto.y}%">`;
   else {const ps=C.P.filter(q=>q.photo).slice(0,8);inner=ps.length?`<div class="mosaic" style="grid-template-columns:repeat(${Math.min(4,ps.length)},1fr)">${ps.map(q=>`<img src="${q.photo.src}" alt="" style="object-position:${q.photo.x}% ${q.photo.y}%">`).join('')}</div>`:'<div class="nophoto">TEAM PHOTO</div>';}
-  return `<div class="face front r-team"><div class="frame"><div class="tphoto">${inner}</div><div class="script">${S.team}</div><div class="tag">${ICON[S.sport]}${S.short}</div><div class="tband"><span class="tb-year">2027</span><span class="tb-name">${S.team.toUpperCase()}</span><span class="tb-meta">${S.town} · ${S.age}<br>${S.label} · ${S.season}</span></div></div><div class="shine"></div></div>`;
+  return `<div class="face front r-team"><div class="frame"><div class="tphoto">${inner}</div><div class="script">${S.team}</div><div class="tag">${ICON[S.sport]}${S.short}</div><div class="tband"><span class="tb-year">${S.season.split(' ')[1]||''}</span><span class="tb-name">${S.team.toUpperCase()}</span><span class="tb-meta">${S.town} · ${S.age}<br>${S.label} · ${S.season}</span></div></div><div class="shine"></div></div>`;
  }
  const ser=r==='gold'?'1/1':serial;
  const mark=r==='gold'&&ser?`<div class="serial"><b>${ser.split('/')[0]}</b><i>/${ser.split('/')[1]}</i></div>`:'';
  const chip=CHIP[r]?`<div class="chip">${CHIP[r]}</div>`:'';
- const photo=p.coach?photoImg(p.photo):photoImg(p.photo)+motif();
+ const photo=p.coach?photoImg(p.photo):photoImg(p.photo,p)+motif();
  return `<div class="face front r-${r}"><div class="frame"><div class="photo">${photo}</div><div class="script">${S.team}</div><div class="tag">${ICON[S.sport]}${S.short}</div>${mark}${chip}<div class="plate"><span class="pos">${p.pos}</span><span class="nm"><small>${p.coach?'Coach':p.f}</small><b>${p.l}</b></span><span class="no">${p.coach?'':(p.n!==''?'#'+p.n:'')}</span></div></div><div class="fx fx-${r}"></div><div class="shine"></div></div>`;
 }
 function back(p,r,serial){
@@ -821,7 +980,7 @@ function back(p,r,serial){
  const foot=`<div class="bk-foot"><span>Rookie Rip · ${S.team} ${S.age}</span><span>${S.season}</span></div>`;
  const roster=`<div class="bk-roster${C.P.length>16?' big':''}">${C.P.map(q=>`<span>${q.n} ${q.f} ${q.l}</span>`).join('')}</div>`;
  if(r==='thanks') return `<div class="face back brandback"><div class="bb-logo silver">ROOKIE<br>RIP</div></div>`;
- if(r==='team') return `<div class="face back"><div class="bk-band"><span class="bk-num">'27</span><div><div class="bk-name">${S.team} ${S.age}</div><div class="bk-meta">${S.league}</div></div><span class="bk-cardno">${total}/${total}</span></div><div class="bk-label">Roster</div>${roster}${foot}</div>`;
+ if(r==='team') return `<div class="face back"><div class="bk-band"><span class="bk-num">'${S.season.slice(-2)}</span><div><div class="bk-name">${S.team} ${S.age}</div><div class="bk-meta">${S.league}</div></div><span class="bk-cardno">${total}/${total}</span></div><div class="bk-label">Roster</div>${roster}${foot}</div>`;
  const idx=p.coach?total-1:C.P.indexOf(p)+1;
  const setName=`${S.town} ${S.team} ${S.age} ${S.season.split(' ')[1]}`;
  let note='';
@@ -902,7 +1061,8 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 /* step 1 */
 const fSport=document.getElementById('fSport');
 Object.entries(SPORTS).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.label;fSport.appendChild(o);});
-function syncTeamForm(){const set=(id,v)=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=v;};
+fillSeasons(document.getElementById('fSeason'),ORDER.season);
+function syncTeamForm(){const set=(id,v)=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=v;};if(!SEASONS.includes(ORDER.season))fillSeasons(document.getElementById('fSeason'),ORDER.season);
  set('fSport',ORDER.sport);set('fSeason',ORDER.season);set('fTeam',ORDER.team);set('fAge',ORDER.age);set('fTown',ORDER.town);set('fC1',ORDER.c1);set('fC2',ORDER.c2);}
 function renderPreview(id){C=ctxFrom(ORDER);const pv=document.getElementById(id);pv.innerHTML='';pv.appendChild(packEl());const first=C.P.find(p=>p.photo)||C.P[0];if(first)pv.appendChild(cardEl(first,'base',{idle:true}));pv.appendChild(boxEl(140));}
 function renderStep1(){syncTeamForm();renderPreview('pv1');}
@@ -921,15 +1081,15 @@ document.getElementById('teamForm').addEventListener('submit',e=>e.preventDefaul
 const plist=document.getElementById('plist');
 function validPlayers(){const n=ORDER.players.length;const err=document.getElementById('err2');
  if(n<MIN_P){err.textContent=`Add at least ${MIN_P} players. You have ${n}.`;return false;}
- const missing=ORDER.players.filter(p=>!p.f.trim()||!p.l.trim()).length,nop=ORDER.players.filter(p=>!p.photo).length;
+ const missing=ORDER.players.filter(p=>!p.f.trim()||!p.l.trim()).length,nop=ORDER.players.filter(p=>!p.photo&&!p.nophoto).length;
  if(missing){err.textContent=`${missing} player${missing>1?'s need':' needs'} a first and last name.`;return false;}
- if(nop){err.textContent=`${nop} player${nop>1?'s need':' needs'} a photo.`;return false;}
+ if(nop){err.textContent=`${nop} player${nop>1?'s need':' needs'} a photo, or tick "No photo".`;return false;}
  if(!String(ORDER.coachL||'').trim()){err.textContent="Add the coach's last name. It goes on the coach card.";return false;}
  err.textContent='';return true;}
-function rowHTML(p,i){const ok=p.photo&&p.f.trim()&&p.l.trim()&&String(p.n).trim();
- const st=ok?'Ready':!p.photo?'Needs photo':(!p.f.trim()||!p.l.trim())?'Needs name':'Needs number';
+function rowHTML(p,i){const ok=(p.photo||p.nophoto)&&p.f.trim()&&p.l.trim()&&String(p.n).trim();
+ const st=ok?'Ready':!p.photo&&!p.nophoto?'Needs photo':(!p.f.trim()||!p.l.trim())?'Needs name':'Needs number';
  const nm=(p.f.trim()||p.l.trim())?`${p.n!==''?'#'+esc(p.n)+' ':''}${esc(p.f)} ${esc(p.l)}`:`<span class="ph">Player ${i+1}</span>`;
- return `<div class="prow${i===SEL?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="Edit player ${i+1}"><div class="thumb" style="${p.photo?`background-image:url('${p.photo.src}');background-position:${p.photo.x}% ${p.photo.y}%`:''}">${p.photo?'':'NO<br>PHOTO'}</div><div class="pmeta"><div class="pname">${nm}</div><div class="psub">${esc(p.pos)} · ${posName(p.pos)}</div></div><span class="st ${ok?'ok':'todo'}">${st}</span><button type="button" class="icon-btn" data-del="${i}" aria-label="Remove player ${i+1}">×</button></div>`;}
+ return `<div class="prow${i===SEL?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="Edit player ${i+1}"><div class="thumb" style="${p.photo?`background-image:url('${p.photo.src}');background-position:${p.photo.x}% ${p.photo.y}%`:''}">${p.photo?'':p.nophoto?'#'+esc(p.n):'NO<br>PHOTO'}</div><div class="pmeta"><div class="pname">${nm}</div><div class="psub">${esc(p.pos)} · ${posName(p.pos)}</div></div><span class="st ${ok?'ok':'todo'}">${st}</span><button type="button" class="icon-btn" data-del="${i}" aria-label="Remove player ${i+1}">×</button></div>`;}
 function posName(a){for(const g of POS[ORDER.sport])for(const x of g[1])if(x[0]===a)return x[1];return '';}
 function renderList(){plist.innerHTML=ORDER.players.length?ORDER.players.map(rowHTML).join(''):'<p class="plist-empty">No players yet. Tap <b>Add player</b> to add your first one.</p>';document.getElementById('addPlayer').disabled=ORDER.players.length>=MAX_P;document.getElementById('plTitle').textContent=`Players (${ORDER.players.length})`;}
 function refreshRow(i){const row=plist.querySelector(`.prow[data-i="${i}"]`);if(!row)return;const t=document.createElement('div');t.innerHTML=rowHTML(ORDER.players[i],i);row.replaceWith(t.firstElementChild);}
@@ -939,10 +1099,10 @@ plist.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){
  const row=e.target.closest('.prow');if(row)selectPlayer(+row.dataset.i);});
 plist.addEventListener('keydown',e=>{const row=e.target.closest('.prow');if(row&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('[data-del]')){e.preventDefault();selectPlayer(+row.dataset.i);}});
 document.getElementById('addPlayer').addEventListener('click',()=>{if(ORDER.players.length>=MAX_P)return;const dp=DEFAULT_POS[ORDER.sport];ORDER.players.push({f:'',l:'',n:'',pos:dp[ORDER.players.length%dp.length],photo:null});SEL=ORDER.players.length-1;renderList();renderEditor();document.getElementById('pF').focus();});
-function loadFile(file,cb){if(!file||!/^image\//.test(file.type))return;const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>cb({src:url,x:50,y:35,z:1,w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>{URL.revokeObjectURL(url);};im.src=url;}
+function loadFile(file,cb){if(!file||!/^image\//.test(file.type))return;const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>cb({src:url,x:50,y:35,z:1,w:im.naturalWidth,h:im.naturalHeight,blob:file});im.onerror=()=>{URL.revokeObjectURL(url);};im.src=url;}
 const edFile=document.getElementById('edFile');
 const drop=document.getElementById('drop');
-function setPhoto(ph){const p=ORDER.players[SEL];if(!p)return;if(p.photo&&!p.photo.sample)URL.revokeObjectURL(p.photo.src);p.photo=ph;refreshRow(SEL);renderEditor();}
+function setPhoto(ph){const p=ORDER.players[SEL];if(!p)return;if(p.photo&&!p.photo.sample)URL.revokeObjectURL(p.photo.src);p.photo=ph;p.nophoto=false;refreshRow(SEL);renderEditor();}
 drop.addEventListener('click',()=>edFile.click());
 drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();edFile.click();}});
 drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
@@ -960,13 +1120,15 @@ function renderEditor(){const p=ORDER.players[SEL];const n=ORDER.players.length;
  document.getElementById('edTitle').textContent=p?`Player ${SEL+1} of ${n}`:'No players yet';
  const edNext=document.getElementById('edNext');edNext.textContent=!p||SEL>=n-1?(n>=MAX_P?'Roster full':'Add next player'):'Next player';edNext.disabled=!!p&&SEL>=n-1&&n>=MAX_P;
  document.getElementById('edPrev').disabled=n<2;
- [pF,pL,pN,pPos].forEach(el=>el.disabled=!p);drop.hidden=!p;
+ [pF,pL,pN,pPos].forEach(el=>el.disabled=!p);drop.hidden=!p||!!p.nophoto;document.getElementById('noPhotoWrap').hidden=!p;pNoPhoto.checked=!!(p&&p.nophoto);
  if(!p){pF.value=pL.value=pN.value='';pPos.innerHTML='';document.getElementById('edCard').innerHTML='<div class="ed-empty">Add your first player to start their card.</div>';edQual.className='qual none';edQual.textContent='Each player needs a photo, first and last name, jersey number and position.';edZoom.disabled=true;return;}
  if(document.activeElement!==pF)pF.value=p.f;if(document.activeElement!==pL)pL.value=p.l;if(document.activeElement!==pN)pN.value=p.n;
  pPos.innerHTML=posOptions(p.pos);
  drop.className='drop'+(p.photo?' has':'');
  drop.innerHTML=p.photo?`<img src="${p.photo.src}" alt=""><div><b>Replace photo</b><span>Tap to choose another, or drag the photo on the card to move it</span></div>`:`<b>Upload photo</b><span>Tap to choose a photo, or drop one here</span>`;
  renderEdCard();}
+const pNoPhoto=document.getElementById('pNoPhoto');
+pNoPhoto.addEventListener('change',()=>{const p=ORDER.players[SEL];if(!p)return;p.nophoto=pNoPhoto.checked;if(p.nophoto&&p.photo){if(!p.photo.sample)URL.revokeObjectURL(p.photo.src);p.photo=null;}refreshRow(SEL);renderEditor();});
 document.getElementById('fCoachPhoto').addEventListener('change',e=>loadFile(e.target.files[0],ph=>{ORDER.coachPhoto=ph;}));
 document.getElementById('fTeamPhoto').addEventListener('change',e=>loadFile(e.target.files[0],ph=>{ph.y=50;ORDER.teamPhoto=ph;}));
 document.getElementById('fCoachF').addEventListener('input',e=>ORDER.coachF=e.target.value);
@@ -976,7 +1138,7 @@ function quality(ph){if(!ph)return['none','Add a photo to see it on the card. Dr
  const short=Math.min(ph.w,ph.h)/ph.z;if(short<500)return['warn',`This photo is small (${ph.w} × ${ph.h}). It may print soft. A larger photo will look sharper.`];return['ok',`Looks great for print (${ph.w} × ${ph.h}). Drag to move, use the slider to zoom.`];}
 function renderEdCard(){C=ctxFrom(ORDER);const wrap=document.getElementById('edCard');wrap.innerHTML='';const p=C.P[SEL];if(!p){edQual.textContent='';return;}
  const el=cardEl(p,'base',{noTilt:true});el.classList.add('cropping');wrap.appendChild(el);const ph=ORDER.players[SEL].photo;edZoom.value=ph?ph.z:1;edZoom.disabled=!ph;
- const [cls,msg]=quality(ph);edQual.className='qual '+cls;edQual.textContent=msg;
+ const [cls,msg]=ORDER.players[SEL].nophoto?['ok','No photo: this card prints a silhouette with the jersey number.']:quality(ph);edQual.className='qual '+cls;edQual.textContent=msg;
  const area=el.querySelector('.photo');let drag=null;
  area.addEventListener('pointerdown',e=>{const pp=ORDER.players[SEL].photo;if(!pp)return;drag={x:e.clientX,y:e.clientY,sx:pp.x,sy:pp.y};area.setPointerCapture(e.pointerId);});
  area.addEventListener('pointermove',e=>{if(!drag)return;const pp=ORDER.players[SEL].photo,b=area.getBoundingClientRect();pp.x=Math.max(0,Math.min(100,drag.sx-(e.clientX-drag.x)/b.width*100/pp.z));pp.y=Math.max(0,Math.min(100,drag.sy-(e.clientY-drag.y)/b.height*100/pp.z));const im=area.querySelector('img');if(im){im.style.setProperty('--op',`${pp.x}% ${pp.y}%`);im.style.setProperty('--oo',`${pp.x}% ${pp.y}%`);}});
@@ -1010,9 +1172,10 @@ document.getElementById('shipForm').addEventListener('submit',e=>e.preventDefaul
 function shrink(ph){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);cv.toBlob(b=>b?res({blob:b,w,h}):rej(new Error('photo')),'image/jpeg',.9);};im.onerror=()=>rej(new Error('photo'));im.src=ph.src;});}
 const photoOut=ph=>ph&&ph.key?{key:ph.key,x:ph.x,y:ph.y,z:ph.z,w:ph.sw||ph.w,h:ph.sh||ph.h}:null;
-async function uploadAll(onStep){if(!ORDER.draft)ORDER.draft=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
- const list=[...ORDER.players.map(p=>p.photo),ORDER.coachPhoto,ORDER.teamPhoto].filter(ph=>ph&&!ph.key&&!ph.sample);let done=0;onStep(done,list.length);
- for(const ph of list){const s=await shrink(ph);let r;for(let t=0;t<3;t++){try{r=await fetch('/api/upload-photo?draft='+encodeURIComponent(ORDER.draft),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:s.blob});if(r.ok)break;}catch(e){r=null;}await new Promise(z=>setTimeout(z,800*(t+1)));}
+function uploadAll(onStep){return uploadPhotos(ORDER,[...ORDER.players.map(p=>p.photo),ORDER.coachPhoto,ORDER.teamPhoto],onStep);}
+async function uploadPhotos(holder,all,onStep){if(!holder.draft)holder.draft=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+ const list=all.filter(ph=>ph&&!ph.key&&!ph.sample);let done=0;onStep(done,list.length);
+ for(const ph of list){const s=await shrink(ph);let r;for(let t=0;t<3;t++){try{r=await fetch('/api/upload-photo?draft='+encodeURIComponent(holder.draft),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:s.blob});if(r.ok)break;}catch(e){r=null;}await new Promise(z=>setTimeout(z,800*(t+1)));}
   if(!r||!r.ok)throw new Error('upload');const j=await r.json();ph.key=j.key;ph.sw=s.w;ph.sh=s.h;onStep(++done,list.length);}}
 document.getElementById('payBtn').addEventListener('click',async()=>{const f=document.getElementById('shipForm');const err=document.getElementById('err4');const note=document.getElementById('payNotice');const btn=document.getElementById('payBtn');
  const bar=document.getElementById('upBar'),fill=document.getElementById('upFill');
@@ -1032,7 +1195,7 @@ document.getElementById('payBtn').addEventListener('click',async()=>{const f=doc
   btn.textContent=MODE==='pay'?'Opening secure checkout…':'Saving your cards…';
   const body={draft:ORDER.draft,website:document.getElementById('sBot').value,consent:document.getElementById('sConsent').checked,proofed:document.getElementById('sProof').checked,
    team:{sport:ORDER.sport,team:ORDER.team,town:ORDER.town,age:ORDER.age,season:ORDER.season,c1:ORDER.c1,c2:ORDER.c2},
-   players:ORDER.players.map(p=>({f:p.f,l:p.l,n:String(p.n),pos:p.pos,photo:photoOut(p.photo)})),
+   players:ORDER.players.map(p=>({f:p.f,l:p.l,n:String(p.n),pos:p.pos,photo:photoOut(p.photo),nophoto:!!p.nophoto&&!p.photo})),
    coach:{f:ORDER.coachF||'',l:ORDER.coachL||'',photo:photoOut(ORDER.coachPhoto)},teamPhoto:photoOut(ORDER.teamPhoto),
    contact:{name:document.getElementById('sName').value,email:document.getElementById('sEmail').value,phone:document.getElementById('sPhone').value,state:document.getElementById('sState').value,partyDate:document.getElementById('sDate').value,notes:document.getElementById('sNotes').value}};
   const r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
@@ -1043,18 +1206,155 @@ document.getElementById('payBtn').addEventListener('click',async()=>{const f=doc
 });
 
 /* party date: warn when it is too soon for print + shipping */
-document.getElementById('sDate').addEventListener('change',e=>{const n=document.getElementById('dateNote');const v=e.target.value;if(!v){n.hidden=true;return;}
+function dateWarn(inputId,noteId){document.getElementById(inputId).addEventListener('change',e=>{const n=document.getElementById(noteId);const v=e.target.value;if(!v){n.hidden=true;return;}
  const days=Math.round((new Date(v+'T12:00:00')-new Date())/864e5);
  if(days<0){n.hidden=false;n.textContent='That date has passed. Pick the day you hand out the packs.';}
  else if(days<21){n.hidden=false;n.textContent=`That's ${days} day${days===1?'':'s'} away. Printing and shipping take about 2 to 3 weeks, so the packs may arrive after it. Add a note and we'll tell you honestly if we can make it.`;}
- else n.hidden=true;});
+ else n.hidden=true;});}
+dateWarn('sDate','dateNote');dateWarn('oDate','oDateNote');
+
+/* ---------- My Rookie Pack: one player, 10 cards in 10 designs ---------- */
+const SOLO_PRICE=29; // keep in step with SOLO_CENTS in netlify/functions/lib/config.mjs
+const SOLO_MAX_PHOTOS=6;
+document.querySelectorAll('.soloPrice').forEach(e=>e.textContent='$'+SOLO_PRICE);document.querySelectorAll('.soloPriceN').forEach(e=>e.textContent=SOLO_PRICE);
+const ST=window.RRSolo?RRSolo.STYLES:[];
+const clamp=v=>Math.max(0,Math.min(100,v));
+function emptySolo(){const b=SPORTS.baseball;return {sport:'baseball',season:b.season,team:'',town:'',age:'',c1:b.c1,c2:b.c2,f:'',l:'',n:'',pos:'SS',photos:[],cards:ST.map(()=>({photo:0,x:null,y:null,z:null,set:false})),draft:null};}
+let SOLO=emptySolo(),OSEL=0;
+function soloOrder(s){s=s||SOLO;return {id:'PREVIEW',kind:'solo',team:{sport:s.sport,team:(s.team||'').trim()||'Rookie',town:(s.town||'').trim(),age:(s.age||'').trim(),season:s.season,c1:s.c1,c2:s.c2},
+ players:[{f:(s.f||'').trim()||'Your',l:(s.l||'').trim()||'Player',n:String(s.n||''),pos:s.pos}],photos:s.photos,cards:s.cards};}
+const imgCache=new Map();
+function imgOf(ph){if(!ph)return Promise.resolve(null);if(imgCache.has(ph.src))return imgCache.get(ph.src);const p=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=ph.src;});imgCache.set(ph.src,p);return p;}
+function thumbOf(cv){const w=cv.width>cv.height?360:264,h=Math.round(w*cv.height/cv.width),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(cv,0,0,w,h);return t;}
+/* Spread the photos over the cards the parent hasn't set by hand. A wide photo goes on the landscape Action card. */
+function autoAssign(){const n=SOLO.photos.length;const wide=SOLO.photos.findIndex(ph=>ph.w>ph.h*1.1);let k=0;
+ SOLO.cards.forEach((c,i)=>{if(c.set&&c.photo<n)return;c.set=false;c.x=c.y=c.z=null;if(!n){c.photo=0;return;}if(ST[i].land&&wide>=0){c.photo=wide;return;}c.photo=k%n;k++;});}
+async function cardCanvas(o,i){const img=await imgOf(o.photos[o.cards[i].photo]||o.photos[0]);return RRSolo.front(o,i,img);}
+let oGen=0;
+async function renderSoloCards(only){if(!window.RRSolo)return;const gen=++oGen;await RRPrint.fontsReady();const o=soloOrder();const wrap=document.getElementById('oCards');
+ if(wrap.children.length!==ST.length)wrap.innerHTML=ST.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Card ${i+1}, ${esc(s.title)}. Tap to edit it." aria-pressed="${i===OSEL}"><i>${i+1}</i></button>`).join('');
+ wrap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===OSEL)));
+ for(let i=0;i<ST.length;i++){if(only!=null&&i!==only)continue;if(gen!==oGen&&only==null)return;const cv=await cardCanvas(o,i);if(gen!==oGen&&only==null)return;const b=wrap.children[i],old=b.querySelector('canvas'),t=thumbOf(cv);old?old.replaceWith(t):b.appendChild(t);}}
+function soloQuality(i){const cd=SOLO.cards[i],ph=SOLO.photos[cd.photo];if(!ph)return '';const z=cd.z??RRSolo.DEFAULT_CROP[ST[i].id][2];const short=Math.min(ph.w,ph.h)/z;
+ return short<500?`This photo is small (${ph.w} × ${ph.h}) and may print soft on this card. Zoom out or use a larger photo.`:'Drag the card to move the photo. Use the slider to zoom.';}
+let bigRaf=0;
+async function drawBig(thumb){const big=document.getElementById('oBig');if(!big)return;const cv=await cardCanvas(soloOrder(),OSEL);big.width=cv.width;big.height=cv.height;big.getContext('2d').drawImage(cv,0,0);if(thumb)renderSoloCards(OSEL);}
+const schedBig=()=>{if(bigRaf)return;bigRaf=requestAnimationFrame(async()=>{await drawBig(false);bigRaf=0;});};
+function renderSoloEd(){const ed=document.getElementById('oEd');if(!ed||!window.RRSolo)return;const i=OSEL,s=ST[i],cd=SOLO.cards[i],d=RRSolo.DEFAULT_CROP[s.id];
+ ed.innerHTML=`<canvas class="big${s.land?' l':''}" id="oBig" role="img" aria-label="Card ${i+1} preview. Drag to move the photo."></canvas><div><h4>${i+1}. ${esc(s.title)}</h4><p>${esc(s.blurb.replace('{f}',SOLO.f.trim()||'your player'))}</p>
+ ${SOLO.photos.length?`<label>Photo on this card</label><div class="ph-pick">${SOLO.photos.map((ph,k)=>`<button type="button" data-ph="${k}" aria-label="Use photo ${k+1} on this card" aria-pressed="${k===cd.photo}" style="background-image:url('${ph.src}')"></button>`).join('')}</div>
+ <label>Zoom<input type="range" id="oZoom" min="1" max="3" step="0.01" value="${cd.z??d[2]}"></label><p id="oQual">${esc(soloQuality(i))}</p>`:'<p>Add a photo on the left and it shows up on your cards.</p>'}
+ <div class="row"><button type="button" class="btn ghost small" id="oPrev">Previous</button><button type="button" class="btn small" id="oNext">Next card</button>${cd.x!=null?'<button type="button" class="btn ghost small" id="oResetCrop">Reset photo</button>':''}</div></div>`;
+ drawBig(false);
+ const big=document.getElementById('oBig');let drag=null;
+ const start=()=>{if(cd.x==null){cd.x=d[0];cd.y=d[1];cd.z=d[2];}cd.set=true;};
+ big.addEventListener('pointerdown',e=>{if(!SOLO.photos.length)return;start();drag={x:e.clientX,y:e.clientY,sx:cd.x,sy:cd.y};big.setPointerCapture(e.pointerId);big.style.cursor='grabbing';});
+ big.addEventListener('pointermove',e=>{if(!drag)return;const b=big.getBoundingClientRect();cd.x=clamp(drag.sx-(e.clientX-drag.x)/b.width*100/cd.z);cd.y=clamp(drag.sy-(e.clientY-drag.y)/b.height*100/cd.z);schedBig();});
+ const end=()=>{if(!drag)return;drag=null;big.style.cursor='';drawBig(true);if(!document.getElementById('oResetCrop'))renderSoloEd();};big.addEventListener('pointerup',end);big.addEventListener('pointercancel',end);
+ const zm=document.getElementById('oZoom');if(zm){zm.addEventListener('input',()=>{start();cd.z=+zm.value;document.getElementById('oQual').textContent=soloQuality(i);schedBig();});zm.addEventListener('change',()=>drawBig(true));}
+ ed.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{cd.photo=+b.dataset.ph;cd.set=true;cd.x=cd.y=cd.z=null;renderSoloEd();renderSoloCards(i);renderSoloPhotos();}));
+ document.getElementById('oPrev').addEventListener('click',()=>selectSolo((OSEL+ST.length-1)%ST.length));
+ document.getElementById('oNext').addEventListener('click',()=>selectSolo((OSEL+1)%ST.length));
+ const rc=document.getElementById('oResetCrop');if(rc)rc.addEventListener('click',()=>{cd.x=cd.y=cd.z=null;renderSoloEd();renderSoloCards(i);});}
+function selectSolo(i){OSEL=i;document.querySelectorAll('#oCards button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===OSEL)));renderSoloEd();}
+document.getElementById('oCards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){selectSolo(+b.dataset.i);if(matchMedia('(max-width:980px)').matches)document.getElementById('oEd').scrollIntoView({behavior:'smooth',block:'center'});}});
+function renderSoloPhotos(){const el=document.getElementById('oPhotos');const used=k=>SOLO.cards.filter(c=>c.photo===k).length;
+ el.innerHTML=SOLO.photos.map((ph,k)=>`<div class="ph" style="background-image:url('${ph.src}')"><button type="button" data-rm="${k}" aria-label="Remove photo ${k+1}">×</button><small>${Math.min(ph.w,ph.h)<500?'Small · ':''}${used(k)} card${used(k)===1?'':'s'}</small></div>`).join('')+
+  (SOLO.photos.length<SOLO_MAX_PHOTOS?`<div class="add" id="oAdd" role="button" tabindex="0" aria-label="Add photos">+ Add photo${SOLO.photos.length?'':'s'}</div>`:'');}
+const oFile=document.getElementById('oFile');
+function addSoloFiles(files){const room=SOLO_MAX_PHOTOS-SOLO.photos.length;[...files].filter(f=>/^image\//.test(f.type)).slice(0,room).forEach(f=>loadFile(f,ph=>{if(SOLO.photos.length>=SOLO_MAX_PHOTOS){URL.revokeObjectURL(ph.src);return;}SOLO.photos.push(ph);autoAssign();renderSoloPhotos();renderSoloAll();}));}
+const oPhotos=document.getElementById('oPhotos');
+oPhotos.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){const k=+rm.dataset.rm,ph=SOLO.photos[k];if(ph&&!ph.sample)URL.revokeObjectURL(ph.src);SOLO.photos.splice(k,1);
+  SOLO.cards.forEach(c=>{if(c.photo===k){c.photo=0;c.set=false;c.x=c.y=c.z=null;}else if(c.photo>k)c.photo--;});autoAssign();renderSoloPhotos();renderSoloAll();return;}
+ if(e.target.closest('#oAdd'))oFile.click();});
+oPhotos.addEventListener('keydown',e=>{if(e.target.id==='oAdd'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();oFile.click();}});
+oPhotos.addEventListener('dragover',e=>{e.preventDefault();const a=document.getElementById('oAdd');if(a)a.classList.add('over');});
+oPhotos.addEventListener('dragleave',()=>{const a=document.getElementById('oAdd');if(a)a.classList.remove('over');});
+oPhotos.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer)addSoloFiles(e.dataTransfer.files);});
+oFile.addEventListener('change',()=>{addSoloFiles(oFile.files);oFile.value='';});
+const oSport=document.getElementById('oSport'),oPos=document.getElementById('oPos'),oSeason=document.getElementById('oSeason');
+Object.entries(SPORTS).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.label;oSport.appendChild(o);});
+function soloPosOptions(){oPos.innerHTML=POS[SOLO.sport].map(g=>`<optgroup label="${g[0]}">${g[1].map(x=>`<option value="${x[0]}"${x[0]===SOLO.pos?' selected':''}>${x[0]} · ${x[1]}</option>`).join('')}</optgroup>`).join('');}
+function syncSoloForm(){const set=(id,v)=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=v;};
+ fillSeasons(oSeason,SOLO.season);set('oF',SOLO.f);set('oL',SOLO.l);set('oN',SOLO.n);set('oSport',SOLO.sport);set('oTeam',SOLO.team);set('oAge',SOLO.age);set('oTown',SOLO.town);set('oC1',SOLO.c1);set('oC2',SOLO.c2);soloPosOptions();}
+let oTimer=null;
+const renderSoloAll=()=>{renderSoloCards();renderSoloEd();};
+document.getElementById('soloForm').addEventListener('input',e=>{const id=e.target.id;let v=e.target.value;
+ if(id==='oN'){v=v.replace(/\D/g,'');e.target.value=v;}
+ if(id==='oSport'){const b=SPORTS[v],old=SPORTS[SOLO.sport];if(SOLO.c1===old.c1)SOLO.c1=b.c1;if(SOLO.c2===old.c2)SOLO.c2=b.c2;if(SOLO.season===old.season)SOLO.season=b.season;SOLO.sport=v;if(!POS_FLAT(v).includes(SOLO.pos))SOLO.pos=DEFAULT_POS[v][0];syncSoloForm();}
+ const map={oF:'f',oL:'l',oN:'n',oPos:'pos',oSeason:'season',oTeam:'team',oAge:'age',oTown:'town',oC1:'c1',oC2:'c2'};
+ if(map[id])SOLO[map[id]]=v;
+ clearTimeout(oTimer);oTimer=setTimeout(renderSoloAll,220);});
+document.getElementById('soloForm').addEventListener('submit',e=>e.preventDefault());
+document.getElementById('soloShip').addEventListener('submit',e=>e.preventDefault());
+function soloSum(){return `<div class="sum-row"><span>My Rookie Pack · 10 cards, 10 designs</span><b>$${SOLO_PRICE}</b></div><div class="sum-row"><span>Rainbow Foil, Green Foil and a Gold Foil 1/1</span><b>Included</b></div><div class="sum-row"><span>Sealed foil pack in a padded mailer</span><b>Included</b></div><div class="sum-row"><span>Shipping in the US</span><b>Free</b></div><div class="sum-row total"><span>${MODE==='pay'?'Due today':'Total'}</span><b>$${SOLO_PRICE}</b></div>`;}
+const soloPayLabel=()=>MODE==='pay'?`Pay $${SOLO_PRICE} securely`:'Reserve my pack · no payment today';
+async function renderSoloPay(){document.getElementById('oSum').innerHTML=soloSum();await checkoutMode();document.getElementById('oSum').innerHTML=soloSum();document.getElementById('oPay').textContent=soloPayLabel();}
+function openSolo(){if(!window.RRSolo){document.getElementById('oErr').textContent='The card designer did not load. Check your connection and reload the page.';return;}
+ syncSoloForm();renderSoloPhotos();renderSoloAll();renderSoloPay();window.scrollTo(0,0);}
+document.getElementById('oPay').addEventListener('click',async()=>{const err=document.getElementById('oErr'),note=document.getElementById('oNotice'),btn=document.getElementById('oPay'),bar=document.getElementById('oBar'),fill=document.getElementById('oFill'),f=document.getElementById('soloShip');
+ if(!SOLO.f.trim()||!SOLO.l.trim()){err.textContent="Add your player's first and last name.";document.getElementById(SOLO.f.trim()?'oL':'oF').focus();return;}
+ if(!SOLO.photos.length){err.textContent='Add at least one photo of your player.';document.getElementById('oPhotos').scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(!f.checkValidity()){const okContact=document.getElementById('oName').value&&document.getElementById('oEmail').validity.valid;err.textContent=!okContact?'Add your name and a valid email so we can reach you.':!document.getElementById('oConsent').checked?"Please check the box to confirm you're the parent or guardian and accept the Terms.":'Please check the box to confirm you checked all 10 cards.';f.reportValidity&&f.reportValidity();return;}
+ err.textContent='';await checkoutMode();
+ if(MODE==='preview'||MODE==='form'){note.hidden=false;note.textContent='Preview mode: on the live site this uploads the photos and opens secure checkout. Nothing was sent, and your photos stayed in this browser.';return;}
+ btn.disabled=true;
+ try{bar.hidden=false;
+  await uploadPhotos(SOLO,SOLO.photos,(d,t)=>{btn.textContent=t?`Uploading photos ${d} of ${t}…`:'Saving…';fill.style.width=(t?Math.round(d/t*90):90)+'%';});
+  btn.textContent=MODE==='pay'?'Opening secure checkout…':'Saving your pack…';
+  const o=soloOrder();
+  const body={kind:'solo',draft:SOLO.draft,website:document.getElementById('oBot').value,consent:document.getElementById('oConsent').checked,proofed:document.getElementById('oProof').checked,
+   team:o.team,players:[{f:SOLO.f.trim(),l:SOLO.l.trim(),n:String(SOLO.n),pos:SOLO.pos}],photos:SOLO.photos.map(ph=>({key:ph.key,w:ph.sw||ph.w,h:ph.sh||ph.h})),
+   cards:SOLO.cards.map(c=>({photo:c.photo,x:c.x,y:c.y,z:c.z})),
+   contact:{name:document.getElementById('oName').value,email:document.getElementById('oEmail').value,phone:document.getElementById('oPhone').value,state:'',partyDate:document.getElementById('oDate').value,notes:document.getElementById('oNotes').value}};
+  const r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'server');
+  fill.style.width='100%';location.href=j.url;
+ }catch(e){btn.disabled=false;btn.textContent=soloPayLabel();bar.hidden=true;
+  err.textContent=e.message==='upload'||e.message==='photo'?'A photo did not upload. Check your connection and try again; photos that already uploaded are kept.':e.message&&e.message!=='server'&&e.message!=='Failed to fetch'?e.message:'Something went wrong. Check your connection and try again.';}
+});
+/* Home page: show four real My Rookie Pack cards once the section scrolls near. */
+(function(){const list=document.getElementById('soloList');if(list)list.innerHTML=ST.map((s,i)=>`<li>${i+1}. ${esc(s.title)}</li>`).join('');
+ const fan=document.getElementById('soloFan');if(!fan||!window.RRSolo)return;
+ const draw=async()=>{if(fan.dataset.done)return;fan.dataset.done='1';await RRPrint.fontsReady();
+  const s={...emptySolo(),f:'Jake',l:'Morrison',n:'7',pos:'SS',team:'Tigers',town:'Riverside',age:'10U',photos:[{src:PH.bat.src,w:900,h:1200},{src:PH.run.src,w:1200,h:900}]};
+  s.cards=ST.map(x=>({photo:x.land?1:0,x:null,y:null,z:null}));const o=soloOrder(s);
+  for(const [i,r,l,t] of [[1,-9,'2%','0px'],[4,3,'33%','34px'],[9,10,'63%','6px'],[2,-4,'10%','222px']]){const cv=thumbOf(await cardCanvas(o,i));if(cv.width>cv.height)cv.className='l';cv.style.cssText=`left:${l};top:${t};--r:${r}deg;transform:rotate(${r}deg)`;cv.setAttribute('aria-hidden','true');fan.appendChild(cv);}};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();draw();}},{rootMargin:'400px'});io.observe(fan);}else draw();})();
+
+/* ---------- autosave: the builders keep your work on this device, photos included ---------- */
+const DB={p:null,open(){if(!this.p)this.p=new Promise(res=>{try{const r=indexedDB.open('rookierip',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null);}catch(e){res(null);}});return this.p;},
+ async run(mode,fn){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const t=d.transaction('kv',mode);const q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>res(null);}catch(e){res(null);}});},
+ get(k){return this.run('readonly',s=>s.get(k));},set(k,v){return this.run('readwrite',s=>s.put(v,k));},del(k){return this.run('readwrite',s=>s.delete(k));}};
+const packPh=ph=>ph?{x:ph.x,y:ph.y,z:ph.z,w:ph.w,h:ph.h,key:ph.key,sw:ph.sw,sh:ph.sh,sample:ph.sample,src:ph.sample?ph.src:undefined,blob:ph.blob}:null;
+const unpackPh=ph=>{if(!ph)return null;if(ph.blob)ph.src=URL.createObjectURL(ph.blob);else if(!ph.sample)return null;return ph;};
+let lastTeam='',lastSolo='';
+function autosave(){try{
+ const a=JSON.stringify(ORDER);if(a!==lastTeam){lastTeam=a;if(ORDER.players.length||ORDER.coachL||ORDER.coachPhoto)DB.set('team',{v:1,at:Date.now(),order:{...ORDER,coachPhoto:packPh(ORDER.coachPhoto),teamPhoto:packPh(ORDER.teamPhoto),players:ORDER.players.map(p=>({...p,photo:packPh(p.photo)}))}});else DB.del('team');}
+ const b=JSON.stringify(SOLO);if(b!==lastSolo){lastSolo=b;if(SOLO.f||SOLO.l||SOLO.photos.length)DB.set('solo',{v:1,at:Date.now(),solo:{...SOLO,photos:SOLO.photos.map(packPh)}});else DB.del('solo');}
+}catch(e){}}
+const teamNote=document.createElement('div');teamNote.className='restore notice';teamNote.hidden=true;teamNote.innerHTML='<span>We restored the team you were building on this device.</span><button type="button">Start over</button>';
+document.querySelector('#step1 .panel').prepend(teamNote);
+teamNote.querySelector('button').addEventListener('click',()=>{if(!confirm('Start over? This clears the players and photos you added on this device.'))return;ORDER=emptyOrder();SEL=0;DB.del('team');teamNote.hidden=true;goStep(1);});
+document.getElementById('soloReset').addEventListener('click',()=>{if(!confirm('Start over? This clears your player and photos on this device.'))return;SOLO=emptySolo();OSEL=0;DB.del('solo');document.getElementById('soloRestore').hidden=true;openSolo();});
+async function restoreAll(){
+ try{const d=await DB.get('team');if(d&&d.order&&Array.isArray(d.order.players)&&(d.order.players.length||d.order.coachL)){const o=d.order;
+  ORDER={...emptyOrder(),...o,coachPhoto:unpackPh(o.coachPhoto),teamPhoto:unpackPh(o.teamPhoto),players:o.players.map(p=>({...p,photo:unpackPh(p.photo)}))};
+  if(!SPORTS[ORDER.sport])ORDER.sport='baseball';teamNote.hidden=false;}}catch(e){}
+ try{const d=await DB.get('solo');if(d&&d.solo&&Array.isArray(d.solo.photos)){const s=d.solo;
+  SOLO={...emptySolo(),...s,photos:s.photos.map(unpackPh).filter(Boolean)};if(!SPORTS[SOLO.sport])SOLO.sport='baseball';
+  if(!Array.isArray(SOLO.cards)||SOLO.cards.length!==ST.length)SOLO.cards=emptySolo().cards;SOLO.cards.forEach(c=>{if(c.photo>=SOLO.photos.length){c.photo=0;c.set=false;}});document.getElementById('soloRestore').hidden=false;}}catch(e){}
+}
 
 /* ---------- routing ---------- */
-function route(){const h=location.hash.replace('#','');const order=h==='order';
- document.getElementById('viewHome').hidden=order;document.getElementById('viewOrder').hidden=!order;
- if(order){goStep(STEP);}else if(h){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduce?'auto':'smooth'}),0);}}
+function route(){const h=location.hash.replace('#','');const order=h==='order',solo=h==='mypack';
+ document.getElementById('viewHome').hidden=order||solo;document.getElementById('viewOrder').hidden=!order;document.getElementById('viewSolo').hidden=!solo;
+ if(order){goStep(STEP);}else if(solo){openSolo();}else if(h){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:reduce?'auto':'smooth'}),0);}}
 window.addEventListener('hashchange',route);
 renderHome();renderStepper();route();
+restoreAll().then(()=>{lastTeam=JSON.stringify(ORDER);lastSolo=JSON.stringify(SOLO);
+ if(!document.getElementById('viewOrder').hidden)goStep(STEP);if(!document.getElementById('viewSolo').hidden)openSolo();
+ setInterval(autosave,1500);addEventListener('pagehide',autosave);document.addEventListener('visibilitychange',()=>{if(document.hidden)autosave();});});
 })();
 </script>
 
